@@ -1,0 +1,59 @@
+# Example publication. A new niche = copy this folder and edit. No code changes.
+slug: ai-tools-weekly
+name: AI Tools Weekly
+tagline: The AI tools worth your time, tested and compared.
+domain: aitoolsweekly.example.com
+status: active            # active | paused | killed
+
+brand:
+  primary_color: "#2f5bea"
+  accent_color: "#ffb020"
+  logo_text: "AI Tools Weekly"
+
+audience: >
+  Solo founders, marketers and small-business operators who want practical,
+  honest guidance on which AI tools to use and how.
+voice: >
+  Clear, direct, practical. No hype. Concrete examples, honest trade-offs,
+  short paragraphs. Always say who a tool is NOT for.
+
+# Topic discovery inputs
+sources:
+  rss:
+    - https://news.ycombinator.com/rss
+    - https://www.producthunt.com/feed
+seed_keywords:
+  - best ai writing tool
+  - ai tools for small business
+  - ai meeting notes app comparison
+
+# Content plan
+schedule:
+  articles_per_week: 3
+  newsletter_day: thursday
+content_types: [comparison, how-to, news-analysis, roundup]
+
+seo:
+  min_words: 900
+  internal_links_per_article: 3
+
+monetization:
+  disclosure: >
+    Some links are affiliate links. We may earn a commission at no extra cost
+    to you. It never affects our recommendations.
+  affiliates:
+    - name: ExampleTool
+      url: https://example.com/?ref=aitw
+      keywords: [writing, copy]
+  sponsorship_cpm_usd: 30
+
+distribution:
+  channels: [reddit, x, linkedin]
+  communities: [r/smallbusiness, r/Entrepreneur]
+
+email:
+  provider: file          # file | beehiiv | buttondown | resend (adapters added later)
+  from_name: AI Tools Weekly
+
+review:
+  require_human_approval: true   # keep true until the publication is validated

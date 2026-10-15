@@ -1,0 +1,100 @@
+"""Static site builder: per-publication branding, search index, RSS, sitemap."""
+
+from __future__ import annotations
+
+import json
+import re
+import shutil
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+import markdown
+from jinja2 import Environment, PackageLoader, select_autoescape
+
+from .config import Publication
+
+env = Environment(loader=PackageLoader("lettercenter", "templates"), autoescape=select_autoescape(["html"]))
+
+
+def insert_affiliate_links(pub: Publication, body_md: str) -> tuple[str, bool]:
+    """Link the first mention of each affiliate keyword. Returns (body, used_affiliates)."""
+    used = False
+    for aff in pub.monetization.get("affiliates", []):
+        name = aff["name"]
+        pattern = re.compile(rf"(?<![\[\w]){re.escape(name)}(?![\w\]])")
+        if pattern.search(body_md):
+            body_md = pattern.sub(f"[{name}]({aff['url']})", body_md, count=1)
+            used = True
+    return body_md, used
+
+
+def published_articles(conn, pub: Publication) -> list[dict]:
+    rows = conn.execute(
+        "SELECT * FROM articles WHERE publication=? AND status='published' ORDER BY published_at DESC",
+        (pub.slug,),
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def build(conn, pub: Publication, out_root: Path = Path("build")) -> Path:
+    out = out_root / pub.slug
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    articles = published_articles(conn, pub)
+    base_url = f"https://{pub.domain}" if pub.domain else ""
+    ctx = {"pub": pub, "base_url": base_url}
+
+    for a in articles:
+        seo_data = json.loads(a["seo_json"] or "{}")
+        body_md, has_aff = insert_affiliate_links(pub, a["body_md"])
+        links = seo_data.get("internal_links", [])
+        if links:
+            body_md += "\n\n## Related\n\n" + "\n".join(f"- [{l['anchor_text']}](/{l['slug']}/)" for l in links)
+        faq_ld = None
+        if seo_data.get("faq"):
+            faq_ld = {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": f["question"], "acceptedAnswer": {"@type": "Answer", "text": f["answer"]}}
+                    for f in seo_data["faq"]
+                ],
+            }
+        page = out / a["slug"]
+        page.mkdir()
+        (page / "index.html").write_text(
+            env.get_template("article.html").render(
+                **ctx,
+                article=a,
+                seo=seo_data,
+                body_html=markdown.markdown(body_md, extensions=["tables"]),
+                show_disclosure=has_aff,
+                faq_ld=faq_ld,
+            )
+        )
+
+    (out / "index.html").write_text(env.get_template("index.html").render(**ctx, articles=articles))
+    (out / "search.json").write_text(
+        json.dumps([{"t": a["title"], "d": a["meta_description"], "u": f"/{a['slug']}/"} for a in articles])
+    )
+    _write_feeds(out, pub, base_url, articles)
+    return out
+
+
+def _write_feeds(out: Path, pub: Publication, base_url: str, articles: list[dict]) -> None:
+    items = "".join(
+        f"<item><title>{escape(a['title'])}</title><link>{base_url}/{a['slug']}/</link>"
+        f"<description>{escape(a['meta_description'] or '')}</description><pubDate>{a['published_at']}</pubDate></item>"
+        for a in articles
+    )
+    (out / "rss.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{escape(pub.name)}</title>'
+        f"<link>{base_url}/</link><description>{escape(pub.tagline)}</description>{items}</channel></rss>"
+    )
+    urls = "".join(f"<url><loc>{base_url}/{a['slug']}/</loc></url>" for a in articles)
+    (out / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        f"<url><loc>{base_url}/</loc></url>{urls}</urlset>"
+    )
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n")

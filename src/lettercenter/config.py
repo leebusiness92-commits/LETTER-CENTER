@@ -30,6 +30,8 @@ class Publication:
     distribution: dict[str, Any] = field(default_factory=dict)
     email: dict[str, Any] = field(default_factory=dict)
     review: dict[str, Any] = field(default_factory=dict)
+    analytics: dict[str, Any] = field(default_factory=dict)
+    landing: dict[str, Any] = field(default_factory=dict)
 
     @property
     def requires_approval(self) -> bool:

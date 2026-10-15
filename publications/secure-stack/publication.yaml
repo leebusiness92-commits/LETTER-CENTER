@@ -1,0 +1,73 @@
+slug: secure-stack
+name: Secure Stack
+tagline: Practical security and IT for businesses with 5 to 50 people.
+domain: ""
+status: active
+
+brand:
+  primary_color: "#1c7ed6"
+  accent_color: "#12b886"
+  logo_text: "Secure Stack"
+
+audience: >
+  Owners, office managers and "accidental IT people" at small businesses
+  (5-50 staff) with no dedicated security team, choosing tools like password
+  managers, backups, device management, email security and VPNs.
+voice: >
+  Clear, calm, jargon-free. Prioritize what matters most for the least money
+  and effort. Concrete setup steps and checklists. Never use scare tactics;
+  explain real risks with real examples.
+
+sources:
+  rss:
+    - https://www.cisa.gov/cybersecurity-advisories/all.xml
+seed_keywords:
+  - best password manager for small business
+  - small business cybersecurity checklist
+  - 1Password vs Bitwarden vs NordPass for teams
+  - small business backup solution
+  - how to set up MFA for a small team
+
+schedule:
+  articles_per_week: 3
+  newsletter_day: tuesday
+content_types: [comparison, how-to, checklist, threat-explainer]
+
+seo:
+  min_words: 1000
+  internal_links_per_article: 3
+
+monetization:
+  disclosure: >
+    Some links are affiliate links. We may earn a commission at no extra cost to
+    you. It never changes our recommendations.
+  affiliates: []           # add once approved (e.g. NordPass, Keeper, Passpack)
+  sponsorship_cpm_usd: 60
+
+distribution:
+  channels: [reddit, linkedin]
+  communities: [r/smallbusiness, r/sysadmin, r/msp]
+
+email:
+  provider: file
+  from_name: Secure Stack
+  signup_url: ""
+  signup_field: email
+
+analytics:
+  plausible_domain: ""
+
+landing:
+  headline: Protect your small business in 15 minutes a week, without an IT department.
+  subhead: >
+    One practical email every Tuesday: the security fix that matters most this
+    week, tool comparisons for small teams, and step-by-step setup guides.
+  bullets:
+    - "The one thing to fix this week, with exact steps. No jargon."
+    - "Honest comparisons of password managers, backups and device tools for small teams."
+    - "Plain-English alerts when a threat actually affects businesses like yours."
+  lead_magnet: "Free on signup: the 20-Point Small Business Security Checklist."
+  cta: Get the Tuesday brief
+
+review:
+  require_human_approval: true

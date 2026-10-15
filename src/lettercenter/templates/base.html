@@ -6,6 +6,7 @@
 <title>{% block title %}{{ pub.name }}{% endblock %}</title>
 <meta name="description" content="{% block description %}{{ pub.tagline }}{% endblock %}">
 <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="{{ pub.name }}">
+{% include "analytics.html" %}
 {% block head %}{% endblock %}
 <style>
   :root { --brand: {{ pub.brand.get('primary_color', '#2f5bea') }}; --accent: {{ pub.brand.get('accent_color', '#ffb020') }};

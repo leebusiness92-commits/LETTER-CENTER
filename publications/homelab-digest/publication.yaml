@@ -1,0 +1,74 @@
+slug: homelab-digest
+name: Homelab Digest
+tagline: The best self-hosted apps, mini PCs and NAS gear, every week.
+domain: ""
+status: active
+
+brand:
+  primary_color: "#7048e8"
+  accent_color: "#20c997"
+  logo_text: "Homelab Digest"
+
+audience: >
+  Hobbyists and tech professionals running home servers: mini PCs, NAS boxes,
+  Proxmox, Docker, and self-hosted apps like Jellyfin, Immich and Home
+  Assistant. From first-time builders to seasoned tinkerers.
+voice: >
+  Friendly, nerdy, precise. Real specs, power draw and benchmarks. Respect the
+  reader's skill; link to docs; always mention the trade-offs and the
+  free/open-source option.
+
+sources:
+  rss:
+    - https://www.reddit.com/r/selfhosted/top/.rss?t=week
+    - https://www.reddit.com/r/homelab/top/.rss?t=week
+seed_keywords:
+  - best mini pc for home server
+  - best nas for plex jellyfin
+  - immich vs google photos self hosted
+  - proxmox beginner guide
+  - low power home server build
+
+schedule:
+  articles_per_week: 3
+  newsletter_day: saturday
+content_types: [roundup, benchmark, how-to, app-spotlight]
+
+seo:
+  min_words: 1000
+  internal_links_per_article: 3
+
+monetization:
+  disclosure: >
+    Some links are affiliate links. We may earn a commission at no extra cost to
+    you. It never changes our recommendations.
+  affiliates: []
+  sponsorship_cpm_usd: 40
+
+distribution:
+  channels: [reddit, hacker-news, mastodon]
+  communities: [r/selfhosted, r/homelab, r/HomeServer]
+
+email:
+  provider: file
+  from_name: Homelab Digest
+  signup_url: ""
+  signup_field: email
+
+analytics:
+  plausible_domain: ""
+
+landing:
+  headline: Your weekly shortcut through the homelab and self-hosting world.
+  subhead: >
+    Every Saturday: the self-hosted apps worth trying, mini PC and NAS deals with
+    real power-draw numbers, and one guide you can finish in an afternoon.
+  bullets:
+    - "New and trending self-hosted apps, tested, with docker-compose snippets."
+    - "Hardware picks with idle watts, price per TB and real benchmarks."
+    - "One weekend project per issue, start to finish."
+  lead_magnet: "Free on signup: the Low-Power Home Server Build Guide."
+  cta: Get the Saturday digest
+
+review:
+  require_human_approval: true

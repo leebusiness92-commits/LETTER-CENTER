@@ -69,6 +69,15 @@ def cmd_publish(args, conn):
         print(f"[{pub.slug}] published {n} new article(s); site built at {out}/")
 
 
+def cmd_landing(args, conn):
+    for pub in _pubs(args.publication):
+        if not pub.landing:
+            continue
+        out = site.build_landing(pub)
+        note = "" if pub.email.get("signup_url") else "  (no signup form connected yet)"
+        print(f"[{pub.slug}] landing page at {out}/index.html{note}")
+
+
 def cmd_newsletter(args, conn):
     for pub in _pubs(args.publication):
         issue = newsletter.build_issue(conn, pub)
@@ -124,6 +133,8 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("publication"); s.add_argument("slug"); s.set_defaults(fn=cmd_approve)
     s = sub.add_parser("publish", help="publish approved articles and rebuild the site")
     s.add_argument("publication", nargs="?"); s.set_defaults(fn=cmd_publish)
+    s = sub.add_parser("landing", help="build demand-test landing pages")
+    s.add_argument("publication", nargs="?"); s.set_defaults(fn=cmd_landing)
     s = sub.add_parser("newsletter", help="build and send this week's issue")
     s.add_argument("publication", nargs="?"); s.set_defaults(fn=cmd_newsletter)
     s = sub.add_parser("niche", help="research and score candidate niches")

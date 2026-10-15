@@ -70,3 +70,12 @@ def test_controller_recommendations(conn, pub):
     assert recommend(m).action == "kill"
     m.age_days, m.subscribers, m.revenue, m.cost = 150, 1500, 900, 300
     assert recommend(m).action == "expand"
+
+
+@pytest.mark.parametrize("slug", ["outage-ready", "secure-stack", "homelab-digest"])
+def test_landing_pages_build(slug, tmp_path):
+    pub = load_publication(slug, ROOT / "publications")
+    out = site.build_landing(pub, tmp_path)
+    html = (out / "index.html").read_text()
+    assert pub.landing["headline"] in html.replace("&#39;", "'")
+    assert 'name="utm_source"' in html

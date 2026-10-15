@@ -82,6 +82,19 @@ def build(conn, pub: Publication, out_root: Path = Path("build")) -> Path:
     return out
 
 
+def build_landing(pub: Publication, out_root: Path = Path("build")) -> Path:
+    """Single-page landing site for the demand test (before any articles exist)."""
+    if not pub.landing.get("headline"):
+        raise ValueError(f"{pub.slug}: add a `landing:` section with at least a headline")
+    out = out_root / f"{pub.slug}-landing"
+    out.mkdir(parents=True, exist_ok=True)
+    html = env.get_template("landing.html").render(
+        pub=pub, landing=pub.landing, signup_url=pub.email.get("signup_url", "")
+    )
+    (out / "index.html").write_text(html)
+    return out
+
+
 def _write_feeds(out: Path, pub: Publication, base_url: str, articles: list[dict]) -> None:
     items = "".join(
         f"<item><title>{escape(a['title'])}</title><link>{base_url}/{a['slug']}/</link>"

@@ -57,6 +57,11 @@ def load_publication(slug: str, base: Path = PUBLICATIONS_DIR) -> Publication:
     return Publication(**{k: v for k, v in data.items() if k in known})
 
 
+def load_network(path: Path = Path("network.yaml")) -> dict[str, Any]:
+    """Settings shared by every publication (e.g. the signup form key)."""
+    return (yaml.safe_load(path.read_text()) or {}) if path.exists() else {}
+
+
 def list_publications(base: Path = PUBLICATIONS_DIR) -> list[Publication]:
     if not base.exists():
         return []

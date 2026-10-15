@@ -11,7 +11,7 @@ from pathlib import Path
 
 from . import dashboard, db, newsletter, pipeline, site
 from .agents import opportunity
-from .config import PUBLICATIONS_DIR, list_publications, load_publication
+from .config import PUBLICATIONS_DIR, list_publications, load_network, load_publication
 from .controller import portfolio
 from .llm import LLM, offline_mode
 
@@ -74,7 +74,8 @@ def cmd_landing(args, conn):
         if not pub.landing:
             continue
         out = site.build_landing(pub)
-        note = "" if pub.email.get("signup_url") else "  (no signup form connected yet)"
+        connected = pub.email.get("signup_url") or load_network().get("web3forms_access_key")
+        note = "" if connected else "  (no signup form connected yet)"
         print(f"[{pub.slug}] landing page at {out}/index.html{note}")
 
 

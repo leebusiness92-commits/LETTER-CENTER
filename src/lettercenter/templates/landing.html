@@ -44,14 +44,16 @@
   <section class="hero">
     <h1>{{ landing.headline }}</h1>
     <p class="sub">{{ landing.subhead | trim }}</p>
-    {% if not signup_url %}<p class="notice">Preview: no signup form connected yet. Set <code>email.signup_url</code> in this publication's config.</p>{% endif %}
-    <form id="signup" method="post" action="{{ signup_url or '#' }}" target="_blank">
+    {% if not signup_url and not web3forms_key %}<p class="notice">Preview: no signup form connected yet. Add a Web3Forms key to <code>network.yaml</code>.</p>{% endif %}
+    <form id="signup" method="post" action="{{ signup_url or '#' }}"{% if signup_url %} target="_blank"{% endif %}>
       <input type="email" name="{{ pub.email.get('signup_field', 'email') }}" placeholder="you@example.com" required aria-label="Email address">
       <input type="hidden" name="utm_source" id="utm_source">
       <input type="hidden" name="utm_campaign" id="utm_campaign">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
       <button type="submit">{{ landing.get('cta', 'Subscribe free') }}</button>
+      <p class="fine" id="error" role="alert" style="display:none">Something went wrong. Please try again.</p>
     </form>
-    <div class="thanks" id="thanks"><strong>You're in.</strong> Check your inbox to confirm your subscription.</div>
+    <div class="thanks" id="thanks"><strong>You're in.</strong> We'll email you {{ landing.get('lead_magnet_name', 'your free guide') }} and the first issue soon.</div>
     {% if landing.get('lead_magnet') %}<p class="magnet"><b>★</b> {{ landing.lead_magnet }}</p>{% endif %}
     <p class="fine">Free. One email a week. Unsubscribe in one click.</p>
   </section>
@@ -66,11 +68,40 @@
   var p = new URLSearchParams(location.search);
   document.getElementById('utm_source').value = p.get('utm_source') || 'direct';
   document.getElementById('utm_campaign').value = p.get('utm_campaign') || '';
-  document.getElementById('signup').addEventListener('submit', function (e) {
+  var form = document.getElementById('signup');
+  function done() {
     if (window.plausible) plausible('Signup', { props: { source: p.get('utm_source') || 'direct' } });
-    {% if not signup_url %}e.preventDefault();{% endif %}
-    this.style.display = 'none';
+    form.style.display = 'none';
     document.getElementById('thanks').style.display = 'block';
+  }
+  form.addEventListener('submit', function (e) {
+    {% if signup_url %}
+    done();
+    {% elif web3forms_key %}
+    e.preventDefault();
+    if (form.botcheck.checked) return;
+    var btn = form.querySelector('button'); btn.disabled = true;
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: {{ web3forms_key | tojson }},
+        subject: {{ ('New signup: ' ~ pub.name) | tojson }},
+        from_name: {{ pub.name | tojson }},
+        publication: {{ pub.slug | tojson }},
+        email: form.querySelector('input[type=email]').value,
+        utm_source: form.utm_source.value,
+        utm_campaign: form.utm_campaign.value
+      })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.success) { done(); } else { throw new Error(d.message); }
+    }).catch(function () {
+      btn.disabled = false; document.getElementById('error').style.display = 'block';
+    });
+    {% else %}
+    e.preventDefault();
+    done();
+    {% endif %}
   });
 })();
 </script>

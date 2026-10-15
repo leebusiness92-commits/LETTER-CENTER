@@ -79,3 +79,10 @@ def test_landing_pages_build(slug, tmp_path):
     html = (out / "index.html").read_text()
     assert pub.landing["headline"] in html.replace("&#39;", "'")
     assert 'name="utm_source"' in html
+
+
+def test_landing_uses_shared_web3forms_key(tmp_path):
+    pub = load_publication("outage-ready", ROOT / "publications")
+    html = (site.build_landing(pub, tmp_path, network={"web3forms_access_key": "test-key-123"}) / "index.html").read_text()
+    assert "api.web3forms.com/submit" in html and '"test-key-123"' in html
+    assert '"outage-ready"' in html and "no signup form connected" not in html

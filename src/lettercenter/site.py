@@ -11,7 +11,7 @@ from xml.sax.saxutils import escape
 import markdown
 from jinja2 import Environment, PackageLoader, select_autoescape
 
-from .config import Publication
+from .config import Publication, load_network
 
 env = Environment(loader=PackageLoader("lettercenter", "templates"), autoescape=select_autoescape(["html"]))
 
@@ -82,14 +82,22 @@ def build(conn, pub: Publication, out_root: Path = Path("build")) -> Path:
     return out
 
 
-def build_landing(pub: Publication, out_root: Path = Path("build")) -> Path:
-    """Single-page landing site for the demand test (before any articles exist)."""
+def build_landing(pub: Publication, out_root: Path = Path("build"), network: dict | None = None) -> Path:
+    """Single-page landing site for the demand test (before any articles exist).
+
+    Signups go to the publication's own form (email.signup_url) if set, otherwise
+    to the shared Web3Forms key in network.yaml, tagged with the publication slug.
+    """
     if not pub.landing.get("headline"):
         raise ValueError(f"{pub.slug}: add a `landing:` section with at least a headline")
+    network = load_network() if network is None else network
     out = out_root / f"{pub.slug}-landing"
     out.mkdir(parents=True, exist_ok=True)
     html = env.get_template("landing.html").render(
-        pub=pub, landing=pub.landing, signup_url=pub.email.get("signup_url", "")
+        pub=pub,
+        landing=pub.landing,
+        signup_url=pub.email.get("signup_url", ""),
+        web3forms_key=network.get("web3forms_access_key", ""),
     )
     (out / "index.html").write_text(html)
     return out

@@ -11,7 +11,7 @@ from pathlib import Path
 
 from . import dashboard, db, newsletter, pipeline, site
 from .agents import opportunity
-from .config import PUBLICATIONS_DIR, list_publications, load_network, load_publication
+from .config import PUBLICATIONS_DIR, list_publications, load_env, load_network, load_publication
 from .controller import portfolio
 from .llm import LLM, offline_mode
 
@@ -119,6 +119,7 @@ def cmd_track(args, conn):
 
 
 def main(argv: list[str] | None = None) -> None:
+    load_env()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="lc", description="LETTER-CENTER publishing engine")
     sub = p.add_subparsers(dest="cmd", required=True)

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -55,6 +56,17 @@ def load_publication(slug: str, base: Path = PUBLICATIONS_DIR) -> Publication:
         raise ValueError(f"{path}: missing required fields {missing}")
     known = Publication.__dataclass_fields__.keys()
     return Publication(**{k: v for k, v in data.items() if k in known})
+
+
+def load_env(path: Path = Path(".env")) -> None:
+    """Load KEY=value lines from .env into the environment. Real environment variables win."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
 
 
 def load_network(path: Path = Path("network.yaml")) -> dict[str, Any]:

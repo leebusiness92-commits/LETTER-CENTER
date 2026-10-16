@@ -1,4 +1,6 @@
 import json
+import os
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -6,7 +8,7 @@ import pytest
 from lettercenter import db, newsletter, pipeline, site
 from lettercenter.agents.factcheck import rule_checks
 from lettercenter.agents.opportunity import total_score
-from lettercenter.config import load_publication
+from lettercenter.config import load_env, load_publication
 from lettercenter.controller import metrics, recommend
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture
 def pub():
-    return load_publication("ai-tools-weekly", ROOT / "publications")
+    # The template may be paused in its config; tests always exercise it as active.
+    return replace(load_publication("ai-tools-weekly", ROOT / "publications"), status="active")
 
 
 @pytest.fixture
@@ -86,3 +89,14 @@ def test_landing_uses_shared_web3forms_key(tmp_path):
     html = (site.build_landing(pub, tmp_path, network={"web3forms_access_key": "test-key-123"}) / "index.html").read_text()
     assert "api.web3forms.com/submit" in html and '"test-key-123"' in html
     assert '"power-station-weekly"' in html and "no signup form connected" not in html
+
+
+def test_load_env_strips_values_and_keeps_real_env(tmp_path, monkeypatch):
+    monkeypatch.delenv("LC_TEST_KEY", raising=False)
+    monkeypatch.setenv("LC_TEST_SET", "real")
+    env = tmp_path / ".env"
+    env.write_text("# comment\nLC_TEST_KEY= sk-ant-abc \nLC_TEST_SET=from-file\n", encoding="utf-8")
+    load_env(env)
+    assert os.environ["LC_TEST_KEY"] == "sk-ant-abc"
+    assert os.environ["LC_TEST_SET"] == "real"
+    monkeypatch.delenv("LC_TEST_KEY")

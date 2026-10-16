@@ -1,0 +1,72 @@
+slug: outage-ready
+name: Outage Ready
+tagline: Honest, data-driven advice on home backup power and portable power stations.
+domain: ""                 # set once a domain is chosen
+status: active
+
+brand:
+  primary_color: "#d9480f"
+  accent_color: "#2b8a3e"
+  logo_text: "Outage Ready"
+
+audience: >
+  US homeowners and renters who want backup power for outages, storms, RVs or
+  camping, and are comparing portable power stations, home batteries and solar
+  generators, usually spending $300 to $5,000.
+voice: >
+  Calm, practical, numbers-first. Explain watts, watt-hours and run times in
+  plain English. Never fear-monger. Flag safety issues clearly and defer to
+  licensed electricians for anything wired into a home.
+
+sources:
+  rss: []
+seed_keywords:
+  - best portable power station
+  - how long will a power station run a refrigerator
+  - home battery backup vs generator
+  - EcoFlow vs Anker SOLIX
+  - solar generator for power outages
+
+schedule:
+  articles_per_week: 3
+  newsletter_day: thursday
+content_types: [comparison, how-to, deal-alert, explainer]
+
+seo:
+  min_words: 1000
+  internal_links_per_article: 3
+
+monetization:
+  disclosure: >
+    Some links are affiliate links. We may earn a commission at no extra cost to
+    you. It never changes our recommendations.
+  affiliates: []           # add programs once approved (e.g. Anker SOLIX, EcoFlow)
+  sponsorship_cpm_usd: 35
+
+distribution:
+  channels: [reddit, facebook-groups, youtube-shorts]
+  communities: [r/preppers, r/SolarDIY, r/GoRVing]
+
+email:
+  provider: file
+  from_name: Outage Ready
+  signup_url: ""           # paste your Beehiiv/Buttondown form action URL here
+  signup_field: email
+
+analytics:
+  plausible_domain: ""
+
+landing:
+  headline: Know exactly what your backup power can run, before the lights go out.
+  subhead: >
+    One short email a week: tested comparisons, real run-time numbers, and price
+    drops on power stations and home batteries. No hype, no fear-mongering.
+  bullets:
+    - "Run-time math done for you: fridge, CPAP, sump pump, Wi-Fi, space heater."
+    - "Price-per-watt-hour tracking, so you know a real deal from a fake one."
+    - "Plain-English buying guides for every budget, from $300 to whole-home."
+  lead_magnet: "Free on signup: the Power Station Run-Time Cheat Sheet."
+  cta: Get the weekly brief
+
+review:
+  require_human_approval: true

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Dashboard</title>
+<style>
+  :root { --bg: #f6f7f9; --card: #fff; --text: #1d1f24; --muted: #5d6270; --line: #e3e6ec;
+          --good: #1a7f4b; --bad: #c0392b; --warn: #b7791f; --info: #2f5bea; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111318; --card: #1a1d24; --text: #e9ebf0; --muted: #a0a6b4; --line: #2a2e38;
+            --good: #4cc38a; --bad: #ff6b5b; --warn: #f0b429; --info: #7c9cff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .muted { color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0 24px; }
+  .tile, .pub { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .tile b { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+  .pubs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .pub h2 { font-size: 1.1rem; margin: 0; display: flex; justify-content: space-between; gap: 8px; }
+  .badge { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1px solid currentColor; }
+  .expand { color: var(--good); } .kill, .pause { color: var(--bad); } .improve { color: var(--warn); } .build, .hold { color: var(--info); }
+  dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 12px 0; font-variant-numeric: tabular-nums; }
+  dt { color: var(--muted); } dd { margin: 0; text-align: right; }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+</style>
+</head>
+<body><div class="wrap">
+  <h1>Portfolio Dashboard</h1>
+  <p class="muted">Generated {{ generated }} · {{ rows|length }} publications</p>
+  <div class="tiles">
+    <div class="tile"><span class="muted">Subscribers</span><b>{{ "{:,.0f}".format(totals.subscribers) }}</b></div>
+    <div class="tile"><span class="muted">Pageviews</span><b>{{ "{:,.0f}".format(totals.pageviews) }}</b></div>
+    <div class="tile"><span class="muted">Revenue</span><b>${{ "{:,.2f}".format(totals.revenue) }}</b></div>
+    <div class="tile"><span class="muted">Costs</span><b>${{ "{:,.2f}".format(totals.cost) }}</b></div>
+    <div class="tile"><span class="muted">Profit</span><b>${{ "{:,.2f}".format(totals.revenue - totals.cost) }}</b></div>
+  </div>
+  <div class="pubs">
+  {% for r in rows %}
+    <section class="pub">
+      <h2>{{ r.name }} <span class="badge {{ r.action }}">{{ r.action }}</span></h2>
+      <dl>
+        <dt>Age</dt><dd>{{ r.age_days }} days</dd>
+        <dt>Published articles</dt><dd>{{ r.articles }}</dd>
+        <dt>Pageviews</dt><dd>{{ "{:,.0f}".format(r.pageviews) }}</dd>
+        <dt>Subscribers</dt><dd>{{ "{:,.0f}".format(r.subscribers) }}</dd>
+        <dt>Signup rate</dt><dd>{{ pct(r.signup_rate) }}</dd>
+        <dt>Open rate</dt><dd>{{ pct(r.open_rate) }}</dd>
+        <dt>Click rate</dt><dd>{{ pct(r.click_rate) }}</dd>
+        <dt>Revenue</dt><dd>${{ "{:,.2f}".format(r.revenue) }}</dd>
+        <dt>Costs</dt><dd>${{ "{:,.2f}".format(r.cost) }}</dd>
+        <dt>Profit</dt><dd>${{ "{:,.2f}".format(r.profit) }}</dd>
+        <dt>Cost / subscriber</dt><dd>{{ money(r.cost_per_subscriber) }}</dd>
+        <dt>Revenue / subscriber</dt><dd>{{ money(r.revenue_per_subscriber) }}</dd>
+      </dl>
+      {% if r.signups_by_source %}<p class="muted">Signups by source: {% for s, v in r.signups_by_source.items() %}{{ s }} {{ v|int }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+      <ul>{% for reason in r.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+    </section>
+  {% endfor %}
+  </div>
+</div></body>
+</html>

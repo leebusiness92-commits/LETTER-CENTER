@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ pub.name }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ pub.tagline }}{% endblock %}">
+<link rel="alternate" type="application/rss+xml" href="/rss.xml" title="{{ pub.name }}">
+{% include "analytics.html" %}
+{% block head %}{% endblock %}
+<style>
+  :root { --brand: {{ pub.brand.get('primary_color', '#2f5bea') }}; --accent: {{ pub.brand.get('accent_color', '#ffb020') }};
+          --bg: #ffffff; --text: #1d1f24; --muted: #5d6270; --line: #e6e8ee; --card: #f7f8fb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111318; --text: #e9ebf0; --muted: #a0a6b4; --line: #2a2e38; --card: #1a1d24; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 system-ui, -apple-system, Segoe UI, sans-serif; }
+  a { color: var(--brand); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+  header { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .logo { font-weight: 800; text-decoration: none; color: var(--text); }
+  .logo span { color: var(--brand); }
+  main { padding: 28px 0 48px; }
+  h1 { line-height: 1.2; font-size: 2rem; margin: 0 0 8px; }
+  .muted { color: var(--muted); font-size: .92rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 16px 0; }
+  .signup input { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: var(--bg); color: var(--text); }
+  .signup button { margin-top: 8px; width: 100%; padding: 12px; border: 0; border-radius: 8px; background: var(--brand); color: #fff; font-weight: 700; font: inherit; cursor: pointer; }
+  .disclosure { font-size: .85rem; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; }
+  article img { max-width: 100%; }
+  table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+  th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+  footer { border-top: 1px solid var(--line); padding: 20px 0; font-size: .85rem; color: var(--muted); }
+  #q { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: var(--bg); color: var(--text); }
+  .post { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .post a { font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="/">{{ pub.brand.get('logo_text', pub.name) }}<span>.</span></a>
+  <a href="#subscribe">Subscribe</a>
+</div></header>
+<main><div class="wrap">
+{% block content %}{% endblock %}
+<section class="card signup" id="subscribe">
+  <strong>Get {{ pub.name }} in your inbox</strong>
+  <p class="muted">{{ pub.tagline }} Free, weekly, unsubscribe anytime.</p>
+  <form method="post" action="{{ pub.email.get('signup_url', '#') }}">
+    <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+</div></main>
+<footer><div class="wrap">
+  © {{ pub.name }} · <a href="/rss.xml">RSS</a>
+  {% if pub.monetization.get('disclosure') %}<p>{{ pub.monetization.disclosure }}</p>{% endif %}
+</div></footer>
+</body>
+</html>

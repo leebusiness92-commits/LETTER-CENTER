@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ seo.get('title_tag') or article.title }}{% endblock %}
+{% block description %}{{ article.meta_description }}{% endblock %}
+{% block head %}
+<link rel="canonical" href="{{ base_url }}/{{ article.slug }}/">
+<script type="application/ld+json">
+{{ {"@context": "https://schema.org", "@type": "Article", "headline": article.title,
+    "description": article.meta_description, "datePublished": article.published_at,
+    "publisher": {"@type": "Organization", "name": pub.name}} | tojson }}
+</script>
+{% if faq_ld %}<script type="application/ld+json">{{ faq_ld | tojson }}</script>{% endif %}
+{% endblock %}
+{% block content %}
+<article>
+  <h1>{{ article.title }}</h1>
+  <p class="muted">{{ (article.published_at or '')[:10] }}</p>
+  {% if show_disclosure %}<p class="disclosure">{{ pub.monetization.get('disclosure', 'This article contains affiliate links.') }}</p>{% endif %}
+  {{ body_html | safe }}
+  {% if seo.get('faq') %}
+  <h2>FAQ</h2>
+  {% for f in seo.faq %}<h3>{{ f.question }}</h3><p>{{ f.answer }}</p>{% endfor %}
+  {% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,6 @@
+# Settings shared by all publications.
+
+# Demand-test signups: one free Web3Forms key collects signups for every landing page.
+# Get a key at https://web3forms.com (enter your email; the key is emailed to you).
+# It is a public key by design (it appears in the page HTML), so it is safe to commit.
+web3forms_access_key: ""

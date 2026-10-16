@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pub.name }}: {{ pub.tagline }}</title>
+<meta name="description" content="{{ landing.subhead | trim }}">
+<meta property="og:title" content="{{ pub.name }}">
+<meta property="og:description" content="{{ landing.headline }}">
+{% include "analytics.html" %}
+<style>
+  :root { --brand: {{ pub.brand.get('primary_color', '#2f5bea') }}; --accent: {{ pub.brand.get('accent_color', '#ffb020') }};
+          --bg: #ffffff; --text: #1d1f24; --muted: #5d6270; --line: #e6e8ee; --card: #f7f8fb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111318; --text: #e9ebf0; --muted: #a0a6b4; --line: #2a2e38; --card: #1a1d24; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, Segoe UI, sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 18px 0; }
+  .logo { font-weight: 800; font-size: 1.1rem; }
+  .logo span { color: var(--brand); }
+  .hero { padding: 24px 0 8px; }
+  h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 1.08rem; margin: 0 0 22px; }
+  form { display: flex; flex-direction: column; gap: 10px; }
+  input[type=email] { padding: 14px; font: inherit; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); }
+  button { padding: 14px; font: inherit; font-weight: 700; border: 0; border-radius: 10px; background: var(--brand); color: #fff; cursor: pointer; }
+  button:hover { filter: brightness(1.08); }
+  .magnet { font-size: .95rem; margin: 10px 0 0; }
+  .magnet b { color: var(--accent); }
+  .fine { color: var(--muted); font-size: .85rem; margin-top: 8px; }
+  .notice { background: #fff3bf; color: #5c3c00; border-radius: 8px; padding: 10px 12px; font-size: .9rem; }
+  ul.benefits { list-style: none; padding: 0; margin: 32px 0; display: grid; gap: 12px; }
+  ul.benefits li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 14px 44px; position: relative; }
+  ul.benefits li::before { content: "✓"; position: absolute; left: 16px; top: 13px; color: var(--brand); font-weight: 800; }
+  .thanks { display: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  footer { color: var(--muted); font-size: .85rem; padding: 28px 0 40px; border-top: 1px solid var(--line); margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="logo">{{ pub.brand.get('logo_text', pub.name) }}<span>.</span></div></header>
+  <section class="hero">
+    <h1>{{ landing.headline }}</h1>
+    <p class="sub">{{ landing.subhead | trim }}</p>
+    {% if not signup_url and not web3forms_key %}<p class="notice">Preview: no signup form connected yet. Add a Web3Forms key to <code>network.yaml</code>.</p>{% endif %}
+    <form id="signup" method="post" action="{{ signup_url or '#' }}"{% if signup_url %} target="_blank"{% endif %}>
+      <input type="email" name="{{ pub.email.get('signup_field', 'email') }}" placeholder="you@example.com" required aria-label="Email address">
+      <input type="hidden" name="utm_source" id="utm_source">
+      <input type="hidden" name="utm_campaign" id="utm_campaign">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+      <button type="submit">{{ landing.get('cta', 'Subscribe free') }}</button>
+      <p class="fine" id="error" role="alert" style="display:none">Something went wrong. Please try again.</p>
+    </form>
+    <div class="thanks" id="thanks"><strong>You're in.</strong> We'll email you {{ landing.get('lead_magnet_name', 'your free guide') }} and the first issue soon.</div>
+    {% if landing.get('lead_magnet') %}<p class="magnet"><b>★</b> {{ landing.lead_magnet }}</p>{% endif %}
+    <p class="fine">Free. One email a week. Unsubscribe in one click.</p>
+  </section>
+  <ul class="benefits">
+    {% for b in landing.get('bullets', []) %}<li>{{ b }}</li>{% endfor %}
+  </ul>
+  <footer>© {{ pub.name }} · We never sell or share your email.</footer>
+</div>
+<script>
+(function () {
+  // Keep ad/community attribution: ?utm_source=reddit&utm_campaign=test1
+  var p = new URLSearchParams(location.search);
+  document.getElementById('utm_source').value = p.get('utm_source') || 'direct';
+  document.getElementById('utm_campaign').value = p.get('utm_campaign') || '';
+  var form = document.getElementById('signup');
+  function done() {
+    if (window.plausible) plausible('Signup', { props: { source: p.get('utm_source') || 'direct' } });
+    form.style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+  }
+  form.addEventListener('submit', function (e) {
+    {% if signup_url %}
+    done();
+    {% elif web3forms_key %}
+    e.preventDefault();
+    if (form.botcheck.checked) return;
+    var btn = form.querySelector('button'); btn.disabled = true;
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: {{ web3forms_key | tojson }},
+        subject: {{ ('New signup: ' ~ pub.name) | tojson }},
+        from_name: {{ pub.name | tojson }},
+        publication: {{ pub.slug | tojson }},
+        email: form.querySelector('input[type=email]').value,
+        utm_source: form.utm_source.value,
+        utm_campaign: form.utm_campaign.value
+      })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.success) { done(); } else { throw new Error(d.message); }
+    }).catch(function () {
+      btn.disabled = false; document.getElementById('error').style.display = 'block';
+    });
+    {% else %}
+    e.preventDefault();
+    done();
+    {% endif %}
+  });
+})();
+</script>
+</body>
+</html>

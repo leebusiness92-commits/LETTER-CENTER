@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ pub.name }}</h1>
+<p class="muted">{{ pub.tagline }}</p>
+<input id="q" type="search" placeholder="Search articles…" aria-label="Search articles">
+<div id="list">
+{% for a in articles %}
+  <div class="post"><a href="/{{ a.slug }}/">{{ a.title }}</a><div class="muted">{{ a.meta_description }}</div></div>
+{% else %}
+  <p class="muted">First articles coming soon.</p>
+{% endfor %}
+</div>
+<script>
+(function () {
+  var q = document.getElementById('q'), list = document.getElementById('list'), idx = null;
+  q.addEventListener('input', function () {
+    var run = function () {
+      var term = q.value.toLowerCase().trim();
+      var hits = idx.filter(function (a) { return !term || (a.t + ' ' + a.d).toLowerCase().indexOf(term) > -1; });
+      list.innerHTML = hits.map(function (a) {
+        var el = document.createElement('div'); el.className = 'post';
+        var link = document.createElement('a'); link.href = a.u; link.textContent = a.t;
+        var d = document.createElement('div'); d.className = 'muted'; d.textContent = a.d;
+        el.appendChild(link); el.appendChild(d); return el.outerHTML;
+      }).join('') || '<p class="muted">No matches.</p>';
+    };
+    if (idx) return run();
+    fetch('/search.json').then(function (r) { return r.json(); }).then(function (d) { idx = d; run(); });
+  });
+})();
+</script>
+{% endblock %}

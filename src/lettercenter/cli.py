@@ -27,7 +27,7 @@ def cmd_new(args, conn):
         sys.exit(f"{dst} already exists")
     shutil.copytree(src, dst)
     cfg = dst / "publication.yaml"
-    cfg.write_text(cfg.read_text().replace(f"slug: {args.template}", f"slug: {args.slug}", 1))
+    cfg.write_text(cfg.read_text(encoding="utf-8").replace(f"slug: {args.template}", f"slug: {args.slug}", 1), encoding="utf-8")
     print(f"Created {cfg}. Edit name, audience, voice, sources and monetization, then run `lc run {args.slug}`.")
 
 
@@ -94,7 +94,7 @@ def cmd_niche(args, conn):
     cards = sorted((opportunity.score_niche(llm, n) for n in args.niches), key=lambda c: -c["total"])
     out = Path("research") / "niche-scores.json"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps(cards, indent=2))
+    out.write_text(json.dumps(cards, indent=2), encoding="utf-8")
     for c in cards:
         print(f"{c['total']:5.1f}  {c['niche']}  —  {c['summary'][:100]}")
     print(f"\nFull scorecards: {out}")

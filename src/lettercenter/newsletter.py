@@ -27,7 +27,7 @@ class FileProvider:
         folder = self.root / pub.slug
         folder.mkdir(parents=True, exist_ok=True)
         path = folder / f"{datetime.now(timezone.utc):%Y-%m-%d}.html"
-        path.write_text(f"<!-- Subject: {escape(subject)} -->\n{html}")
+        path.write_text(f"<!-- Subject: {escape(subject)} -->\n{html}", encoding="utf-8")
         return str(path)
 
 

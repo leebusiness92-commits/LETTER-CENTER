@@ -49,7 +49,7 @@ def load_publication(slug: str, base: Path = PUBLICATIONS_DIR) -> Publication:
     path = base / slug / "publication.yaml"
     if not path.exists():
         raise FileNotFoundError(f"No publication config at {path}")
-    data = yaml.safe_load(path.read_text()) or {}
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     missing = [k for k in REQUIRED if not data.get(k)]
     if missing:
         raise ValueError(f"{path}: missing required fields {missing}")
@@ -59,7 +59,7 @@ def load_publication(slug: str, base: Path = PUBLICATIONS_DIR) -> Publication:
 
 def load_network(path: Path = Path("network.yaml")) -> dict[str, Any]:
     """Settings shared by every publication (e.g. the signup form key)."""
-    return (yaml.safe_load(path.read_text()) or {}) if path.exists() else {}
+    return (yaml.safe_load(path.read_text(encoding="utf-8")) or {}) if path.exists() else {}
 
 
 def list_publications(base: Path = PUBLICATIONS_DIR) -> list[Publication]:

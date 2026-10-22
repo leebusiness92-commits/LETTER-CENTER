@@ -85,7 +85,8 @@ def test_landing_pages_build(slug, tmp_path):
 
 
 def test_landing_uses_shared_web3forms_key(tmp_path):
-    pub = load_publication("power-station-weekly", ROOT / "publications")
+    # No publication form of its own, so the shared Web3Forms key is used.
+    pub = replace(load_publication("power-station-weekly", ROOT / "publications"), email={})
     html = (site.build_landing(pub, tmp_path, network={"web3forms_access_key": "test-key-123"}) / "index.html").read_text()
     assert "api.web3forms.com/submit" in html and '"test-key-123"' in html
     assert '"power-station-weekly"' in html and "no signup form connected" not in html

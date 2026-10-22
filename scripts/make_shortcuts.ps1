@@ -1,7 +1,8 @@
 # Creates the "Letter Center" Desktop shortcut. It gets its own AppUserModelID so Windows
 # pins it as its own taskbar icon (not a generic "Python" button).
-# Run from anywhere:  powershell -ExecutionPolicy Bypass -File scripts\make_shortcuts.ps1
-$repo    = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
+# Run from anywhere:  powershell -ExecutionPolicy Bypass -File scripts\make_shortcuts.ps1 [-Repo <folder>]
+param([string]$Repo = (Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)))
+$repo    = $Repo
 $desktop = [Environment]::GetFolderPath('Desktop')
 $pythonw = Join-Path $repo '.venv\Scripts\pythonw.exe'
 $icon    = Join-Path $repo 'src\lettercenter\app_ui\icon.ico'

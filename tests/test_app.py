@@ -115,6 +115,24 @@ def test_publish_without_cloudflare_builds_locally(conn, pub, tmp_path, monkeypa
     assert conn.execute("SELECT status FROM articles WHERE slug=?", (slug,)).fetchone()[0] == "published"
 
 
+def test_attach_domain_adds_once(monkeypatch):
+    import io
+
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "acct")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "tok")
+    calls = []
+
+    def fake(req, timeout=0):
+        calls.append(req.get_method())
+        body = {"result": [{"name": "already.com"}]} if req.get_method() == "GET" else {"result": {"status": "pending"}}
+        return io.BytesIO(json.dumps(body).encode())
+
+    monkeypatch.setattr(deploy.urllib.request, "urlopen", fake)
+    assert deploy.attach_domain("p", "already.com") == {"ok": True, "status": "already connected"}
+    assert deploy.attach_domain("p", "powerstationweekly.com") == {"ok": True, "status": "pending"}
+    assert calls == ["GET", "GET", "POST"]
+
+
 def test_api_requires_token(tmp_path, monkeypatch):
     monkeypatch.chdir(ROOT)
     server, url, token = app.serve(db_path=str(tmp_path / "t.db"))

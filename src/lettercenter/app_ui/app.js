@@ -368,6 +368,10 @@ function resultSection(res) {
   const parts = [h("h2", null, "Published")];
   const d = res.deploy || {};
   parts.push(h("p", { class: "result" }, d.ok ? `Your site is live at ${d.url}.` : `Site built on this computer. ${d.reason || ""}`));
+  if (d.domain && !d.domain.ok) parts.push(h("p", { class: "result" }, d.domain.reason));
+  if (d.domain && d.domain.ok && d.domain.status !== "active" && d.domain.status !== "already connected") {
+    parts.push(h("p", { class: "result" }, "Your domain is connecting. It can take a few minutes before it opens."));
+  }
   if (d.ok) parts.push(h("button", { type: "button", class: "btn quiet", onclick: () => openLink(d.url) }, "Open live site"));
   else parts.push(h("button", { type: "button", class: "btn quiet", onclick: () => openLink("site") }, "Preview your site"));
   if (res.newsletter) parts.push(h("p", { class: "result" }, res.newsletter.ok ? `Newsletter issue "${res.newsletter.subject}" saved. ${res.newsletter.note}` : res.newsletter.reason));

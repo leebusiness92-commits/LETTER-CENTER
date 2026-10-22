@@ -5,11 +5,14 @@ Needs CLOUDFLARE_API_TOKEN (permission: Cloudflare Pages, Edit) and CLOUDFLARE_A
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 from .config import Publication
@@ -54,7 +57,31 @@ def deploy(pub: Publication, site_dir: Path) -> dict:
     if done.returncode != 0:
         return {"ok": False, "reason": "The upload to Cloudflare failed.", "log": _tail(done)}
     urls = re.findall(r"https://[\w.-]+\.pages\.dev\S*", done.stdout)
-    return {"ok": True, "url": f"https://{name}.pages.dev", "deployment_url": urls[-1] if urls else None}
+    result = {"ok": True, "url": f"https://{name}.pages.dev", "deployment_url": urls[-1] if urls else None}
+    if pub.domain:
+        result["domain"] = attach_domain(name, pub.domain)
+        if result["domain"].get("ok"):
+            result["url"] = f"https://{pub.domain}"
+    return result
+
+
+def attach_domain(project: str, domain: str) -> dict:
+    """Point the custom domain at the Pages project. Cloudflare adds the DNS record itself
+    when the domain's zone is in the same account."""
+    account, token = os.environ["CLOUDFLARE_ACCOUNT_ID"], os.environ["CLOUDFLARE_API_TOKEN"]
+    base = f"https://api.cloudflare.com/client/v4/accounts/{account}/pages/projects/{project}/domains"
+    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+    try:
+        with urllib.request.urlopen(urllib.request.Request(base, headers=headers), timeout=20) as r:
+            if any(d.get("name") == domain for d in json.load(r).get("result") or []):
+                return {"ok": True, "status": "already connected"}
+        req = urllib.request.Request(base, data=json.dumps({"name": domain}).encode(), headers=headers, method="POST")
+        with urllib.request.urlopen(req, timeout=20) as r:
+            status = (json.load(r).get("result") or {}).get("status", "pending")
+        return {"ok": True, "status": status}
+    except (urllib.error.URLError, ValueError, KeyError) as exc:
+        detail = exc.read().decode(errors="replace")[:300] if isinstance(exc, urllib.error.HTTPError) else str(exc)
+        return {"ok": False, "reason": f"Couldn't connect {domain} automatically: {detail}"}
 
 
 def _tail(p: subprocess.CompletedProcess) -> str:

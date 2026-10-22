@@ -193,6 +193,26 @@ def test_newsletter_checkbox_says_who_gets_it(pub):
     assert app.newsletter_label(replace(pub, email={"provider": "file"}), 0) == "Newsletter (saved as a file)"
 
 
+def test_site_pages_and_analytics(conn, pub, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    from lettercenter import site
+
+    out = site.build(conn, pub)
+    for slug in ("about", "contact", "privacy"):
+        assert (out / slug / "index.html").exists()
+        assert f"/{slug}/</loc>" in (out / "sitemap.xml").read_text(encoding="utf-8")
+    privacy = (out / "privacy" / "index.html").read_text(encoding="utf-8")
+    assert "Buttondown" in privacy and "don't run visitor analytics" in privacy
+    assert "cloudflareinsights" not in (out / "index.html").read_text(encoding="utf-8")
+    assert "Reply to any issue" not in privacy and "reply to any issue" in (out / "contact" / "index.html").read_text(encoding="utf-8")
+
+    tracked = replace(pub, analytics={"cloudflare_token": "abc123"}, email={**pub.email, "contact": "hello@example.com"})
+    out = site.build(conn, tracked)
+    assert 'data-cf-beacon=\'{"token": "abc123"}\'' in (out / "index.html").read_text(encoding="utf-8")
+    assert "Cloudflare Web Analytics" in (out / "privacy" / "index.html").read_text(encoding="utf-8")
+    assert "mailto:hello@example.com" in (out / "contact" / "index.html").read_text(encoding="utf-8")
+
+
 def test_attach_domain_adds_once(monkeypatch):
     import io
 

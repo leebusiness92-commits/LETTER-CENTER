@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} | {{ pub.name }}{% endblock %}
+{% block description %}{{ page_description }}{% endblock %}
+{% block head %}
+<link rel="canonical" href="{{ base_url }}/{{ page_slug }}/">
+<style>
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; }
+  .page h1 { font-family: var(--serif); font-size: clamp(32px, 4.4vw, 44px); line-height: 1.1; color: var(--ink); margin: 10px 0 18px; }
+  .page .body { max-width: 680px; font-family: var(--serif); font-size: 19px; line-height: 1.7; color: #1f2125; }
+  .page .body h2 { font-size: 26px; margin: 34px 0 10px; color: var(--ink); }
+  .page .body a { color: var(--brand); }
+  .page .body ul { padding-left: 24px; }
+  .page .body li { margin-bottom: 6px; }
+  .page .updated { font-family: var(--sans); font-size: 14px; color: var(--muted); }
+  @media (max-width: 900px) { .page { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+{% block content %}
+<div class="page">
+  <article>
+    <div class="kicker">{{ pub.name }}</div>
+    <h1>{{ page_title }}</h1>
+    <div class="body">{% block page_body %}{% endblock %}</div>
+  </article>
+  <aside>{% include "_signup.html" %}</aside>
+</div>
+{% endblock %}

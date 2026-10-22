@@ -61,6 +61,9 @@
   footer { border-top: 1px solid var(--line); background: var(--soft); padding: 28px 0 36px; font-size: 13px; color: var(--muted); }
   footer .name { font-family: var(--serif); font-weight: 700; font-size: 22px; color: var(--ink); }
   footer p { max-width: 720px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0; }
+  .foot-links a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  .foot-links a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -75,7 +78,7 @@
 <nav class="sections" aria-label="Sections"><div class="wrap">
   <a href="/">Home</a>
   <a href="/#latest">Latest</a>
-  <a href="/rss.xml">RSS</a>
+  <a href="/about/">About</a>
   <form action="/" role="search"><input id="q" type="search" name="q" placeholder="Search" aria-label="Search articles"></form>
   <a class="sub" href="#subscribe">Subscribe</a>
 </div></nav>
@@ -86,7 +89,8 @@
   <div class="name">{{ pub.name }}</div>
   <p>{{ pub.tagline }}</p>
   {% if pub.monetization.get('disclosure') %}<p>{{ pub.monetization.disclosure }}</p>{% endif %}
-  <p>© {{ pub.name }} · <a href="/rss.xml">RSS</a></p>
+  <nav class="foot-links" aria-label="Site"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/rss.xml">RSS</a></nav>
+  <p>© {{ pub.name }}</p>
 </div></footer>
 {% block scripts %}{% endblock %}
 </body>

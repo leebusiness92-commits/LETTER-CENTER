@@ -133,6 +133,26 @@ def test_attach_domain_adds_once(monkeypatch):
     assert calls == ["GET", "GET", "POST"]
 
 
+def test_ensure_project_creates_only_when_missing(monkeypatch):
+    import io
+
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "acct")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "tok")
+    existing, calls = {"have"}, []
+
+    def fake(req, timeout=0):
+        calls.append((req.get_method(), req.full_url.rsplit("/projects", 1)[1]))
+        name = req.full_url.rsplit("/", 1)[1]
+        if req.get_method() == "GET" and name not in existing:
+            raise urllib.error.HTTPError(req.full_url, 404, "not found", {}, io.BytesIO(b"{}"))
+        return io.BytesIO(b'{"result": {}}')
+
+    monkeypatch.setattr(deploy.urllib.request, "urlopen", fake)
+    assert deploy.ensure_project("have") == {"ok": True}
+    assert deploy.ensure_project("new") == {"ok": True, "created": True}
+    assert calls == [("GET", "/have"), ("GET", "/new"), ("POST", "")]
+
+
 def test_api_requires_token(tmp_path, monkeypatch):
     monkeypatch.chdir(ROOT)
     server, url, token = app.serve(db_path=str(tmp_path / "t.db"))

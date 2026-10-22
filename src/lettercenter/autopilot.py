@@ -132,14 +132,17 @@ def on_writer_done(conn, pub: Publication, job: dict, slug: str | None, error: s
         notify("Letter Center: the writer stopped", f"{job.get('title')}: {error or 'no article saved'}")
         return
     status = conn.execute("SELECT status FROM articles WHERE publication=? AND slug=?", (pub.slug, slug)).fetchone()
-    if not status or status[0] != "needs_review":
+    revision = writer_job.pending(conn, pub.slug, slug)
+    if not status or (status[0] != "needs_review" and not revision):
         return
-    note(conn, pub, "checking", slug)
+    note(conn, pub, "checking", slug, "revision of a live article" if revision else "")
     checker.start(conn, pub, slug, _db_path(conn), on_done=after_check)
 
 
 def after_check(conn, pub: Publication, slug: str, verdict: dict) -> None:
     title = (conn.execute("SELECT title FROM articles WHERE publication=? AND slug=?", (pub.slug, slug)).fetchone() or [slug])[0]
+    if writer_job.pending(conn, pub.slug, slug):
+        return _after_revision_check(conn, pub, slug, title, verdict)
     if verdict.get("passed"):
         note(conn, pub, "check_passed", slug, f"{verdict.get('claims_found')}/{verdict.get('claims_total')} claims confirmed")
         if published_this_week(conn, pub) < int(settings(conn, pub)["weekly_cap"]):
@@ -167,6 +170,34 @@ def after_check(conn, pub: Publication, slug: str, verdict: dict) -> None:
     records.sync_async(conn, f"held {slug}")
 
 
+def _after_revision_check(conn, pub: Publication, slug: str, title: str, verdict: dict) -> None:
+    """A rewrite of a live article: swap it in only if it passed; otherwise the live version stays."""
+    if verdict.get("passed"):
+        writer_job.apply_pending(conn, pub.slug, slug)
+        result = publishing.rebuild_and_deploy(conn, pub, [f"https://{pub.domain}/{slug}/"] if pub.domain else None)
+        ok = result["deploy"].get("ok")
+        note(conn, pub, "republished", slug, f"{verdict.get('claims_found')}/{verdict.get('claims_total')} claims confirmed; "
+             + (result["deploy"].get("url") if ok else result["deploy"].get("reason", "")))
+        notify("Letter Center updated an article" if ok else "Letter Center: update problem",
+               f"{title} passed the independent check and is live." if ok else f"{title}: {result['deploy'].get('reason')}")
+        records.sync_async(conn, f"republished {slug}")
+        return
+    reasons = verdict.get("reasons") or ["failed"]
+    note(conn, pub, "revision_failed", slug, " | ".join(reasons)[:900])
+    if checker.attempts(conn, pub.slug, slug) < MAX_CHECKS:
+        try:
+            writer_job.start_revise(conn, pub, slug, "The independent checker rejected this rewrite. Fix every point, "
+                                    "re-checking each against its source:\n- " + "\n- ".join(reasons[:25]), _db_path(conn))
+            note(conn, pub, "rewriting", slug)
+            return
+        except RuntimeError as exc:
+            reasons.append(str(exc))
+    writer_job.drop_pending(conn, pub.slug, slug)
+    note(conn, pub, "revision_rejected", slug, "the live version stays; the rewrite failed the check twice")
+    notify("Letter Center: a rewrite needs you", f"The rewrite of \"{title}\" failed the check twice. The live version is unchanged.")
+    records.sync_async(conn, f"rewrite rejected {slug}")
+
+
 def publish(conn, pub: Publication, slug: str, title: str) -> None:
     result = publishing.publish(conn, pub, slug, ["site"], by="autopilot")
     ok = result["deploy"].get("ok")
@@ -184,12 +215,13 @@ def tick(conn, pub: Publication, now: datetime | None = None, wait: bool = False
     register()
     now = now or datetime.now()
     did = []
+    interrupted = writer_job.recover(conn, {pub.slug: pub})
     _recover(conn, pub)
     if not enabled(conn, pub):
         return ["autopilot is off"]
     s = settings(conn, pub)
     cap = int(s["weekly_cap"])
-    today = DAYS[now.weekday()]
+    did += _resume(conn, pub, interrupted)
 
     # articles that passed but waited for a new week
     for row in conn.execute("SELECT slug, title FROM articles WHERE publication=? AND status='approved' ORDER BY created_at",
@@ -199,14 +231,15 @@ def tick(conn, pub: Publication, now: datetime | None = None, wait: bool = False
             publish(conn, pub, row["slug"], row["title"])
             did.append(f"published {row['slug']}")
 
-    if today == s["newsletter_day"] and now.hour >= int(s["newsletter_hour"]) and s["last_newsletter_week"] != week_key(now):
+    # Missed while the PC was off? Both catch up the next time this runs in the same week.
+    if now >= _slot(now, s["newsletter_day"], int(s["newsletter_hour"])) and s["last_newsletter_week"] != week_key(now):
         result = publishing.send_newsletter(conn, pub)
         set_setting(conn, pub, "last_newsletter_week", week_key(now))
         note(conn, pub, "newsletter", None, result.get("note") or result.get("reason", ""))
         did.append("newsletter: " + (result.get("note") or result.get("reason", "")))
 
-    draft_due = (today in s["draft_days"].split(",") and now.hour >= int(s["draft_hour"])
-                 and s["last_draft_date"] != now.date().isoformat())
+    due = [t for t in (_slot(now, d, int(s["draft_hour"])) for d in s["draft_days"].split(",") if d in DAYS) if t <= now]
+    draft_due = bool(due) and s["last_draft_date"] < max(due).date().isoformat()
     if draft_due and published_this_week(conn, pub, now) < cap and not writer_job.running(conn) and not checker.running(conn):
         set_setting(conn, pub, "last_draft_date", now.date().isoformat())
         if count_ideas(conn, pub) < MIN_IDEAS:
@@ -224,6 +257,40 @@ def tick(conn, pub: Publication, now: datetime | None = None, wait: bool = False
     if did:
         records.sync_async(conn, "autopilot")
     return did or ["nothing due"]
+
+
+def _slot(now: datetime, day: str, hour: int) -> datetime:
+    """This week's date and time for a weekday name (weeks start Monday)."""
+    monday = (now - timedelta(days=now.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+    return monday + timedelta(days=DAYS.index(day), hours=hour)
+
+
+MAX_RETRIES = 2
+
+
+def _resume(conn, pub: Publication, interrupted: list[dict]) -> list[str]:
+    """Pick work back up after the PC was off: retry interrupted rewrites, re-run interrupted checks."""
+    did = []
+    if writer_job.running(conn) or checker.running(conn):
+        return did
+    for job in interrupted:
+        if job["kind"] != "revise" or not job["article_slug"]:
+            continue
+        tries = conn.execute("SELECT COUNT(*) FROM autopilot_log WHERE publication=? AND action='retried' AND slug=?",
+                             (pub.slug, job["article_slug"])).fetchone()[0]
+        if tries < MAX_RETRIES:
+            writer_job.start_revise(conn, pub, job["article_slug"], job["note"] or "", _db_path(conn))
+            note(conn, pub, "retried", job["article_slug"], "rewrite interrupted; started again")
+            return [f"retried rewrite of {job['article_slug']}"]
+    # a check that died with the PC: run it again (drafts waiting in review, or a waiting rewrite of a live article)
+    for row in conn.execute("SELECT slug, status FROM articles WHERE publication=?", (pub.slug,)).fetchall():
+        last = checker.latest(conn, pub.slug, row["slug"])
+        waiting = row["status"] == "needs_review" or writer_job.pending(conn, pub.slug, row["slug"])
+        if waiting and last and last["status"] == "error":
+            checker.start(conn, pub, row["slug"], _db_path(conn), on_done=after_check)
+            note(conn, pub, "checking", row["slug"], "check interrupted; started again")
+            return [f"re-checking {row['slug']}"]
+    return did
 
 
 def _wait_idle(conn, limit_s: int = 110 * 60) -> None:

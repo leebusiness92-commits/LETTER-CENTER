@@ -47,8 +47,11 @@ def insert_affiliate_links(pub: Publication, body_md: str, conn=None) -> tuple[s
 
 
 def published_articles(conn, pub: Publication) -> list[dict]:
+    # An article that has been published stays on the site while it's being revised or re-checked;
+    # only Unpublish (or a fact-check block) takes it down.
     rows = conn.execute(
-        "SELECT * FROM articles WHERE publication=? AND status='published' ORDER BY published_at DESC",
+        """SELECT * FROM articles WHERE publication=? AND (status='published' OR (published_at IS NOT NULL
+           AND status IN ('draft','checking','needs_review','approved','held'))) ORDER BY published_at DESC""",
         (pub.slug,),
     ).fetchall()
     return [dict(r) for r in rows]

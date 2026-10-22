@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+from datetime import datetime, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -14,6 +15,22 @@ from jinja2 import Environment, PackageLoader, select_autoescape
 from .config import Publication, load_network
 
 env = Environment(loader=PackageLoader("lettercenter", "templates"), autoescape=select_autoescape(["html"]))
+
+
+def _pretty_date(iso: str | None) -> str:
+    if not iso:
+        return ""
+    d = datetime.fromisoformat(iso)
+    return f"{d:%B} {d.day}, {d.year}"
+
+
+def _read_minutes(body_md: str) -> int:
+    return max(1, round(len(body_md.split()) / 230))
+
+
+env.filters["pretty_date"] = _pretty_date
+env.filters["read_minutes"] = _read_minutes
+env.globals["today"] = lambda: _pretty_date(datetime.now(timezone.utc).isoformat())
 
 
 def insert_affiliate_links(pub: Publication, body_md: str) -> tuple[str, bool]:
@@ -71,6 +88,7 @@ def build(conn, pub: Publication, out_root: Path = Path("build")) -> Path:
                 body_html=markdown.markdown(body_md, extensions=["tables"]),
                 show_disclosure=has_aff,
                 faq_ld=faq_ld,
+                more=[o for o in articles if o["slug"] != a["slug"]][:5],
             ),
             encoding="utf-8",
         )

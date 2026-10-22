@@ -51,6 +51,7 @@ email:
   provider: buttondown
   send: true               # false = issues wait as drafts in Buttondown for you to send
   from_name: Power Station Weekly
+  contact: hello@powerstationweekly.com   # shown on /contact/
   signup_url: https://buttondown.com/api/emails/embed-subscribe/powerstationweekly
   signup_field: email
 

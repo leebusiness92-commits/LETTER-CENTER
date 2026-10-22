@@ -16,6 +16,7 @@ import time
 import urllib.error
 import urllib.request
 import webbrowser
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import resources
 from pathlib import Path
@@ -23,7 +24,7 @@ from urllib.parse import parse_qs, urlparse
 
 import markdown
 
-from . import db, deploy, newsletter, pipeline, site, writer_job
+from . import affiliates, autopilot, checker, db, deploy, newsletter, pipeline, publishing, records, writer_job
 from .config import list_publications, load_network
 from .controller import metrics
 
@@ -108,13 +109,22 @@ def state(conn, pub) -> dict:
         (pub.slug,),
     )]
     labels = {"needs_review": "Ready for you", "approved": "Approved, not published", "draft": "Writer is revising",
-              "blocked": "Blocked by fact-check"}
+              "blocked": "Blocked by fact-check", "checking": "Checker is reviewing", "held": "Failed the check twice",
+              "unpublished": "Unpublished"}
+    by = {r["slug"]: r["source"] for r in conn.execute(
+        "SELECT json_extract(meta_json, '$.slug') AS slug, source FROM events WHERE publication=? AND kind='article_published'",
+        (pub.slug,))}
+    running_check = checker.running(conn)
 
     def item(a):
         issues = len(json.loads(a["factcheck_json"] or "{}").get("issues", []))
         label = labels.get(a["status"], a["status"])
         if a["status"] == "needs_review" and issues:
             label = f"{issues} open issue{'s' if issues > 1 else ''}"
+        if a["status"] == "published":
+            label = "Published by autopilot" if by.get(a["slug"]) == "autopilot" else "Published by you"
+        if a["status"] == "checking" and running_check and running_check["article_slug"] == a["slug"]:
+            label = running_check["step"] or label
         return {"slug": a["slug"], "title": a["title"], "status": a["status"], "label": label}
 
     job = writer_job.current(conn, pub.slug)
@@ -132,12 +142,29 @@ def state(conn, pub) -> dict:
         "pub": {"slug": pub.slug, "name": pub.name, "domain": pub.domain},
         "totals": {"subscribers": subs if subs is not None else m.subscribers, "spent": m.cost, "earned": m.revenue},
         "review": [item(a) for a in arts if a["status"] in ("needs_review", "approved")],
+        "checking": [item(a) for a in arts if a["status"] == "checking"],
+        "held": [item(a) for a in arts if a["status"] == "held"],
         "in_progress": in_progress,
         "ideas": ideas,
-        "live": [item(a) for a in arts if a["status"] == "published"],
+        "live": [item(a) for a in arts if a["status"] in ("published", "unpublished")],
         "writer": job,
+        "autopilot": autopilot_state(conn, pub),
         "launch": launch_steps(pub),
         "channels": channels(pub, subs),
+    }
+
+
+def autopilot_state(conn, pub) -> dict:
+    s = autopilot.settings(conn, pub)
+    days = [d.capitalize() for d in s["draft_days"].split(",")]
+    return {
+        "enabled": s["enabled"] == "1",
+        "draft_days": " and ".join(days),
+        "newsletter": f"{s['newsletter_day'].capitalize()}, {int(s['newsletter_hour']) % 12 or 12} "
+                      f"{'AM' if int(s['newsletter_hour']) < 12 else 'PM'}",
+        "this_week": autopilot.published_this_week(conn, pub),
+        "cap": int(s["weekly_cap"]),
+        "recent": autopilot.recent(conn, pub, 6),
     }
 
 
@@ -183,40 +210,16 @@ def article(conn, pub, slug: str) -> dict:
         "slug": a["slug"], "title": a["title"], "status": a["status"], "meta_description": a["meta_description"],
         "words": len(body.split()), "sources": sources, "factcheck": check, "faq": seo.get("faq", []),
         "posts": posts, "html": safe_html(body), "markdown": body, "published_at": a["published_at"],
-        "affiliate_links": bool(pub.monetization.get("affiliates")),
+        "affiliate_links": bool(affiliates.active_links(conn, pub)),
+        "check": checker.latest(conn, pub.slug, slug),
+        "check_attempts": checker.attempts(conn, pub.slug, slug),
     }
 
 
 # ---------- actions ----------
 
-def publish(conn, pub, slug: str, targets: list[str]) -> dict:
-    if not pipeline.publish_one(conn, pub.slug, slug):
-        raise LookupError("Only an article that is ready or approved can be published.")
-    out = site.build(conn, pub)
-    result: dict = {"site_dir": str(out.resolve())}
-    result["deploy"] = deploy.deploy(pub, out) if "site" in targets else {"ok": False, "reason": "Site not selected."}
-    if "newsletter" in targets:
-        result["newsletter"] = send_newsletter(conn, pub)
-    return result
-
-
-def send_newsletter(conn, pub) -> dict:
-    issue = newsletter.build_issue(conn, pub)
-    if not issue:
-        return {"ok": False, "reason": "No new articles for a newsletter issue."}
-    try:
-        ref = newsletter.send(conn, pub, issue)
-    except RuntimeError as exc:
-        # Unsent: drop the issue so its articles go into the next one.
-        conn.execute("DELETE FROM issues WHERE id=?", (issue["id"],))
-        conn.commit()
-        return {"ok": False, "reason": f"The newsletter wasn't sent. {exc}"}
-    if ref.startswith("buttondown:"):
-        note = ("Sent through Buttondown to your confirmed subscribers." if ref.endswith("(sending)")
-                else "Saved as a draft in Buttondown. Send it from there when you're ready.")
-    else:
-        note = "Saved as a file. Email sending isn't connected for this publication."
-    return {"ok": True, "subject": issue["subject"], "ref": ref, "note": note}
+publish = publishing.publish
+send_newsletter = publishing.send_newsletter
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -261,6 +264,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(state(conn, pub))
             if url.path == "/api/article":
                 return self._json(article(conn, pub, q.get("slug", "")))
+            if url.path == "/api/affiliates":
+                return self._json(affiliates_state(conn, pub))
             return self._json({"error": "Unknown request."}, 404)
         except LookupError as exc:
             return self._json({"error": str(exc)}, 404)
@@ -304,6 +309,26 @@ class Handler(BaseHTTPRequestHandler):
                 topic = conn.execute("SELECT id FROM topics WHERE publication=? AND title=?", (pub.slug, title)).fetchone()
                 job = writer_job.start_write(conn, pub, topic["id"], self.db_path) if body.get("write") else None
                 return self._json({"topic_id": topic["id"], "created": cur.rowcount > 0, "job": job})
+            if action == "unpublish":
+                return self._json(publishing.unpublish(conn, pub, body.get("slug", "")))
+            if action == "check":
+                slug = body.get("slug", "")
+                return self._json({"check": checker.start(conn, pub, slug, self.db_path,
+                                                          on_done=autopilot.after_check if autopilot.enabled(conn, pub) else None)})
+            if action == "autopilot":
+                autopilot.set_setting(conn, pub, "enabled", "1" if body.get("enabled") else "0")
+                autopilot.note(conn, pub, "switched_on" if body.get("enabled") else "switched_off")
+                records.sync_async(conn, "autopilot " + ("on" if body.get("enabled") else "off"))
+                return self._json(autopilot_state(conn, pub))
+            if action == "affiliates/save":
+                saved = affiliates.save(conn, pub, body.get("program") or {})
+                records.sync_async(conn, f"affiliate {saved['name']}")
+                return self._json(saved)
+            if action == "affiliates/commission":
+                affiliates.record_commission(conn, pub, str(body.get("program") or "Other"),
+                                             float(body.get("amount") or 0), str(body.get("note") or ""))
+                records.sync_async(conn, "commission")
+                return self._json(affiliates_state(conn, pub))
             if action == "open":
                 link = str(body.get("url") or "")
                 if link.startswith(("https://", "http://")):
@@ -317,10 +342,31 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json({"error": "Publish an article first to build the site."}, 404)
                 return self._json({"error": "Only web links can be opened."}, 400)
             return self._json({"error": "Unknown request."}, 404)
-        except (LookupError, RuntimeError) as exc:
+        except (LookupError, RuntimeError, ValueError) as exc:
             return self._json({"error": str(exc)}, 409)
         finally:
             conn.close()
+
+
+def affiliates_state(conn, pub) -> dict:
+    progs = affiliates.programs(conn, pub)
+    men = affiliates.mentions(conn, pub)
+    earned = affiliates.earnings(conn, pub)
+    for p in progs:
+        p["mentions"] = men["programs"].get(p["name"], {"total": 0, "articles": []})
+        p["earned"] = earned.get(p["name"], 0.0)
+    month = datetime.now(timezone.utc).strftime("%Y-%m")
+    month_total = conn.execute(
+        "SELECT COALESCE(SUM(amount_usd),0) FROM revenue WHERE publication=? AND stream='affiliate' AND substr(occurred_at,1,7)=?",
+        (pub.slug, month)).fetchone()[0]
+    return {
+        "programs": progs,
+        "unclaimed": men["unclaimed"],
+        "earned_month": month_total,
+        "approved": sum(1 for p in progs if p["status"] == "approved"),
+        "site": pub.domain,
+        "contact": pub.email.get("contact", ""),
+    }
 
 
 def serve(port: int = 0, db_path: str | None = None) -> tuple[ThreadingHTTPServer, str, str]:
@@ -331,5 +377,6 @@ def serve(port: int = 0, db_path: str | None = None) -> tuple[ThreadingHTTPServe
     threading.Thread(target=server.serve_forever, daemon=True, name="lc-server").start()
     conn = db.connect(db_path)
     writer_job.recover(conn, {p.slug: p for p in list_publications()})
+    autopilot.register()  # app-started writer jobs flow into the checker when autopilot is on
     conn.close()
     return server, f"http://127.0.0.1:{server.server_address[1]}/", token

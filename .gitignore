@@ -8,3 +8,5 @@ build/
 outbox/
 previews/
 data/writer/
+data/checker/
+data/ideas/

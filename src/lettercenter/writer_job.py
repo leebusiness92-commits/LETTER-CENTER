@@ -68,6 +68,8 @@ OUTPUT_SHAPE = """{
 }"""
 
 _lock = threading.Lock()
+# Called as hook(conn, pub, job, article_slug_or_None, error_or_None) when a job ends (the autopilot listens).
+AFTER_FINISH: list = []
 
 
 def ensure_table(conn) -> None:
@@ -128,12 +130,16 @@ def build_brief(pub: Publication, kind: str, topic: dict | None = None, article:
     return head + task + steps + rules
 
 
-def command(brief_name: str = BRIEF_FILE) -> list[str]:
+def shutil_which_claude() -> str:
     exe = shutil.which("claude")
     if not exe:
         raise RuntimeError("Claude Code (`claude`) is not installed or not on PATH.")
+    return exe
+
+
+def command(brief_name: str = BRIEF_FILE) -> list[str]:
     cmd = [
-        exe, "-p", f"Read {brief_name} in this folder and follow it exactly.",
+        shutil_which_claude(), "-p", f"Read {brief_name} in this folder and follow it exactly.",
         "--restricted", "--tools", *TOOLS, "--allowedTools", *TOOLS,
         "--permission-mode", "dontAsk", "--strict-mcp-config", "--no-session-persistence",
         "--output-format", "stream-json", "--verbose",
@@ -300,6 +306,11 @@ def finish(conn, job_id: int, pub: Publication, error: str | None = None) -> Non
         ("failed" if error else "done", "Stopped" if error else "Done", error, slug, db.now(), job_id),
     )
     conn.commit()
+    for hook in AFTER_FINISH:
+        try:
+            hook(conn, pub, job, slug, error)
+        except Exception:
+            log.exception("writer hook failed")
 
 
 def import_article(conn, pub: Publication, job: dict, data: dict) -> str:

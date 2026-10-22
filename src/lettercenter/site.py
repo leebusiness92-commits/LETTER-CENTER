@@ -12,6 +12,7 @@ from xml.sax.saxutils import escape
 import markdown
 from jinja2 import Environment, PackageLoader, select_autoescape
 
+from . import affiliates
 from .config import Publication, load_network
 
 env = Environment(loader=PackageLoader("lettercenter", "templates"), autoescape=select_autoescape(["html"]))
@@ -40,16 +41,9 @@ env.filters["read_minutes"] = _read_minutes
 env.globals["today"] = lambda: _pretty_date(datetime.now(timezone.utc).isoformat())
 
 
-def insert_affiliate_links(pub: Publication, body_md: str) -> tuple[str, bool]:
+def insert_affiliate_links(pub: Publication, body_md: str, conn=None) -> tuple[str, bool]:
     """Link the first mention of each affiliate keyword. Returns (body, used_affiliates)."""
-    used = False
-    for aff in pub.monetization.get("affiliates", []):
-        name = aff["name"]
-        pattern = re.compile(rf"(?<![\[\w]){re.escape(name)}(?![\w\]])")
-        if pattern.search(body_md):
-            body_md = pattern.sub(f"[{name}]({aff['url']})", body_md, count=1)
-            used = True
-    return body_md, used
+    return affiliates.link_body(body_md, affiliates.active_links(conn, pub))
 
 
 def published_articles(conn, pub: Publication) -> list[dict]:
@@ -71,7 +65,7 @@ def build(conn, pub: Publication, out_root: Path = Path("build")) -> Path:
 
     for a in articles:
         seo_data = json.loads(a["seo_json"] or "{}")
-        body_md, has_aff = insert_affiliate_links(pub, a["body_md"])
+        body_md, has_aff = insert_affiliate_links(pub, a["body_md"], conn)
         links = seo_data.get("internal_links", [])
         if links:
             body_md += "\n\n## Related\n\n" + "\n".join(f"- [{l['anchor_text']}](/{l['slug']}/)" for l in links)
@@ -115,6 +109,8 @@ def build(conn, pub: Publication, out_root: Path = Path("build")) -> Path:
         encoding="utf-8",
     )
     _write_feeds(out, pub, base_url, articles)
+    if pub.seo.get("indexnow_key"):
+        (out / f"{pub.seo['indexnow_key']}.txt").write_text(pub.seo["indexnow_key"], encoding="utf-8")
     return out
 
 

@@ -71,12 +71,14 @@ def build(conn, pub: Publication, out_root: Path = Path("build")) -> Path:
                 body_html=markdown.markdown(body_md, extensions=["tables"]),
                 show_disclosure=has_aff,
                 faq_ld=faq_ld,
-            )
+            ),
+            encoding="utf-8",
         )
 
-    (out / "index.html").write_text(env.get_template("index.html").render(**ctx, articles=articles))
+    (out / "index.html").write_text(env.get_template("index.html").render(**ctx, articles=articles), encoding="utf-8")
     (out / "search.json").write_text(
-        json.dumps([{"t": a["title"], "d": a["meta_description"], "u": f"/{a['slug']}/"} for a in articles])
+        json.dumps([{"t": a["title"], "d": a["meta_description"], "u": f"/{a['slug']}/"} for a in articles]),
+        encoding="utf-8",
     )
     _write_feeds(out, pub, base_url, articles)
     return out
@@ -99,7 +101,7 @@ def build_landing(pub: Publication, out_root: Path = Path("build"), network: dic
         signup_url=pub.email.get("signup_url", ""),
         web3forms_key=network.get("web3forms_access_key", ""),
     )
-    (out / "index.html").write_text(html)
+    (out / "index.html").write_text(html, encoding="utf-8")
     return out
 
 
@@ -111,11 +113,13 @@ def _write_feeds(out: Path, pub: Publication, base_url: str, articles: list[dict
     )
     (out / "rss.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{escape(pub.name)}</title>'
-        f"<link>{base_url}/</link><description>{escape(pub.tagline)}</description>{items}</channel></rss>"
+        f"<link>{base_url}/</link><description>{escape(pub.tagline)}</description>{items}</channel></rss>",
+        encoding="utf-8",
     )
     urls = "".join(f"<url><loc>{base_url}/{a['slug']}/</loc></url>" for a in articles)
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        f"<url><loc>{base_url}/</loc></url>{urls}</urlset>"
+        f"<url><loc>{base_url}/</loc></url>{urls}</urlset>",
+        encoding="utf-8",
     )
-    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n")
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n", encoding="utf-8")

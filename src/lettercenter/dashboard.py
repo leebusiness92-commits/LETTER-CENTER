@@ -26,5 +26,5 @@ def render(conn, pubs, out: Path = Path("build/dashboard/index.html")) -> Path:
         generated=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     )
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html)
+    out.write_text(html, encoding="utf-8")
     return out

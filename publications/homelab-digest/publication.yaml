@@ -1,8 +1,8 @@
 slug: homelab-digest
 name: Homelab Digest
 tagline: The best self-hosted apps, mini PCs and NAS gear, every week.
-domain: ""
-status: active
+domain: homelabdigest.com
+status: paused
 
 brand:
   primary_color: "#7048e8"

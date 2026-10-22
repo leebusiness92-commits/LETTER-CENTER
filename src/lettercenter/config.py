@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -49,7 +50,7 @@ def load_publication(slug: str, base: Path = PUBLICATIONS_DIR) -> Publication:
     path = base / slug / "publication.yaml"
     if not path.exists():
         raise FileNotFoundError(f"No publication config at {path}")
-    data = yaml.safe_load(path.read_text()) or {}
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     missing = [k for k in REQUIRED if not data.get(k)]
     if missing:
         raise ValueError(f"{path}: missing required fields {missing}")
@@ -57,9 +58,20 @@ def load_publication(slug: str, base: Path = PUBLICATIONS_DIR) -> Publication:
     return Publication(**{k: v for k, v in data.items() if k in known})
 
 
+def load_env(path: Path = Path(".env")) -> None:
+    """Load KEY=value lines from .env into the environment. Real environment variables win."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
+
+
 def load_network(path: Path = Path("network.yaml")) -> dict[str, Any]:
     """Settings shared by every publication (e.g. the signup form key)."""
-    return (yaml.safe_load(path.read_text()) or {}) if path.exists() else {}
+    return (yaml.safe_load(path.read_text(encoding="utf-8")) or {}) if path.exists() else {}
 
 
 def list_publications(base: Path = PUBLICATIONS_DIR) -> list[Publication]:

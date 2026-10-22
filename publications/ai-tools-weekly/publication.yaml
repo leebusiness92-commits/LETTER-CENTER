@@ -3,7 +3,7 @@ slug: ai-tools-weekly
 name: AI Tools Weekly
 tagline: The AI tools worth your time, tested and compared.
 domain: aitoolsweekly.example.com
-status: active            # active | paused | killed
+status: paused            # active | paused | killed
 
 brand:
   primary_color: "#2f5bea"

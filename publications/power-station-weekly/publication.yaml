@@ -58,6 +58,7 @@ email:
 analytics:
   plausible_domain: ""
   cloudflare_token: ""     # Cloudflare Web Analytics site token (public; it appears in page HTML)
+  cloudflare_auto: true    # Cloudflare injects Web Analytics itself (proxied domain); no snippet added
 
 landing:
   headline: Know exactly what your backup power can run, before the lights go out.

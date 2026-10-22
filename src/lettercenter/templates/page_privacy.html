@@ -7,7 +7,7 @@
 <p>If you sign up for the newsletter, we store your email address with our newsletter provider{% if pub.email.get('provider') == 'buttondown' %}, Buttondown,{% endif %} to send you the newsletter. We don't sell or share it. Every email has an unsubscribe link; unsubscribing stops all emails. To have your address deleted entirely, <a href="/contact/">contact us</a>.</p>
 
 <h2>Visitor statistics</h2>
-{% if pub.analytics.get('cloudflare_token') %}
+{% if pub.analytics.get('cloudflare_token') or pub.analytics.get('cloudflare_auto') %}
 <p>We count visits with Cloudflare Web Analytics, which doesn't use cookies, doesn't track you across sites, and doesn't collect personal information. It tells us things like how many people read an article and roughly where they came from.</p>
 {% elif pub.analytics.get('plausible_domain') %}
 <p>We count visits with Plausible Analytics, which doesn't use cookies and doesn't collect personal information.</p>

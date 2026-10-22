@@ -197,7 +197,7 @@ def test_site_pages_and_analytics(conn, pub, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     from lettercenter import site
 
-    pub = replace(pub, email={k: v for k, v in pub.email.items() if k != "contact"})
+    pub = replace(pub, email={k: v for k, v in pub.email.items() if k != "contact"}, analytics={})
     out = site.build(conn, pub)
     for slug in ("about", "contact", "privacy"):
         assert (out / slug / "index.html").exists()
@@ -212,6 +212,10 @@ def test_site_pages_and_analytics(conn, pub, tmp_path, monkeypatch):
     assert 'data-cf-beacon=\'{"token": "abc123"}\'' in (out / "index.html").read_text(encoding="utf-8")
     assert "Cloudflare Web Analytics" in (out / "privacy" / "index.html").read_text(encoding="utf-8")
     assert "mailto:hello@example.com" in (out / "contact" / "index.html").read_text(encoding="utf-8")
+
+    auto = site.build(conn, replace(pub, analytics={"cloudflare_auto": True}))
+    assert "Cloudflare Web Analytics" in (auto / "privacy" / "index.html").read_text(encoding="utf-8")
+    assert "cloudflareinsights" not in (auto / "index.html").read_text(encoding="utf-8")  # Cloudflare injects it
 
 
 def test_attach_domain_adds_once(monkeypatch):

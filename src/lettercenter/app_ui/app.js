@@ -664,4 +664,5 @@ $("new-article").addEventListener("click", async () => {
   S.view = "new"; S.result = null; renderLists(); renderCenter(); renderRight(); $("na-topic").focus();
 });
 $("open-site").addEventListener("click", () => openLink("site"));
+if (location.hash === "#affiliates") { S.page = "affiliates"; $("tab-newsroom").setAttribute("aria-current", "false"); $("tab-affiliates").setAttribute("aria-current", "page"); }
 run(load).then(schedule);

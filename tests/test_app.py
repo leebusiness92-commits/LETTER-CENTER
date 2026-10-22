@@ -197,6 +197,7 @@ def test_site_pages_and_analytics(conn, pub, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     from lettercenter import site
 
+    pub = replace(pub, email={k: v for k, v in pub.email.items() if k != "contact"})
     out = site.build(conn, pub)
     for slug in ("about", "contact", "privacy"):
         assert (out / slug / "index.html").exists()

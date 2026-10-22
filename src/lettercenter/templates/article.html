@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ seo.get('title_tag') or article.title }}{% endblock %}
+{% block title %}{{ seo.get('title_tag') or article.title }} | {{ pub.name }}{% endblock %}
 {% block description %}{{ article.meta_description }}{% endblock %}
 {% block head %}
 <link rel="canonical" href="{{ base_url }}/{{ article.slug }}/">
@@ -9,16 +9,63 @@
     "publisher": {"@type": "Organization", "name": pub.name}} | tojson }}
 </script>
 {% if faq_ld %}<script type="application/ld+json">{{ faq_ld | tojson }}</script>{% endif %}
+<style>
+  .story { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; }
+  .head { max-width: 760px; }
+  .head h1 { font-family: var(--serif); font-size: clamp(32px, 4.4vw, 48px); line-height: 1.1; letter-spacing: -.01em; color: var(--ink); margin: 10px 0 14px; }
+  .head .deck { font-family: var(--serif); font-size: 21px; line-height: 1.45; color: #3a3d42; margin: 0 0 16px; }
+  .byline { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 26px; font-size: 14px; color: var(--muted); }
+  .byline b { color: var(--ink); }
+  .body { max-width: 680px; font-family: var(--serif); font-size: 19px; line-height: 1.7; color: #1f2125; }
+  .body h2 { font-size: 28px; line-height: 1.25; margin: 38px 0 12px; color: var(--ink); }
+  .body h3 { font-size: 22px; margin: 28px 0 10px; color: var(--ink); }
+  .body a { color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .body ul, .body ol { padding-left: 24px; }
+  .body li { margin-bottom: 6px; }
+  .body table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 15px; line-height: 1.45; margin: 18px 0 26px; display: block; overflow-x: auto; }
+  .body th { text-align: left; background: var(--soft); border-bottom: 2px solid var(--ink); padding: 9px 10px; }
+  .body td { border-bottom: 1px solid var(--line); padding: 9px 10px; }
+  .disclosure { font-family: var(--sans); font-size: 14px; color: var(--muted); background: var(--soft); padding: 10px 14px; margin: 0 0 22px; }
+  .faq { margin-top: 40px; }
+  .rail { display: flex; flex-direction: column; gap: 28px; }
+  .rail ul { list-style: none; margin: 0; padding: 0; }
+  .rail li { padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .rail li a { font-family: var(--serif); font-weight: 700; font-size: 16px; line-height: 1.3; text-decoration: none; color: var(--ink); }
+  .rail li a:hover { text-decoration: underline; }
+  .sticky { position: sticky; top: 20px; }
+  @media (max-width: 900px) { .story { grid-template-columns: 1fr; } .sticky { position: static; } }
+</style>
 {% endblock %}
 {% block content %}
-<article>
-  <h1>{{ article.title }}</h1>
-  <p class="muted">{{ (article.published_at or '')[:10] }}</p>
-  {% if show_disclosure %}<p class="disclosure">{{ pub.monetization.get('disclosure', 'This article contains affiliate links.') }}</p>{% endif %}
-  {{ body_html | safe }}
-  {% if seo.get('faq') %}
-  <h2>FAQ</h2>
-  {% for f in seo.faq %}<h3>{{ f.question }}</h3><p>{{ f.answer }}</p>{% endfor %}
-  {% endif %}
-</article>
+<div class="story">
+  <article>
+    <header class="head">
+      <div class="kicker">Guide</div>
+      <h1>{{ article.title }}</h1>
+      <p class="deck">{{ article.meta_description }}</p>
+    </header>
+    <div class="byline"><span>By <b>{{ pub.name }}</b></span><span>{{ article.published_at | pretty_date }}</span><span>{{ article.body_md | read_minutes }} min read</span></div>
+    {% if show_disclosure %}<p class="disclosure">{{ pub.monetization.get('disclosure', 'This article contains affiliate links.') }}</p>{% endif %}
+    <div class="body">
+      {{ body_html | safe }}
+      {% if seo.get('faq') %}
+      <section class="faq">
+        <h2>Frequently asked questions</h2>
+        {% for f in seo.faq %}<h3>{{ f.question }}</h3><p>{{ f.answer }}</p>{% endfor %}
+      </section>
+      {% endif %}
+    </div>
+  </article>
+  <aside class="rail">
+    <div class="sticky rail">
+      {% include "_signup.html" %}
+      {% if more %}
+      <section>
+        <h2 class="label">More stories</h2>
+        <ul>{% for o in more %}<li><a href="/{{ o.slug }}/">{{ o.title }}</a><div class="meta">{{ o.published_at | pretty_date }}</div></li>{% endfor %}</ul>
+      </section>
+      {% endif %}
+    </div>
+  </aside>
+</div>
 {% endblock %}

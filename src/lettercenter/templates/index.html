@@ -1,32 +1,96 @@
 {% extends "base.html" %}
+{% block head %}
+<style>
+  .front { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 36px; }
+  .top h1 { font-family: var(--serif); font-size: clamp(30px, 4.2vw, 46px); line-height: 1.1; letter-spacing: -.01em; color: var(--ink); margin: 8px 0 12px; }
+  .top h1 a { text-decoration: none; }
+  .top h1 a:hover { text-decoration: underline; }
+  .top .deck { font-family: var(--serif); font-size: 20px; line-height: 1.5; color: #3a3d42; margin: 0 0 14px; }
+  .top .more { display: inline-block; margin-top: 6px; font-weight: 700; color: var(--brand); text-decoration: none; }
+  .latest ol { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+  .latest li { counter-increment: n; display: grid; grid-template-columns: 30px 1fr; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .latest li::before { content: counter(n); font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--brand); line-height: 1.1; }
+  .latest a { font-family: var(--serif); font-weight: 700; font-size: 17px; line-height: 1.3; text-decoration: none; color: var(--ink); }
+  .latest a:hover { text-decoration: underline; }
+  .side { display: flex; flex-direction: column; gap: 28px; }
+  .grid { margin-top: 40px; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .card h3 { font-family: var(--serif); font-size: 21px; line-height: 1.25; margin: 6px 0 8px; color: var(--ink); }
+  .card h3 a { text-decoration: none; }
+  .card h3 a:hover { text-decoration: underline; }
+  .card p { margin: 0 0 8px; color: #3a3d42; font-size: 15px; }
+  .empty { font-family: var(--serif); font-size: 20px; color: var(--muted); }
+  #results { margin-bottom: 28px; }
+  #results:empty { display: none; }
+  #results li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  #results a { font-family: var(--serif); font-weight: 700; font-size: 18px; text-decoration: none; color: var(--ink); }
+  @media (max-width: 860px) { .front { grid-template-columns: 1fr; } .cards { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
 {% block content %}
-<h1>{{ pub.name }}</h1>
-<p class="muted">{{ pub.tagline }}</p>
-<input id="q" type="search" placeholder="Search articles…" aria-label="Search articles">
-<div id="list">
-{% for a in articles %}
-  <div class="post"><a href="/{{ a.slug }}/">{{ a.title }}</a><div class="muted">{{ a.meta_description }}</div></div>
-{% else %}
-  <p class="muted">First articles coming soon.</p>
-{% endfor %}
+<section aria-label="Search results"><ul id="results" class="latest"></ul></section>
+{% if articles %}
+{% set top = articles[0] %}
+<div class="front">
+  <article class="top">
+    <div class="kicker">Top story</div>
+    <h1><a href="/{{ top.slug }}/">{{ top.title }}</a></h1>
+    <p class="deck">{{ top.meta_description }}</p>
+    <div class="meta">{{ top.published_at | pretty_date }} · {{ top.body_md | read_minutes }} min read</div>
+    <a class="more" href="/{{ top.slug }}/">Read the full story →</a>
+  </article>
+  <aside class="side">
+    <section class="latest" id="latest">
+      <h2 class="label">Latest</h2>
+      <ol>
+      {% for a in articles[:6] %}<li><div><a href="/{{ a.slug }}/">{{ a.title }}</a><div class="meta">{{ a.published_at | pretty_date }}</div></div></li>{% endfor %}
+      </ol>
+    </section>
+    {% include "_signup.html" %}
+  </aside>
 </div>
+{% if articles | length > 1 %}
+<section class="grid" aria-label="More stories">
+  <h2 class="label">More stories</h2>
+  <div class="cards">
+  {% for a in articles[1:] %}
+    <article class="card">
+      <div class="kicker">Guide</div>
+      <h3><a href="/{{ a.slug }}/">{{ a.title }}</a></h3>
+      <p>{{ a.meta_description }}</p>
+      <div class="meta">{{ a.published_at | pretty_date }} · {{ a.body_md | read_minutes }} min read</div>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% else %}
+<div class="front">
+  <p class="empty">The first stories are on their way.</p>
+  <aside class="side">{% include "_signup.html" %}</aside>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
 <script>
 (function () {
-  var q = document.getElementById('q'), list = document.getElementById('list'), idx = null;
-  q.addEventListener('input', function () {
-    var run = function () {
-      var term = q.value.toLowerCase().trim();
-      var hits = idx.filter(function (a) { return !term || (a.t + ' ' + a.d).toLowerCase().indexOf(term) > -1; });
-      list.innerHTML = hits.map(function (a) {
-        var el = document.createElement('div'); el.className = 'post';
-        var link = document.createElement('a'); link.href = a.u; link.textContent = a.t;
-        var d = document.createElement('div'); d.className = 'muted'; d.textContent = a.d;
-        el.appendChild(link); el.appendChild(d); return el.outerHTML;
-      }).join('') || '<p class="muted">No matches.</p>';
-    };
-    if (idx) return run();
-    fetch('/search.json').then(function (r) { return r.json(); }).then(function (d) { idx = d; run(); });
-  });
+  var q = document.getElementById('q'), out = document.getElementById('results'), idx = null;
+  var term0 = new URLSearchParams(location.search).get('q') || '';
+  function run(term) {
+    term = term.toLowerCase().trim();
+    out.textContent = '';
+    if (!term) return;
+    var hits = idx.filter(function (a) { return (a.t + ' ' + a.d).toLowerCase().indexOf(term) > -1; });
+    if (!hits.length) { var none = document.createElement('li'); none.textContent = 'No stories match "' + term + '".'; out.appendChild(none); return; }
+    hits.forEach(function (a) {
+      var li = document.createElement('li'), link = document.createElement('a');
+      link.href = a.u; link.textContent = a.t; li.appendChild(link); out.appendChild(li);
+    });
+  }
+  function load(cb) { if (idx) return cb(); fetch('/search.json').then(function (r) { return r.json(); }).then(function (d) { idx = d; cb(); }); }
+  q.value = term0;
+  if (term0) load(function () { run(term0); });
+  q.addEventListener('input', function () { load(function () { run(q.value); }); });
 })();
 </script>
 {% endblock %}

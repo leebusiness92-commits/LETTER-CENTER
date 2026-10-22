@@ -1,0 +1,52 @@
+[
+ {
+  "id": 1,
+  "publication": "power-station-weekly",
+  "title": "How long will a power station run a refrigerator?",
+  "url": "",
+  "summary": "A worked calculator-style guide: compact-fridge and full-size-fridge examples showing how to convert the fridge's nameplate watts and real duty cycle (compressor runs roughly a third to half the time) into watt-hour needs, then estimate run time for common 1kWh to 3kWh units, with a note that startup surge and inverter losses shrink the result.",
+  "score": 92.0,
+  "status": "used",
+  "created_at": "2026-10-16T04:23:39+00:00"
+ },
+ {
+  "id": 2,
+  "publication": "power-station-weekly",
+  "title": "Home battery backup vs generator: which fits your outage risk",
+  "url": "",
+  "summary": "A decision framework comparing cost, fuel and maintenance, noise, runtime, automatic switchover, and whole-house vs circuit-level coverage, using rough $ ranges and example outage scenarios (a 6-hour storm vs a week-long ice event). Defers wiring and transfer-switch installation to a licensed electrician.",
+  "score": 88.0,
+  "status": "used",
+  "created_at": "2026-10-16T04:23:39+00:00"
+ },
+ {
+  "id": 3,
+  "publication": "power-station-weekly",
+  "title": "Solar generator for power outages: what it can and cannot do",
+  "url": "",
+  "summary": "Explains realistic solar recharge math (panel watts times peak sun hours times efficiency) and how many sunny days a cloudy outage would require, plus which loads a typical solar-plus-station kit can actually carry.",
+  "score": 82.0,
+  "status": "new",
+  "created_at": "2026-10-16T04:23:39+00:00"
+ },
+ {
+  "id": 4,
+  "publication": "power-station-weekly",
+  "title": "Best portable power station: picks by watt-hours and use case",
+  "url": "",
+  "summary": "Instead of a single ranked list, group picks by use (essential outage loads, RV/camping, CPAP and medical-adjacent small loads) with explicit watt-hour thresholds and a clear note on continuous vs surge wattage and that medical devices need a backup plan verified with the prescriber.",
+  "score": 80.0,
+  "status": "new",
+  "created_at": "2026-10-16T04:23:39+00:00"
+ },
+ {
+  "id": 5,
+  "publication": "power-station-weekly",
+  "title": "EcoFlow vs Anker SOLIX: spec-by-spec comparison for real loads",
+  "url": "",
+  "summary": "Compare comparable models on usable capacity after inverter loss, continuous and surge output, recharge speed, expansion options, warranty and app/monitoring, then translate the specs into run times for the same three loads.",
+  "score": 70.0,
+  "status": "new",
+  "created_at": "2026-10-16T04:23:39+00:00"
+ }
+]

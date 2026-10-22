@@ -1,0 +1,18 @@
+[
+ {
+  "id": 1,
+  "publication": "power-station-weekly",
+  "kind": "write",
+  "topic_id": 2,
+  "article_slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "title": "Home battery backup vs generator: which fits your outage risk",
+  "note": "",
+  "status": "done",
+  "step": "Done",
+  "searches": 8,
+  "pages": 18,
+  "error": null,
+  "started_at": "2026-10-22T01:37:13+00:00",
+  "finished_at": "2026-10-22T01:42:29+00:00"
+ }
+]

@@ -1,0 +1,11 @@
+[
+ {
+  "id": 1,
+  "publication": "power-station-weekly",
+  "kind": "issue_sent",
+  "value": 1.0,
+  "source": null,
+  "meta_json": "{\"meta_ref\": \"outbox\\\\power-station-weekly\\\\2026-10-22.html\"}",
+  "occurred_at": "2026-10-22T05:12:05+00:00"
+ }
+]

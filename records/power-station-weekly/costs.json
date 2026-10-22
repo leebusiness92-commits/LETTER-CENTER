@@ -1,0 +1,82 @@
+[
+ {
+  "id": 1,
+  "publication": "power-station-weekly",
+  "category": "llm",
+  "amount_usd": 0.000527,
+  "detail": "claude-haiku-5-5 in=672 out=920 searches=0",
+  "occurred_at": "2026-10-16T04:23:39+00:00"
+ },
+ {
+  "id": 2,
+  "publication": "power-station-weekly",
+  "category": "llm",
+  "amount_usd": 1.419512,
+  "detail": "claude-opus-5-5 in=288223 out=9331 searches=8",
+  "occurred_at": "2026-10-16T04:25:52+00:00"
+ },
+ {
+  "id": 3,
+  "publication": "power-station-weekly",
+  "category": "llm",
+  "amount_usd": 2.868224,
+  "detail": "claude-opus-5-5 in=638691 out=11673 searches=8",
+  "occurred_at": "2026-10-16T04:34:42+00:00"
+ },
+ {
+  "id": 4,
+  "publication": "power-station-weekly",
+  "category": "llm",
+  "amount_usd": 0.208124,
+  "detail": "claude-opus-5-5 in=6786 out=9049 searches=0",
+  "occurred_at": "2026-10-16T04:36:04+00:00"
+ },
+ {
+  "id": 5,
+  "publication": "power-station-weekly",
+  "category": "llm",
+  "amount_usd": 0.109968,
+  "detail": "claude-opus-5-5 in=11172 out=3264 searches=0",
+  "occurred_at": "2026-10-16T04:36:35+00:00"
+ },
+ {
+  "id": 6,
+  "publication": "power-station-weekly",
+  "category": "llm",
+  "amount_usd": 0.161368,
+  "detail": "claude-opus-5-5 in=11827 out=5703 searches=0",
+  "occurred_at": "2026-10-16T04:37:36+00:00"
+ },
+ {
+  "id": 7,
+  "publication": "power-station-weekly",
+  "category": "llm",
+  "amount_usd": 0.088384,
+  "detail": "claude-opus-5-5 in=11201 out=2179 searches=0",
+  "occurred_at": "2026-10-16T04:37:56+00:00"
+ },
+ {
+  "id": 8,
+  "publication": "power-station-weekly",
+  "category": "llm",
+  "amount_usd": 0.000929,
+  "detail": "claude-haiku-5-5 in=3410 out=1175 searches=0",
+  "occurred_at": "2026-10-16T04:38:04+00:00"
+ },
+ {
+  "id": 9,
+  "publication": "power-station-weekly",
+  "category": "llm",
+  "amount_usd": 0.001194,
+  "detail": "claude-haiku-5-5 in=2692 out=1849 searches=0",
+  "occurred_at": "2026-10-16T04:38:15+00:00"
+ },
+ {
+  "id": 10,
+  "publication": "power-station-weekly",
+  "category": "llm",
+  "amount_usd": 2.051872,
+  "detail": "claude-opus-5-5 in=440648 out=10464 searches=8",
+  "occurred_at": "2026-10-16T04:41:42+00:00"
+ }
+]

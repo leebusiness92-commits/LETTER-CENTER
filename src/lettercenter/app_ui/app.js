@@ -2,7 +2,8 @@
 
 const TOKEN = document.querySelector('meta[name="lc-token"]').content;
 const $ = (id) => document.getElementById(id);
-const S = { pub: null, data: null, sel: null, article: null, view: null, result: null, changing: false, lastJob: null };
+const S = { pub: null, data: null, sel: null, article: null, view: null, result: null, changing: false, lastJob: null,
+            page: "newsroom", aff: null, affSel: null };
 
 // ---------- helpers ----------
 
@@ -67,6 +68,7 @@ async function load() {
   S.pub = d.pub.slug;
   watchWriter(d.writer);
   renderTop();
+  if (S.page === "affiliates") return loadAffiliates();
   renderLists();
   renderWriter();
   if (!S.sel || !stillThere(S.sel)) S.sel = defaultSel();
@@ -80,7 +82,7 @@ async function load() {
 
 function stillThere(sel) {
   const d = S.data;
-  if (sel.type === "article") return [...d.review, ...d.in_progress, ...d.live].some((a) => a.slug === sel.slug);
+  if (sel.type === "article") return [...d.review, ...d.checking, ...d.held, ...d.in_progress, ...d.live].some((a) => a.slug === sel.slug);
   if (sel.type === "idea") return d.ideas.some((i) => i.id === sel.id);
   if (sel.type === "stalled") return d.in_progress.some((a) => a.status === "failed");
   return true;
@@ -88,7 +90,8 @@ function stillThere(sel) {
 
 function defaultSel() {
   const d = S.data;
-  if (d.review[0]) return { type: "article", slug: d.review[0].slug };
+  const first = d.held[0] || d.review[0] || d.checking[0];
+  if (first) return { type: "article", slug: first.slug };
   const ip = d.in_progress.find((a) => a.slug);
   if (ip) return { type: "article", slug: ip.slug };
   if (d.ideas[0]) return { type: "idea", id: d.ideas[0].id };
@@ -128,7 +131,7 @@ function watchWriter(job) {
 }
 
 function schedule() {
-  const busy = S.data && S.data.writer && S.data.writer.status === "running";
+  const busy = S.data && ((S.data.writer && S.data.writer.status === "running") || S.data.checking.length);
   setTimeout(async () => { await run(load); schedule(); }, busy ? 2000 : 15000);
 }
 
@@ -171,11 +174,15 @@ function renderLists() {
     return h("button", { type: "button", class: "item idea", "aria-current": isSel(sel) ? "true" : null, onclick: () => select(sel) },
       h("span", null, i.title), h("span", { class: "s" }, Math.round(i.score)));
   });
+  const auto = d.autopilot.enabled;
   $("lists").replaceChildren(
-    section("Needs your review", d.review.map((a) => articleItem(a, a.status === "approved" ? "green" : "blue")), "Nothing waiting."),
+    d.held.length || auto ? section("Held for you", d.held.map((a) => articleItem(a, "red")),
+      "Nothing held. Articles land here only if the checker rejects them twice.") : "",
+    d.checking.length ? section("Checker is reviewing", d.checking.map((a) => articleItem(a, "blue")), "") : "",
+    d.review.length || !auto ? section("Needs your review", d.review.map((a) => articleItem(a, a.status === "approved" ? "green" : "blue")), "Nothing waiting.") : "",
     section("In progress", progress, "Nothing in progress."),
     section("Ideas", ideas, "No ideas yet. Use New article."),
-    section("Live", d.live.map((a) => articleItem(a, "green")), "Nothing published yet."),
+    section("Live", d.live.map((a) => articleItem(a, a.status === "unpublished" ? "gray" : "green")), "Nothing published yet."),
   );
 }
 
@@ -183,6 +190,7 @@ function renderWriter() {
   const w = S.data.writer;
   const next = S.data.ideas[0];
   const box = $("writer");
+  box.hidden = false;
   const running = w && w.status === "running";
   const lines = [];
   if (running) {
@@ -194,14 +202,31 @@ function renderWriter() {
   } else {
     lines.push(h("div", { class: "line" }, next ? `Claude Code is idle. Next up: ${next.title}.` : "Claude Code is idle. Add an idea to write."));
   }
+  const ap = S.data.autopilot;
+  const toggle = h("input", { type: "checkbox", checked: ap.enabled, onchange: (e) => setAutopilot(e.target.checked) });
   box.replaceChildren(
-    h("div", { class: "title" }, h("span", { class: running ? "dot on" : "dot" }), "Writer"),
+    h("div", { class: "title" },
+      h("span", { class: running || S.data.checking.length ? "dot on" : "dot" }), "Autopilot",
+      h("label", { class: ap.enabled ? "switch on push" : "switch push" }, toggle, ap.enabled ? "On" : "Off")),
+    ap.enabled ? h("dl", { class: "kv" },
+      h("dt", null, "Drafts"), h("dd", null, ap.draft_days),
+      h("dt", null, "Newsletter"), h("dd", null, ap.newsletter),
+      h("dt", null, "This week"), h("dd", null, `${ap.this_week} of ${ap.cap} published`))
+      : h("div", { class: "line" }, "Off: nothing publishes unless you approve it."),
     ...lines,
     running ? null : h("button", { type: "button", class: "btn quiet block", disabled: !next && !(w && w.status === "failed"),
       onclick: () => (w && w.status === "failed" && w.kind === "write" ? write(w.topic_id) : write()) },
-      w && w.status === "failed" && w.kind === "write" ? "Try again" : "Write next idea"),
-    h("div", { class: "foot" }, "Uses your Claude subscription"),
+      w && w.status === "failed" && w.kind === "write" ? "Try again" : "Write next idea now"),
+    h("div", { class: "foot" }, "Writer and checker use your Claude subscription"),
   );
+}
+
+function setAutopilot(on) {
+  run(async () => {
+    await api("/api/autopilot", { enabled: on });
+    toast(on ? "Autopilot is on. Checked articles publish on their own." : "Autopilot is off. Nothing publishes without you.");
+    await load();
+  });
 }
 
 // ---------- rendering: center ----------
@@ -242,6 +267,7 @@ function renderCenter() {
   const statusPill = {
     needs_review: ["blue", "Needs your review"], approved: ["green", "Approved"], published: ["green", "Live"],
     draft: ["amber", "Writer is revising"], blocked: ["red", "Blocked by fact-check"],
+    checking: ["blue", "Checker is reviewing"], held: ["red", "Failed the check twice"], unpublished: ["gray", "Unpublished"],
   }[a.status] || ["gray", a.status];
   c.replaceChildren(h("article", { class: "read" },
     h("div", { class: "meta" }, h("span", { class: `pill ${statusPill[0]}` }, statusPill[1]),
@@ -294,7 +320,7 @@ function checksSection(a) {
     issues.slice(0, 6).map((i) => h("div", { class: "issue" }, `${i.claim}: ${i.problem}`)))));
   items.push(h("li", null, icon(a.sources.length ? "ok" : "warn"), `${a.sources.length} sources cited`));
   items.push(a.affiliate_links ? h("li", null, icon("ok"), "Affiliate links will be added on publish")
-    : h("li", null, icon("warn"), "No affiliate links yet. Add them once Anker or EcoFlow approves you."));
+    : h("li", null, icon("warn"), "No affiliate links yet. Add them on the Affiliates page once a program approves you."));
   return h("section", null, h("h2", null, "Checks"), h("ul", { class: "checks" }, items));
 }
 
@@ -322,13 +348,17 @@ function renderRight() {
 
   if (S.result) scroll.append(resultSection(S.result));
   if (a) {
+    const report = checkerSection(a);
+    if (report) scroll.append(report);
     scroll.append(checksSection(a));
-    if (a.status === "published") {
-      scroll.append(h("section", null, h("h2", null, "Live"),
-        h("p", { class: "result" }, `Published ${new Date(a.published_at).toLocaleString()}.`),
-        h("button", { type: "button", class: "btn quiet", onclick: () => openLink("site") }, "Open your site")));
+    if (a.status === "published" || a.status === "unpublished") {
+      scroll.append(h("section", null, h("h2", null, a.status === "published" ? "Live" : "Unpublished"),
+        h("p", { class: "result" }, a.status === "published" ? `Published ${new Date(a.published_at).toLocaleString()}.`
+          : "Taken off the site. Request changes to fix it, then publish again."),
+        a.status === "published" ? h("button", { type: "button", class: "btn quiet", onclick: () => openLink("site") }, "Open your site") : null));
       const p = postsSection(a);
       if (p) scroll.append(p);
+      actions = liveActions(a);
     } else {
       scroll.append(publishOptions());
       const p = postsSection(a);
@@ -340,17 +370,62 @@ function renderRight() {
   r.replaceChildren(scroll, actions || "");
 }
 
+function checkerSection(a) {
+  const c = a.check;
+  if (!c && a.status !== "checking") return null;
+  const parts = [h("h2", null, "Independent checker")];
+  if (!c || c.status === "running") {
+    parts.push(h("p", { class: "result" }, `Re-checking every claim against its source${c && c.step ? `: ${c.step}` : ""}.`));
+    return h("section", null, parts);
+  }
+  const r = c.report || { reasons: [] };
+  const verdict = c.status === "passed" ? ["ok", "Passed"] : c.status === "failed" ? ["warn", "Failed"] : ["warn", "Couldn't finish"];
+  parts.push(h("p", { class: "hint" }, `A separate session that never saw the writer's notes. Attempt ${c.attempt}.`));
+  const items = [h("li", null, icon(verdict[0]), h("b", null, verdict[1]))];
+  if (r.claims_total !== undefined) items.push(h("li", null, icon(r.claims_found === r.claims_total ? "ok" : "warn"),
+    `Sources re-opened: ${r.claims_found} of ${r.claims_total} claims found on the cited page`));
+  if (r.math) items.push(h("li", null, icon(r.math.every((m) => m.ok) ? "ok" : "warn"),
+    r.math.length ? `Math recomputed in code: ${r.math.filter((m) => m.ok).length} of ${r.math.length} correct` : "No calculations to recompute"));
+  if (r.safety) items.push(h("li", null, icon(r.safety.ok ? "ok" : "warn"), `Safety: ${r.safety.ok ? "OK" : r.safety.notes || "problem"}`));
+  if (r.fairness) items.push(h("li", null, icon(r.fairness.ok ? "ok" : "warn"), `Fairness: ${r.fairness.ok ? "OK" : r.fairness.notes || "problem"}`));
+  parts.push(h("ul", { class: "checks" }, items));
+  if (r.reasons && r.reasons.length) parts.push(h("div", null, r.reasons.slice(0, 8).map((x) => h("div", { class: "issue" }, x))));
+  return h("section", null, parts);
+}
+
+function liveActions(a) {
+  const box = h("div", { class: "actions" });
+  if (S.changing) return changeBox(a, box);
+  box.append(h("button", { type: "button", class: "btn quiet block", disabled: writerBusy(), onclick: () => { S.changing = true; renderRight(); } },
+    a.status === "published" ? "Request changes and republish" : "Request changes"));
+  if (a.status === "published") box.append(h("button", { type: "button", class: "btn danger block", onclick: () => unpublish(a) }, "Unpublish"));
+  return box;
+}
+
+function changeBox(a, box) {
+  const note = h("textarea", { id: "rc-note", maxlength: 2000, placeholder: "What should change? e.g. Add a section on CPAP machines." });
+  box.append(h("label", { for: "rc-note", class: "sr" }, "Requested changes"), note,
+    h("div", { class: "row" },
+      h("button", { type: "button", class: "btn primary", disabled: writerBusy(), onclick: () => requestChanges(a, note.value) }, "Send to writer"),
+      h("button", { type: "button", class: "btn quiet", onclick: () => { S.changing = false; renderRight(); } }, "Cancel")));
+  return box;
+}
+
 function articleActions(a) {
   const box = h("div", { class: "actions" });
   if (a.status === "draft") {
     box.append(h("p", { class: "result" }, "The writer is revising this article. It comes back here when it's done."));
     return box;
   }
+  if (a.status === "checking") {
+    box.append(h("p", { class: "result" }, "The independent checker is reviewing this article."));
+    return box;
+  }
   if (S.changing) {
     const note = h("textarea", { id: "rc-note", maxlength: 2000, placeholder: "What should change? e.g. Add a section on CPAP machines." });
     box.append(h("label", { for: "rc-note", class: "sr" }, "Requested changes"), note,
       h("div", { class: "row" },
-        h("button", { type: "button", class: "btn primary", style: null, disabled: writerBusy(), onclick: () => requestChanges(a, note.value) }, "Send to writer"),
+        h("button", { type: "button", class: "btn primary", disabled: writerBusy(), onclick: () => requestChanges(a, note.value) }, "Send to writer"),
         h("button", { type: "button", class: "btn quiet", onclick: () => { S.changing = false; renderRight(); } }, "Cancel")));
     return box;
   }
@@ -358,8 +433,10 @@ function articleActions(a) {
     h("button", { type: "button", class: "btn primary block", onclick: () => publish(a) }, "Approve and publish"),
     h("div", { class: "row" },
       a.status === "approved" ? null
-        : h("button", { type: "button", class: "btn quiet", style: null, onclick: () => approve(a) }, "Approve only"),
-      h("button", { type: "button", class: "btn quiet", disabled: writerBusy(), onclick: () => { S.changing = true; renderRight(); } }, "Request changes")));
+        : h("button", { type: "button", class: "btn quiet", onclick: () => approve(a) }, "Approve only"),
+      h("button", { type: "button", class: "btn quiet", disabled: writerBusy(), onclick: () => { S.changing = true; renderRight(); } }, "Request changes")),
+    h("button", { type: "button", class: "btn ghost block", disabled: S.data.checking.length > 0, onclick: () => runCheck(a) },
+      "Run the independent check"));
   for (const b of box.querySelectorAll(".row .btn")) b.classList.add("grow");
   return box;
 }
@@ -412,6 +489,24 @@ function publish(a) {
   });
 }
 
+function unpublish(a) {
+  if (!confirm(`Take "${a.title}" off your site?`)) return;
+  run(async () => {
+    toast("Taking it down…");
+    await api("/api/unpublish", { slug: a.slug });
+    toast("Unpublished. The site was updated.");
+    await load();
+  });
+}
+
+function runCheck(a) {
+  run(async () => {
+    await api("/api/check", { slug: a.slug });
+    toast("The independent checker started. This usually takes 5 to 15 minutes.");
+    await load();
+  });
+}
+
 function requestChanges(a, note) {
   run(async () => {
     await api("/api/request-changes", { slug: a.slug, note });
@@ -426,9 +521,147 @@ async function copy(text) {
   catch { toast("Couldn't copy. Select the text and press Ctrl+C."); }
 }
 
+// ---------- affiliates page ----------
+
+const AFF_STATUS = { not_applied: ["gray", "Not applied"], applied: ["blue", "Applied"], approved: ["green", "Approved"], rejected: ["red", "Rejected"] };
+
+async function loadAffiliates() {
+  S.aff = await api(`/api/affiliates?pub=${encodeURIComponent(S.pub)}`);
+  const progs = S.aff.programs;
+  if (!S.affSel || (!S.affSel.new && !progs.some((p) => p.name === S.affSel.name))) {
+    const best = [...progs].sort((x, y) => y.mentions.total - x.mentions.total)[0];
+    S.affSel = best ? { name: best.name } : { new: true, name: "" };
+  }
+  renderAffiliates();
+}
+
+function affProgram() {
+  if (S.affSel.new) return { name: S.affSel.name, status: "not_applied", commission: "", link: "", keywords: S.affSel.name ? [S.affSel.name] : [],
+    program_url: "", notes: "", mentions: { total: 0, articles: [] }, earned: 0, isNew: true };
+  return S.aff.programs.find((p) => p.name === S.affSel.name);
+}
+
+function renderAffiliates() {
+  const A = S.aff;
+  $("writer").hidden = true;
+  const top = [...A.programs].filter((p) => p.status === "not_applied").sort((x, y) => y.mentions.total - x.mentions.total)[0];
+  const progItems = A.programs.map((p) => {
+    const [tone, label] = AFF_STATUS[p.status];
+    const first = top && p.name === top.name && p.mentions.total > 0;
+    return h("button", { type: "button", class: "item", "aria-current": !S.affSel.new && S.affSel.name === p.name ? "true" : null,
+      onclick: () => { S.affSel = { name: p.name }; renderAffiliates(); } },
+      h("div", { class: "between" }, h("span", { class: "t" }, p.name), h("span", { class: "k" }, `${p.mentions.total} mentions`)),
+      h("span", { class: `pill ${first ? "amber" : tone}` }, first ? `${label} · apply first` : label));
+  });
+  const unclaimed = A.unclaimed.map((u) => h("button", { type: "button", class: "item idea",
+    onclick: () => { S.affSel = { new: true, name: u.brand }; renderAffiliates(); } },
+    h("span", null, u.brand), h("span", { class: "s" }, `${u.count} mentions`)));
+  $("lists").replaceChildren(
+    h("section", null, h("h2", null, "Your programs"), progItems),
+    h("section", null, h("h2", null, "Brands you write about, no program yet"),
+      unclaimed.length ? unclaimed : h("p", { class: "empty" }, "None right now.")),
+    h("button", { type: "button", class: "btn quiet block", onclick: () => { S.affSel = { new: true, name: "" }; renderAffiliates(); } }, "Add a program"),
+  );
+  renderAffCenter();
+  renderAffRight();
+}
+
+function renderAffCenter() {
+  const p = affProgram();
+  const [tone, label] = AFF_STATUS[p.status];
+  const field = (id, text, input) => h("label", { for: id }, text, input);
+  const sel = h("select", { id: "af-status" }, Object.entries(AFF_STATUS).map(([k, v]) => h("option", { value: k, selected: k === p.status }, v[1])));
+  const intro = p.isNew ? "Add a program you've applied to or want to track."
+    : p.mentions.total ? `Your articles mention ${p.name} ${p.mentions.total} time${p.mentions.total === 1 ? "" : "s"}. Once you're approved, every article that names it earns from the readers it already gets.`
+    : `None of your articles mention ${p.name} yet. Comparisons and buying guides that include it will carry your link.`;
+  $("center").replaceChildren(h("div", { class: "read" },
+    h("div", { class: "meta" }, h("span", { class: `pill ${tone}` }, label)),
+    h("h1", null, p.isNew && !p.name ? "New program" : p.name),
+    h("p", { class: "lede small" }, intro),
+    p.isNew ? null : h("div", { class: "tiles" },
+      h("div", { class: "tile" }, h("div", { class: "k" }, "Commission"), h("div", { class: "v" }, p.commission || "Check the terms")),
+      h("div", { class: "tile" }, h("div", { class: "k" }, "Articles that mention it"), h("div", { class: "v" }, p.mentions.articles.length)),
+      h("div", { class: "tile" }, h("div", { class: "k" }, "Earned so far"), h("div", { class: "v" }, money(p.earned)))),
+    h("div", { class: "form wide gap-top" },
+      p.isNew ? field("af-name", "Program name", h("input", { id: "af-name", value: p.name, maxlength: 80, placeholder: "e.g. Bluetti" })) : null,
+      field("af-status", "Status", sel),
+      field("af-commission", "Commission", h("input", { id: "af-commission", value: p.commission, maxlength: 80, placeholder: "e.g. 5%, 30-day cookie" })),
+      field("af-link", "Your affiliate link", h("input", { id: "af-link", value: p.link, placeholder: `Paste the link ${p.name || "the program"} gives you after approval` })),
+      field("af-keywords", "Words to link in articles", h("input", { id: "af-keywords", value: p.keywords.join(", "), placeholder: "Brand, model names, separated by commas" })),
+      h("p", { class: "hint" }, "Once the status is Approved and a link is set, the first mention of each word in an article becomes your link, and the affiliate disclosure is added automatically. The site updates the next time you publish."),
+      field("af-url", "Program sign-up page", h("input", { id: "af-url", value: p.program_url, placeholder: "https://..." })),
+      field("af-notes", "Notes", h("textarea", { id: "af-notes", maxlength: 1000 }, p.notes))),
+    p.mentions.articles.length ? h("section", { class: "gap-top" }, h("h2", { class: "sub" }, "Articles that would carry the link"),
+      h("div", { class: "steps" }, p.mentions.articles.map((m) => h("div", { class: "row-link" }, h("span", null, m.title), h("span", { class: "k" }, `${m.count} mentions`))))) : null,
+  ));
+}
+
+function renderAffRight() {
+  const p = affProgram();
+  const A = S.aff;
+  const amount = h("input", { id: "cm-amount", inputmode: "decimal", placeholder: "$0.00" });
+  const cnote = h("input", { id: "cm-note", maxlength: 200, placeholder: "e.g. Explorer 2000 Plus sale" });
+  const signup = p.program_url || (p.name ? `https://www.google.com/search?q=${encodeURIComponent(p.name + " affiliate program")}` : "");
+  const earned = A.programs.filter((x) => x.earned > 0);
+  const scroll = h("div", { class: "scroll" },
+    h("section", null, h("h2", null, "Apply"),
+      signup ? h("button", { type: "button", class: "btn primary", onclick: () => openLink(signup) },
+        p.program_url ? `Open ${p.name}'s program page` : `Find ${p.name}'s program`) : h("p", { class: "hint" }, "Name the program first."),
+      h("p", { class: "result gap-sm" }, `Use ${A.site || "your site"} as your website and ${A.contact || "your contact email"} as your contact. Then set the status to Applied.`)),
+    p.isNew ? "" : h("section", null, h("h2", null, "Record a commission"),
+      h("div", { class: "form" }, h("label", { for: "cm-amount" }, "Amount", amount), h("label", { for: "cm-note" }, "Note", cnote),
+        h("button", { type: "button", class: "btn quiet", onclick: () => recordCommission(p, amount.value, cnote.value) }, "Record"))),
+    h("section", null, h("h2", null, "Earnings by program"),
+      earned.length ? h("ul", { class: "steps" }, earned.map((x) => h("li", null, `${x.name}: ${money(x.earned)}`)))
+        : h("p", { class: "hint" }, "Nothing earned yet. Recorded commissions show up here and in Earned."),
+      h("p", { class: "hint gap-sm" }, `This month: ${money(A.earned_month)} · ${A.approved} of ${A.programs.length} programs approved`)));
+  $("right").replaceChildren(scroll, h("div", { class: "actions" },
+    h("button", { type: "button", class: "btn primary block", onclick: () => saveProgram(p) }, p.isNew ? "Add program" : "Save program")));
+}
+
+function saveProgram(p) {
+  const v = (id) => ($(id) ? $(id).value : "");
+  const program = {
+    name: p.isNew ? v("af-name").trim() : p.name,
+    status: v("af-status"), commission: v("af-commission"), link: v("af-link").trim(),
+    keywords: v("af-keywords").split(",").map((k) => k.trim()).filter(Boolean),
+    program_url: v("af-url").trim(), notes: v("af-notes"),
+  };
+  run(async () => {
+    const saved = await api("/api/affiliates/save", { program });
+    S.affSel = { name: saved.name };
+    toast(saved.status === "approved" && saved.link ? "Saved. Links go live the next time you publish." : "Saved.");
+    await loadAffiliates();
+  });
+}
+
+function recordCommission(p, amount, note) {
+  run(async () => {
+    S.aff = await api("/api/affiliates/commission", { program: p.name, amount: parseFloat(String(amount).replace(/[$,]/g, "")), note });
+    toast("Commission recorded.");
+    await load();
+  });
+}
+
+function setPage(page) {
+  S.page = page;
+  S.view = null;
+  S.changing = false;
+  $("tab-newsroom").setAttribute("aria-current", page === "newsroom" ? "page" : "false");
+  $("tab-affiliates").setAttribute("aria-current", page === "affiliates" ? "page" : "false");
+  $("writer").hidden = page !== "newsroom";
+  run(load);
+}
+
 // ---------- start ----------
 
+$("tab-newsroom").addEventListener("click", () => setPage("newsroom"));
+$("tab-affiliates").addEventListener("click", () => setPage("affiliates"));
+
 $("pub").addEventListener("change", (e) => { S.pub = e.target.value; S.sel = null; run(load); });
-$("new-article").addEventListener("click", () => { S.view = "new"; S.result = null; renderLists(); renderCenter(); renderRight(); $("na-topic").focus(); });
+$("new-article").addEventListener("click", async () => {
+  if (S.page !== "newsroom") { S.page = "newsroom"; setPage("newsroom"); await load(); }
+  S.view = "new"; S.result = null; renderLists(); renderCenter(); renderRight(); $("na-topic").focus();
+});
 $("open-site").addEventListener("click", () => openLink("site"));
 run(load).then(schedule);

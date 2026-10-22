@@ -36,6 +36,22 @@ a:hover { color: #CFE0FC; }
 .brand { font-family: var(--serif); font-weight: 600; font-size: 22px; letter-spacing: -.01em; }
 .pub-pick select { background: var(--hover); border: 0; border-radius: 8px; padding: 9px 12px; min-height: 40px; font-weight: 500; }
 .top-actions { margin-left: auto; display: flex; gap: 8px; }
+.tabs { display: flex; gap: 4px; }
+.tab { background: transparent; border: 0; border-radius: 8px; padding: 9px 12px; color: var(--muted); cursor: pointer; min-height: 40px; }
+.tab:hover { background: var(--hover); color: var(--text); }
+.tab[aria-current="page"] { background: var(--pick); color: var(--text); font-weight: 500; }
+.switch { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+.switch.on { color: var(--green); }
+.kv { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; color: var(--muted); }
+.kv dd { margin: 0; color: var(--text); text-align: right; }
+.btn.danger { background: var(--red-tint); color: var(--red-text); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tile { background: var(--raise); border-radius: 12px; padding: 14px; }
+.tile .v { font-size: 20px; }
+.row-link { display: flex; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 10px; background: var(--raise); color: var(--text); }
+.hint { color: var(--faint); font-size: 13px; margin: 0; }
+.right .form input, .right .form select { background: var(--raise); }
+.form select { background: var(--side); border: 0; border-radius: 8px; padding: 11px 12px; color: var(--text); }
 
 .btn { border: 0; border-radius: 8px; padding: 10px 16px; min-height: 40px; font-weight: 600; cursor: pointer; }
 .btn:disabled { opacity: .55; cursor: default; }
@@ -131,3 +147,10 @@ a:hover { color: #CFE0FC; }
   .app { height: auto; min-height: 100vh; overflow: visible; }
   .center { padding: 24px 16px; overflow: visible; }
 }
+.push { margin-left: auto; }
+.between { display: flex; justify-content: space-between; gap: 12px; }
+.lede.small { font-size: 16px; }
+.form.wide { max-width: none; }
+.gap-top { margin-top: 28px; }
+.gap-sm { margin-top: 10px; }
+h2.sub { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }

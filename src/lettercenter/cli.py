@@ -139,6 +139,44 @@ def cmd_deploy(args, conn):
             print(result["log"])
 
 
+def cmd_autopilot(args, conn):
+    from . import autopilot
+
+    for pub in _pubs(args.publication):
+        if args.action in ("on", "off"):
+            autopilot.set_setting(conn, pub, "enabled", "1" if args.action == "on" else "0")
+            autopilot.note(conn, pub, f"switched_{args.action}")
+            print(f"[{pub.slug}] autopilot {args.action}")
+        elif args.action == "status":
+            s = autopilot.settings(conn, pub)
+            print(f"[{pub.slug}] {'ON' if s['enabled'] == '1' else 'OFF'} · drafts {s['draft_days']} {s['draft_hour']}:00 · "
+                  f"newsletter {s['newsletter_day']} {s['newsletter_hour']}:00 · this week "
+                  f"{autopilot.published_this_week(conn, pub)}/{s['weekly_cap']}")
+            for r in autopilot.recent(conn, pub):
+                print(f"    {r['at'][:16]}  {r['action']:<14} {r['slug'] or ''}  {r['detail'] or ''}"[:160])
+        else:  # tick
+            for line in autopilot.tick(conn, pub, wait=True):
+                print(f"[{pub.slug}] {line}")
+
+
+def cmd_check(args, conn):
+    from . import autopilot, checker
+
+    pub = load_publication(args.publication)
+    done = {}
+    checker.start(conn, pub, args.slug, wait=True,
+                  on_done=lambda c, p, s, v: done.update(v) or (autopilot.after_check(c, p, s, v) if args.act else None))
+    print("PASSED" if done.get("passed") else "FAILED")
+    for reason in done.get("reasons", []):
+        print(f"  - {reason}")
+
+
+def cmd_records(args, conn):
+    from . import records
+
+    print(records.sync(conn, args.message or "manual backup"))
+
+
 def cmd_track(args, conn):
     if args.kind == "revenue":
         db.record_revenue(conn, args.publication, args.stream or "affiliate", args.value, args.detail or "")
@@ -179,6 +217,15 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("publication"); s.add_argument("--topic", type=int); s.set_defaults(fn=cmd_write)
     s = sub.add_parser("deploy", help="build the site and upload it to Cloudflare Pages")
     s.add_argument("publication", nargs="?"); s.set_defaults(fn=cmd_deploy)
+    s = sub.add_parser("autopilot", help="run due autopilot work (tick), or turn it on/off, or show status")
+    s.add_argument("action", choices=["tick", "on", "off", "status"]); s.add_argument("publication", nargs="?")
+    s.set_defaults(fn=cmd_autopilot)
+    s = sub.add_parser("check", help="run the independent checker on an article")
+    s.add_argument("publication"); s.add_argument("slug")
+    s.add_argument("--act", action="store_true", help="publish/rewrite/hold based on the verdict, as the autopilot would")
+    s.set_defaults(fn=cmd_check)
+    s = sub.add_parser("records", help="back up all records to records/ and push to GitHub")
+    s.add_argument("-m", "--message"); s.set_defaults(fn=cmd_records)
     s = sub.add_parser("track", help="record an event, revenue or cost manually")
     s.add_argument("publication"); s.add_argument("kind", help="pageview|signup|unsubscribe|email_delivered|email_open|email_click|revenue|cost")
     s.add_argument("value", type=float, nargs="?", default=1.0)

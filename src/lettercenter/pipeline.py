@@ -96,7 +96,7 @@ def run(conn, pub: Publication, n_articles: int = 1) -> list[dict]:
 
 def approve(conn, pub_slug: str, article_slug: str) -> bool:
     cur = conn.execute(
-        "UPDATE articles SET status='approved' WHERE publication=? AND slug=? AND status IN ('needs_review','draft')",
+        "UPDATE articles SET status='approved' WHERE publication=? AND slug=? AND status IN ('needs_review','draft','held')",
         (pub_slug, article_slug),
     )
     conn.commit()
@@ -105,7 +105,7 @@ def approve(conn, pub_slug: str, article_slug: str) -> bool:
 
 def publish_one(conn, pub_slug: str, article_slug: str) -> bool:
     cur = conn.execute(
-        "UPDATE articles SET status='published', published_at=? WHERE publication=? AND slug=? AND status IN ('needs_review','approved')",
+        "UPDATE articles SET status='published', published_at=? WHERE publication=? AND slug=? AND status IN ('needs_review','approved','held')",
         (db.now(), pub_slug, article_slug),
     )
     conn.commit()

@@ -35,6 +35,7 @@ content_types: [comparison, how-to, deal-alert, explainer]
 seo:
   min_words: 1000
   internal_links_per_article: 3
+  indexnow_key: 314495968f8c9d072c2a80d0eef926f0   # public by design; served at /<key>.txt
 
 monetization:
   disclosure: >

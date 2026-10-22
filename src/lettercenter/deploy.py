@@ -109,3 +109,18 @@ def attach_domain(project: str, domain: str) -> dict:
 
 def _tail(p: subprocess.CompletedProcess) -> str:
     return (p.stdout + p.stderr)[-1500:]
+
+
+def indexnow(pub: Publication, urls: list[str]) -> dict:
+    """Tell IndexNow search engines (Bing, Yandex, Seznam, Naver) about new or changed pages."""
+    key = pub.seo.get("indexnow_key")
+    if not key or not pub.domain:
+        return {"ok": False, "reason": "IndexNow isn't set up for this publication."}
+    body = {"host": pub.domain, "key": key, "keyLocation": f"https://{pub.domain}/{key}.txt", "urlList": urls}
+    req = urllib.request.Request("https://api.indexnow.org/indexnow", data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return {"ok": r.status in (200, 202), "status": r.status}
+    except urllib.error.URLError as exc:
+        return {"ok": False, "reason": f"Search ping failed: {getattr(exc, 'code', '') or exc.reason}"}

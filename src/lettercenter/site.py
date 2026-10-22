@@ -28,6 +28,13 @@ def _read_minutes(body_md: str) -> int:
     return max(1, round(len(body_md.split()) / 230))
 
 
+PAGES = (
+    ("about", "About", "Who {name} is for, how each guide is researched and checked, and how the site makes money."),
+    ("contact", "Contact", "How to reach the editors of {name}."),
+    ("privacy", "Privacy policy", "What {name} collects, why, and how to get it removed."),
+)
+PRIVACY_UPDATED = "October 22, 2026"  # change when the privacy page's substance changes
+
 env.filters["pretty_date"] = _pretty_date
 env.filters["read_minutes"] = _read_minutes
 env.globals["today"] = lambda: _pretty_date(datetime.now(timezone.utc).isoformat())
@@ -94,6 +101,15 @@ def build(conn, pub: Publication, out_root: Path = Path("build")) -> Path:
         )
 
     (out / "index.html").write_text(env.get_template("index.html").render(**ctx, articles=articles), encoding="utf-8")
+    for slug, title, description in PAGES:
+        (out / slug).mkdir()
+        (out / slug / "index.html").write_text(
+            env.get_template(f"page_{slug}.html").render(
+                **ctx, page_slug=slug, page_title=title, page_description=description.format(name=pub.name),
+                privacy_updated=PRIVACY_UPDATED,
+            ),
+            encoding="utf-8",
+        )
     (out / "search.json").write_text(
         json.dumps([{"t": a["title"], "d": a["meta_description"], "u": f"/{a['slug']}/"} for a in articles]),
         encoding="utf-8",
@@ -135,6 +151,7 @@ def _write_feeds(out: Path, pub: Publication, base_url: str, articles: list[dict
         encoding="utf-8",
     )
     urls = "".join(f"<url><loc>{base_url}/{a['slug']}/</loc></url>" for a in articles)
+    urls += "".join(f"<url><loc>{base_url}/{slug}/</loc></url>" for slug, _, _ in PAGES)
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         f"<url><loc>{base_url}/</loc></url>{urls}</urlset>",

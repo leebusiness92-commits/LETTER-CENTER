@@ -1,0 +1,18 @@
+{% extends "page.html" %}
+{% block page_body %}
+{% set contact = pub.email.get('contact') %}
+{% if contact %}
+<p>Email us at <a href="mailto:{{ contact }}">{{ contact }}</a>. We read everything and usually reply within a few days.</p>
+{% else %}
+<p>The quickest way to reach us is to reply to any issue of the newsletter. Replies go straight to the editor.</p>
+<p>Not subscribed yet? <a href="#subscribe">Sign up for free</a>, then reply to the welcome email.</p>
+{% endif %}
+<h2>What to write to us about</h2>
+<ul>
+  <li>Corrections or numbers that don't match your experience</li>
+  <li>Questions about sizing backup power for your home, RV or medical equipment</li>
+  <li>Topics you'd like us to cover</li>
+  <li>Partnerships and sponsorships</li>
+</ul>
+<p>We can't give personal electrical advice. For anything wired into your home, please consult a licensed electrician.</p>
+{% endblock %}

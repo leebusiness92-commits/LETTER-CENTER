@@ -56,6 +56,7 @@ email:
 
 analytics:
   plausible_domain: ""
+  cloudflare_token: ""     # Cloudflare Web Analytics site token (public; it appears in page HTML)
 
 landing:
   headline: Know exactly what your backup power can run, before the lights go out.

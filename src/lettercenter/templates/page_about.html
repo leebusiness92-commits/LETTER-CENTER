@@ -1,0 +1,20 @@
+{% extends "page.html" %}
+{% block page_body %}
+<p>{{ pub.name }} is an independent, reader-supported publication: {{ pub.tagline | lower }}</p>
+<p><strong>Who it's for:</strong> {{ pub.audience | trim }}</p>
+
+<h2>How we make each guide</h2>
+<ul>
+  <li>We research from primary sources first: manufacturer spec sheets and manuals, government agencies, universities and standards bodies.</li>
+  <li>Articles are researched and drafted with the help of AI tools, then checked claim by claim against the sources they cite.</li>
+  <li>An editor reviews every article before it's published. Anything we can't support with a source is cut.</li>
+  <li>We show our math, so you can check the numbers against your own appliances.</li>
+  <li>For anything wired into a home, such as transfer switches or home circuits, we tell you to hire a licensed electrician.</li>
+</ul>
+
+<h2>How we make money</h2>
+<p>{{ pub.name }} is free to read. {{ pub.monetization.get('disclosure', '') | trim }} Any sponsorship will always be clearly labeled.</p>
+
+<h2>Corrections</h2>
+<p>If you spot a mistake, please <a href="/contact/">tell us</a>. We fix errors quickly and note significant corrections in the article.</p>
+{% endblock %}

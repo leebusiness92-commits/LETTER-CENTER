@@ -1,2 +1,3 @@
+{% if pub.analytics.get('cloudflare_token') %}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ pub.analytics.cloudflare_token }}"}'></script>{% endif %}
 {% if pub.analytics.get('plausible_domain') %}<script defer data-domain="{{ pub.analytics.plausible_domain }}" src="https://plausible.io/js/script.tagged-events.js"></script>
 <script>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>{% endif %}

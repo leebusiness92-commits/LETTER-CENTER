@@ -9,7 +9,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import dashboard, db, deploy, newsletter, pipeline, site, writer_job
+from . import dashboard, db, deploy, pipeline, site, writer_job
 from .agents import opportunity
 from .config import PUBLICATIONS_DIR, list_publications, load_env, load_network, load_publication
 from .controller import portfolio
@@ -80,13 +80,11 @@ def cmd_landing(args, conn):
 
 
 def cmd_newsletter(args, conn):
+    from .app import send_newsletter
+
     for pub in _pubs(args.publication):
-        issue = newsletter.build_issue(conn, pub)
-        if not issue:
-            print(f"[{pub.slug}] no new articles for an issue")
-            continue
-        ref = newsletter.send(conn, pub, issue)
-        print(f"[{pub.slug}] issue '{issue['subject']}' -> {ref}")
+        r = send_newsletter(conn, pub)
+        print(f"[{pub.slug}] " + (f"'{r['subject']}': {r['note']} ({r['ref']})" if r["ok"] else r["reason"]))
 
 
 def cmd_niche(args, conn):

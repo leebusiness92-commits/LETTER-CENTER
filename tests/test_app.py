@@ -107,6 +107,7 @@ def test_state_groups_articles(conn, pub, monkeypatch):
 def test_publish_without_cloudflare_builds_locally(conn, pub, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     monkeypatch.delenv("CLOUDFLARE_API_TOKEN", raising=False)
+    pub = replace(pub, email={"provider": "file"})
     slug = writer_job.import_article(conn, pub, add_job(conn, pub), writer_output())
     res = app.publish(conn, pub, slug, ["site", "newsletter"])
     assert res["deploy"]["ok"] is False and res["deploy"]["reason"] == deploy.NOT_CONNECTED
@@ -124,6 +125,72 @@ def test_site_signup_posts_to_buttondown(conn, pub, tmp_path, monkeypatch):
     assert 'name="embed" value="1"' in html and 'name="email"' in html
     bare = replace(pub, email={})
     assert "Signups open soon" in (site.build(conn, bare) / "index.html").read_text(encoding="utf-8")
+
+
+class FakeButtondown:
+    """Stands in for api.buttondown.com: records calls, returns canned replies."""
+
+    def __init__(self, create_status="draft", fail_on=None):
+        self.calls, self.create_status, self.fail_on = [], create_status, fail_on
+
+    def __call__(self, req, timeout=0):
+        import io
+
+        method, path = req.get_method(), req.full_url.split("/v1", 1)[1]
+        self.calls.append((method, path, json.loads(req.data) if req.data else None))
+        if self.fail_on == method:
+            raise urllib.error.HTTPError(req.full_url, 400, "bad", {}, io.BytesIO(b'{"detail":"nope"}'))
+        if method == "GET":
+            return io.BytesIO(b'{"count": 3}')
+        if method == "POST":
+            return io.BytesIO(json.dumps({"id": "em_1", "status": self.create_status}).encode())
+        return io.BytesIO(b'{"id": "em_1", "status": "about_to_send"}')
+
+
+def test_buttondown_creates_draft_then_sends(pub, monkeypatch):
+    from lettercenter import newsletter
+
+    fake = FakeButtondown()
+    monkeypatch.setattr(newsletter.urllib.request, "urlopen", fake)
+    ref = newsletter.ButtondownProvider("key").send_issue(pub, "Subject", "<p>Hi</p>")
+    assert ref == "buttondown:em_1 (sending)"
+    assert [(m, p) for m, p, _ in fake.calls] == [("POST", "/emails"), ("PATCH", "/emails/em_1")]
+    assert fake.calls[0][2]["status"] == "draft" and fake.calls[1][2] == {"status": "about_to_send"}
+
+
+def test_buttondown_draft_only_and_safety(pub, monkeypatch):
+    from lettercenter import newsletter
+
+    fake = FakeButtondown()
+    monkeypatch.setattr(newsletter.urllib.request, "urlopen", fake)
+    drafts = replace(pub, email={**pub.email, "send": False})
+    assert newsletter.ButtondownProvider("key").send_issue(drafts, "S", "<p>x</p>").endswith("(draft, send it from Buttondown)")
+    assert [m for m, _, _ in fake.calls] == ["POST"]
+    monkeypatch.setattr(newsletter.urllib.request, "urlopen", FakeButtondown(create_status="sent"))
+    with pytest.raises(RuntimeError, match="not a draft"):
+        newsletter.ButtondownProvider("key").send_issue(pub, "S", "<p>x</p>")
+    with pytest.raises(RuntimeError, match="BUTTONDOWN_API_KEY"):
+        newsletter.ButtondownProvider("").send_issue(pub, "S", "<p>x</p>")
+
+
+def test_failed_send_keeps_articles_for_next_issue(conn, pub, monkeypatch):
+    from lettercenter import newsletter, pipeline
+
+    monkeypatch.setenv("BUTTONDOWN_API_KEY", "key")
+    monkeypatch.setattr(newsletter.urllib.request, "urlopen", FakeButtondown(fail_on="POST"))
+    slug = writer_job.import_article(conn, pub, add_job(conn, pub), writer_output())
+    pipeline.publish_one(conn, pub.slug, slug)
+    res = app.send_newsletter(conn, pub)
+    assert res["ok"] is False and "wasn't sent" in res["reason"]
+    assert conn.execute("SELECT COUNT(*) FROM issues").fetchone()[0] == 0
+    assert newsletter.build_issue(conn, pub) is not None
+
+
+def test_newsletter_checkbox_says_who_gets_it(pub):
+    assert app.newsletter_label(pub, 3) == "Email 3 subscribers"
+    assert app.newsletter_label(pub, 1) == "Email 1 subscriber"
+    assert app.newsletter_label(replace(pub, email={**pub.email, "send": False}), 3) == "Newsletter draft in Buttondown"
+    assert app.newsletter_label(replace(pub, email={"provider": "file"}), 0) == "Newsletter (saved as a file)"
 
 
 def test_attach_domain_adds_once(monkeypatch):

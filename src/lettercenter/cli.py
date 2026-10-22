@@ -9,7 +9,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import dashboard, db, newsletter, pipeline, site
+from . import dashboard, db, deploy, newsletter, pipeline, site, writer_job
 from .agents import opportunity
 from .config import PUBLICATIONS_DIR, list_publications, load_env, load_network, load_publication
 from .controller import portfolio
@@ -108,6 +108,39 @@ def cmd_report(args, conn):
     print(f"\nDashboard: {dashboard.render(conn, list_publications())}")
 
 
+def cmd_app(args, conn):
+    from . import desktop
+
+    conn.close()
+    desktop.main(["--browser"] if args.browser else [])
+
+
+def cmd_write(args, conn):
+    import time
+
+    pub = load_publication(args.publication)
+    job_id = writer_job.start_write(conn, pub, args.topic)
+    print(f"[{pub.slug}] writer job {job_id} started (Claude Code, on your subscription).")
+    last = None
+    while True:
+        row = conn.execute("SELECT status, step, error, article_slug FROM writer_jobs WHERE id=?", (job_id,)).fetchone()
+        if row["step"] != last:
+            print(f"  {row['step']}")
+            last = row["step"]
+        if row["status"] != "running":
+            break
+        time.sleep(3)
+    print(f"Done: {row['article_slug']} is waiting for review." if row["status"] == "done" else f"Stopped: {row['error']}")
+
+
+def cmd_deploy(args, conn):
+    for pub in _pubs(args.publication):
+        result = deploy.deploy(pub, site.build(conn, pub))
+        print(f"[{pub.slug}] " + (f"live at {result['url']}" if result["ok"] else result["reason"]))
+        if result.get("log"):
+            print(result["log"])
+
+
 def cmd_track(args, conn):
     if args.kind == "revenue":
         db.record_revenue(conn, args.publication, args.stream or "affiliate", args.value, args.detail or "")
@@ -142,6 +175,12 @@ def main(argv: list[str] | None = None) -> None:
     s = sub.add_parser("niche", help="research and score candidate niches")
     s.add_argument("niches", nargs="+"); s.set_defaults(fn=cmd_niche)
     s = sub.add_parser("report", help="portfolio metrics, recommendations and dashboard"); s.set_defaults(fn=cmd_report)
+    s = sub.add_parser("app", help="open the Letter Center desktop app")
+    s.add_argument("--browser", action="store_true", help="open in the default browser instead"); s.set_defaults(fn=cmd_app)
+    s = sub.add_parser("write", help="write the next idea with Claude Code (your subscription)")
+    s.add_argument("publication"); s.add_argument("--topic", type=int); s.set_defaults(fn=cmd_write)
+    s = sub.add_parser("deploy", help="build the site and upload it to Cloudflare Pages")
+    s.add_argument("publication", nargs="?"); s.set_defaults(fn=cmd_deploy)
     s = sub.add_parser("track", help="record an event, revenue or cost manually")
     s.add_argument("publication"); s.add_argument("kind", help="pageview|signup|unsubscribe|email_delivered|email_open|email_click|revenue|cost")
     s.add_argument("value", type=float, nargs="?", default=1.0)

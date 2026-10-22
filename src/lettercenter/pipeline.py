@@ -103,6 +103,15 @@ def approve(conn, pub_slug: str, article_slug: str) -> bool:
     return cur.rowcount > 0
 
 
+def publish_one(conn, pub_slug: str, article_slug: str) -> bool:
+    cur = conn.execute(
+        "UPDATE articles SET status='published', published_at=? WHERE publication=? AND slug=? AND status IN ('needs_review','approved')",
+        (db.now(), pub_slug, article_slug),
+    )
+    conn.commit()
+    return cur.rowcount > 0
+
+
 def publish_approved(conn, pub_slug: str) -> int:
     cur = conn.execute(
         "UPDATE articles SET status='published', published_at=? WHERE publication=? AND status='approved'",

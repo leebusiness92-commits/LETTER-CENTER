@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'">
+<meta name="lc-token" content="__LC_TOKEN__">
+<title>Letter Center</title>
+<link rel="icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,600&amp;display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">Letter Center</div>
+    <label class="pub-pick"><span class="sr">Publication</span><select id="pub"></select></label>
+    <div class="top-actions">
+      <button type="button" class="btn ghost" id="open-site">Open your site</button>
+      <button type="button" class="btn light" id="new-article">New article</button>
+    </div>
+  </header>
+
+  <div class="panes">
+    <aside class="left" aria-label="Articles">
+      <div class="stats">
+        <div><div class="k">Subscribers</div><div class="v" id="t-subs">0</div></div>
+        <div><div class="k">Spent</div><div class="v" id="t-spent">$0.00</div></div>
+        <div><div class="k">Earned</div><div class="v" id="t-earned">$0.00</div></div>
+      </div>
+      <nav class="lists" id="lists"></nav>
+      <section class="writer" id="writer" aria-live="polite"></section>
+    </aside>
+
+    <main class="center" id="center" tabindex="-1"></main>
+
+    <aside class="right" id="right" aria-label="Checks and publishing"></aside>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>

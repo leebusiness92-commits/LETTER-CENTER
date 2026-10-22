@@ -50,7 +50,7 @@ distribution:
 email:
   provider: file
   from_name: Power Station Weekly
-  signup_url: ""           # paste your Beehiiv/Buttondown form action URL here
+  signup_url: https://buttondown.com/api/emails/embed-subscribe/powerstationweekly
   signup_field: email
 
 analytics:

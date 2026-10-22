@@ -115,6 +115,17 @@ def test_publish_without_cloudflare_builds_locally(conn, pub, tmp_path, monkeypa
     assert conn.execute("SELECT status FROM articles WHERE slug=?", (slug,)).fetchone()[0] == "published"
 
 
+def test_site_signup_posts_to_buttondown(conn, pub, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    from lettercenter import site
+
+    html = (site.build(conn, pub) / "index.html").read_text(encoding="utf-8")
+    assert 'action="https://buttondown.com/api/emails/embed-subscribe/powerstationweekly"' in html
+    assert 'name="embed" value="1"' in html and 'name="email"' in html
+    bare = replace(pub, email={})
+    assert "Signups open soon" in (site.build(conn, bare) / "index.html").read_text(encoding="utf-8")
+
+
 def test_attach_domain_adds_once(monkeypatch):
     import io
 

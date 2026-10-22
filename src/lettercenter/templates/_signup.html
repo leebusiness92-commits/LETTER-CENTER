@@ -1,8 +1,15 @@
+{% set signup_url = pub.email.get('signup_url') %}
 <section class="signup" id="subscribe">
   <strong>Get {{ pub.name }} in your inbox</strong>
   <p>{{ pub.tagline }} Free, weekly, unsubscribe anytime.</p>
-  <form method="post" action="{{ pub.email.get('signup_url') or '#' }}">
-    <input type="email" name="email" placeholder="Your email address" required aria-label="Email address">
+  {% if signup_url %}
+  <form method="post" action="{{ signup_url }}" target="_blank">
+    {% if 'buttondown.com' in signup_url %}<input type="hidden" name="embed" value="1">{% endif %}
+    <input type="email" name="{{ pub.email.get('signup_field', 'email') }}" placeholder="Your email address" required aria-label="Email address">
     <button type="submit">Sign up</button>
   </form>
+  <p class="fine">We'll email you a link to confirm.</p>
+  {% else %}
+  <p class="fine">Signups open soon.</p>
+  {% endif %}
 </section>

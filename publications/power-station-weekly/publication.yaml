@@ -70,3 +70,7 @@ landing:
 
 review:
   require_human_approval: true
+
+deploy:
+  provider: cloudflare-pages
+  project: power-station-weekly   # free address: power-station-weekly.pages.dev

@@ -7,3 +7,4 @@ data/*.db
 build/
 outbox/
 previews/
+data/writer/

@@ -48,7 +48,8 @@ distribution:
   communities: [r/preppers, r/SolarDIY, r/GoRVing]
 
 email:
-  provider: file
+  provider: buttondown
+  send: true               # false = issues wait as drafts in Buttondown for you to send
   from_name: Power Station Weekly
   signup_url: https://buttondown.com/api/emails/embed-subscribe/powerstationweekly
   signup_field: email

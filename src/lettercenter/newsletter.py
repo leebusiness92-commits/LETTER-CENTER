@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
@@ -31,7 +34,55 @@ class FileProvider:
         return str(path)
 
 
-PROVIDERS = {"file": FileProvider}
+class ButtondownProvider:
+    """Sends issues through Buttondown (API key in BUTTONDOWN_API_KEY).
+
+    Each issue is created as a draft and confirmed to be one. It is only sent, by moving the
+    draft to about_to_send, when the publication's `email.send` is true (the default);
+    otherwise it waits in Buttondown for the owner to send by hand.
+    """
+
+    API = "https://api.buttondown.com/v1"
+
+    def __init__(self, key: str | None = None):
+        self.key = key if key is not None else os.environ.get("BUTTONDOWN_API_KEY", "")
+
+    def _call(self, method: str, path: str, body: dict | None = None) -> dict:
+        if not self.key:
+            raise RuntimeError("Add BUTTONDOWN_API_KEY to .env to send through Buttondown.")
+        req = urllib.request.Request(
+            self.API + path,
+            data=json.dumps(body).encode() if body is not None else None,
+            headers={"Authorization": f"Token {self.key}", "Content-Type": "application/json"},
+            method=method,
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                raw = r.read()
+        except urllib.error.HTTPError as exc:
+            raise RuntimeError(f"Buttondown said {exc.code}: {exc.read().decode(errors='replace')[:200]}") from exc
+        except urllib.error.URLError as exc:
+            raise RuntimeError(f"Couldn't reach Buttondown: {exc.reason}") from exc
+        return json.loads(raw) if raw else {}
+
+    def subscriber_count(self) -> int:
+        return int(self._call("GET", "/subscribers?type=regular").get("count") or 0)
+
+    def send_issue(self, pub: Publication, subject: str, html: str) -> str:
+        email = self._call("POST", "/emails", {
+            "subject": subject,
+            "body": "<!-- buttondown-editor-mode: fancy -->\n" + html,
+            "status": "draft",
+        })
+        if email.get("status") != "draft":
+            raise RuntimeError(f"Buttondown created the issue as '{email.get('status')}', not a draft; check it in Buttondown.")
+        if not pub.email.get("send", True):
+            return f"buttondown:{email['id']} (draft, send it from Buttondown)"
+        self._call("PATCH", f"/emails/{email['id']}", {"status": "about_to_send"})
+        return f"buttondown:{email['id']} (sending)"
+
+
+PROVIDERS = {"file": FileProvider, "buttondown": ButtondownProvider}
 
 
 def get_provider(pub: Publication) -> EmailProvider:

@@ -374,7 +374,7 @@ function resultSection(res) {
   }
   if (d.ok) parts.push(h("button", { type: "button", class: "btn quiet", onclick: () => openLink(d.url) }, "Open live site"));
   else parts.push(h("button", { type: "button", class: "btn quiet", onclick: () => openLink("site") }, "Preview your site"));
-  if (res.newsletter) parts.push(h("p", { class: "result" }, res.newsletter.ok ? `Newsletter issue "${res.newsletter.subject}" saved. ${res.newsletter.note}` : res.newsletter.reason));
+  if (res.newsletter) parts.push(h("p", { class: "result" }, res.newsletter.ok ? `Newsletter "${res.newsletter.subject}": ${res.newsletter.note}` : res.newsletter.reason));
   parts.push(h("p", { class: "result" }, "Post the Reddit and Shorts drafts below yourself; each has a Copy button."));
   return h("section", null, parts);
 }

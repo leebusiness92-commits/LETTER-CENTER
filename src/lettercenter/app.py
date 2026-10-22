@@ -12,6 +12,7 @@ import os
 import re
 import secrets
 import threading
+import time
 import urllib.error
 import urllib.request
 import webbrowser
@@ -71,6 +72,23 @@ def domain_registered(domain: str) -> bool | None:
     return _domain_cache[domain]
 
 
+_subs_cache: dict[str, tuple[float, int | None]] = {}
+
+
+def buttondown_subscribers(pub) -> int | None:
+    """Confirmed subscribers from Buttondown (cached a minute); None if not using Buttondown."""
+    if pub.email.get("provider") != "buttondown" or not os.environ.get("BUTTONDOWN_API_KEY"):
+        return None
+    at, count = _subs_cache.get(pub.slug, (0.0, None))
+    if time.time() - at > 60:
+        try:
+            count = newsletter.ButtondownProvider().subscriber_count()
+        except RuntimeError:
+            log.warning("couldn't read the Buttondown subscriber count")
+        _subs_cache[pub.slug] = (time.time(), count)
+    return count
+
+
 def launch_steps(pub) -> list[dict]:
     net = load_network()
     steps = []
@@ -84,6 +102,7 @@ def launch_steps(pub) -> list[dict]:
 
 def state(conn, pub) -> dict:
     m = metrics(conn, pub)
+    subs = buttondown_subscribers(pub)
     arts = [dict(r) for r in conn.execute(
         "SELECT slug, title, status, factcheck_json, published_at, created_at FROM articles WHERE publication=? ORDER BY created_at DESC",
         (pub.slug,),
@@ -111,20 +130,30 @@ def state(conn, pub) -> dict:
     return {
         "pubs": [{"slug": p.slug, "name": p.name} for p in publications()],
         "pub": {"slug": pub.slug, "name": pub.name, "domain": pub.domain},
-        "totals": {"subscribers": m.subscribers, "spent": m.cost, "earned": m.revenue},
+        "totals": {"subscribers": subs if subs is not None else m.subscribers, "spent": m.cost, "earned": m.revenue},
         "review": [item(a) for a in arts if a["status"] in ("needs_review", "approved")],
         "in_progress": in_progress,
         "ideas": ideas,
         "live": [item(a) for a in arts if a["status"] == "published"],
         "writer": job,
         "launch": launch_steps(pub),
-        "channels": channels(pub),
+        "channels": channels(pub, subs),
     }
 
 
-def channels(pub) -> list[dict]:
+def newsletter_label(pub, subs: int | None) -> str:
+    if pub.email.get("provider") != "buttondown":
+        return "Newsletter (saved as a file)"
+    if not pub.email.get("send", True):
+        return "Newsletter draft in Buttondown"
+    if subs is None:
+        return "Email the newsletter"
+    return f"Email {subs} subscriber{'' if subs == 1 else 's'}"
+
+
+def channels(pub, subs: int | None = None) -> list[dict]:
     out = [{"id": "site", "label": pub.domain or "Your site", "on": True},
-           {"id": "newsletter", "label": "Weekly newsletter", "on": True}]
+           {"id": "newsletter", "label": newsletter_label(pub, subs), "on": True}]
     for c in pub.distribution.get("communities", []):
         out.append({"id": f"reddit:{c}", "label": f"Reddit, {c}", "on": True, "manual": True})
     names = {"youtube-shorts": "YouTube Shorts", "x": "X", "linkedin": "LinkedIn", "tiktok": "TikTok"}
@@ -167,13 +196,27 @@ def publish(conn, pub, slug: str, targets: list[str]) -> dict:
     result: dict = {"site_dir": str(out.resolve())}
     result["deploy"] = deploy.deploy(pub, out) if "site" in targets else {"ok": False, "reason": "Site not selected."}
     if "newsletter" in targets:
-        issue = newsletter.build_issue(conn, pub)
-        result["newsletter"] = (
-            {"ok": True, "subject": issue["subject"], "saved_to": newsletter.send(conn, pub, issue),
-             "note": "Saved as a file. Email sending isn't connected yet."}
-            if issue else {"ok": False, "reason": "No new articles for an issue."}
-        )
+        result["newsletter"] = send_newsletter(conn, pub)
     return result
+
+
+def send_newsletter(conn, pub) -> dict:
+    issue = newsletter.build_issue(conn, pub)
+    if not issue:
+        return {"ok": False, "reason": "No new articles for a newsletter issue."}
+    try:
+        ref = newsletter.send(conn, pub, issue)
+    except RuntimeError as exc:
+        # Unsent: drop the issue so its articles go into the next one.
+        conn.execute("DELETE FROM issues WHERE id=?", (issue["id"],))
+        conn.commit()
+        return {"ok": False, "reason": f"The newsletter wasn't sent. {exc}"}
+    if ref.startswith("buttondown:"):
+        note = ("Sent through Buttondown to your confirmed subscribers." if ref.endswith("(sending)")
+                else "Saved as a draft in Buttondown. Send it from there when you're ready.")
+    else:
+        note = "Saved as a file. Email sending isn't connected for this publication."
+    return {"ok": True, "subject": issue["subject"], "ref": ref, "note": note}
 
 
 class Handler(BaseHTTPRequestHandler):

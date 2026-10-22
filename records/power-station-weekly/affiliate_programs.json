@@ -1,0 +1,50 @@
+[
+ {
+  "id": 1,
+  "publication": "power-station-weekly",
+  "name": "Jackery",
+  "status": "not_applied",
+  "commission": "",
+  "link": "",
+  "keywords": "[\"Jackery\"]",
+  "program_url": "",
+  "notes": "",
+  "updated_at": "2026-10-22T07:35:46+00:00"
+ },
+ {
+  "id": 2,
+  "publication": "power-station-weekly",
+  "name": "Anker SOLIX",
+  "status": "not_applied",
+  "commission": "",
+  "link": "",
+  "keywords": "[\"Anker SOLIX\", \"Anker\"]",
+  "program_url": "https://ankersolix.com/become-an-affiliate",
+  "notes": "",
+  "updated_at": "2026-10-22T07:35:46+00:00"
+ },
+ {
+  "id": 3,
+  "publication": "power-station-weekly",
+  "name": "EcoFlow",
+  "status": "not_applied",
+  "commission": "",
+  "link": "",
+  "keywords": "[\"EcoFlow\"]",
+  "program_url": "",
+  "notes": "",
+  "updated_at": "2026-10-22T07:35:46+00:00"
+ },
+ {
+  "id": 4,
+  "publication": "power-station-weekly",
+  "name": "Amazon Associates",
+  "status": "not_applied",
+  "commission": "",
+  "link": "",
+  "keywords": "[]",
+  "program_url": "https://affiliate-program.amazon.com/",
+  "notes": "",
+  "updated_at": "2026-10-22T07:35:46+00:00"
+ }
+]

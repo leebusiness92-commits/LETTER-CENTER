@@ -19,7 +19,7 @@ from pathlib import Path
 from . import db
 from .agents.factcheck import rule_checks
 from .config import Publication
-from .writer_job import clean_env, describe_event, shutil_which_claude
+from .writer_job import clean_env, describe_event, pending, shutil_which_claude
 
 log = logging.getLogger(__name__)
 
@@ -201,6 +201,9 @@ def start(conn, pub: Publication, slug: str, db_path: str | None = None, on_done
     if not row:
         raise RuntimeError("Article not found.")
     a = dict(row)
+    revision = pending(conn, pub.slug, slug)
+    if revision:  # check the waiting rewrite of a live article, not the live text
+        a.update({k: revision[k] for k in ("title", "body_md", "sources_json")})
     sources = json.loads(a["sources_json"] or "[]")
     cur = conn.execute(
         "INSERT INTO checks (publication, article_slug, attempt, status, step, folder, started_at) VALUES (?,?,?,?,?,?,?)",

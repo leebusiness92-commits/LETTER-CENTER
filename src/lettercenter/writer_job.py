@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import threading
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -52,6 +53,20 @@ CREATE TABLE IF NOT EXISTS writer_jobs (
     error TEXT,
     started_at TEXT NOT NULL,
     finished_at TEXT
+);
+-- A rewrite of a LIVE article waits here until it passes the checker; the live version stays up meanwhile.
+CREATE TABLE IF NOT EXISTS pending_revisions (
+    publication TEXT NOT NULL,
+    slug TEXT NOT NULL,
+    title TEXT NOT NULL,
+    meta_description TEXT,
+    body_md TEXT NOT NULL,
+    sources_json TEXT,
+    factcheck_json TEXT,
+    seo_json TEXT,
+    distribution_json TEXT,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (publication, slug)
 );
 """
 
@@ -131,6 +146,8 @@ def build_brief(pub: Publication, kind: str, topic: dict | None = None, article:
 
 
 def shutil_which_claude() -> str:
+    if os.environ.get("LC_NO_AGENTS") == "1":  # tests: never start real Claude Code sessions
+        raise RuntimeError("Claude Code sessions are disabled here (LC_NO_AGENTS=1).")
     exe = shutil.which("claude")
     if not exe:
         raise RuntimeError("Claude Code (`claude`) is not installed or not on PATH.")
@@ -233,7 +250,10 @@ def start_revise(conn, pub: Publication, slug: str, note: str, db_path: str | No
         }
         job_id, folder = _new_job(conn, pub, "revise", a["title"], topic_id=a["topic_id"], slug=slug, note=note)
         (folder / BRIEF_FILE).write_text(build_brief(pub, "revise", article=article, note=note), encoding="utf-8")
-        conn.execute("UPDATE articles SET status='draft' WHERE id=?", (a["id"],))
+        if is_live(a):  # a live article stays live; its rewrite waits in pending_revisions
+            conn.execute("UPDATE articles SET status='published' WHERE id=?", (a["id"],))
+        else:
+            conn.execute("UPDATE articles SET status='draft' WHERE id=?", (a["id"],))
         conn.commit()
     _launch(job_id, pub, folder, db_path)
     return job_id
@@ -331,6 +351,18 @@ def import_article(conn, pub: Publication, job: dict, data: dict) -> str:
         json.dumps(check), json.dumps(seo), json.dumps(posts), status,
     )
     if job["kind"] == "revise":
+        live = conn.execute("SELECT status, published_at FROM articles WHERE publication=? AND slug=?",
+                            (pub.slug, job["article_slug"])).fetchone()
+        if live and is_live(dict(live)):
+            ensure_table(conn)
+            conn.execute(
+                """INSERT OR REPLACE INTO pending_revisions (publication, slug, title, meta_description, body_md,
+                   sources_json, factcheck_json, seo_json, distribution_json, created_at) VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                (pub.slug, job["article_slug"], *values[:7], db.now()),
+            )
+            conn.execute("UPDATE articles SET status='published' WHERE publication=? AND slug=?", (pub.slug, job["article_slug"]))
+            conn.commit()
+            return job["article_slug"]
         conn.execute(
             """UPDATE articles SET title=?, meta_description=?, body_md=?, sources_json=?, factcheck_json=?,
                seo_json=?, distribution_json=?, status=? WHERE publication=? AND slug=?""",
@@ -352,10 +384,52 @@ def import_article(conn, pub: Publication, job: dict, data: dict) -> str:
     return slug
 
 
-def recover(conn, pubs: dict[str, Publication]) -> None:
-    """Jobs left 'running' when the app closed: import what they saved, else mark them stopped."""
+def is_live(article: dict) -> bool:
+    """Published, or published before and mid-revision (older versions marked those 'draft')."""
+    return article["status"] == "published" or (
+        bool(article.get("published_at")) and article["status"] in ("draft", "checking", "needs_review", "held"))
+
+
+def pending(conn, pub_slug: str, slug: str) -> dict | None:
     ensure_table(conn)
+    row = conn.execute("SELECT * FROM pending_revisions WHERE publication=? AND slug=?", (pub_slug, slug)).fetchone()
+    return dict(row) if row else None
+
+
+def apply_pending(conn, pub_slug: str, slug: str) -> bool:
+    """Replace the live article with its checked revision."""
+    p = pending(conn, pub_slug, slug)
+    if not p:
+        return False
+    conn.execute(
+        """UPDATE articles SET title=?, meta_description=?, body_md=?, sources_json=?, factcheck_json=?, seo_json=?,
+           distribution_json=? WHERE publication=? AND slug=?""",
+        (p["title"], p["meta_description"], p["body_md"], p["sources_json"], p["factcheck_json"], p["seo_json"],
+         p["distribution_json"], pub_slug, slug),
+    )
+    conn.execute("DELETE FROM pending_revisions WHERE publication=? AND slug=?", (pub_slug, slug))
+    conn.commit()
+    return True
+
+
+def drop_pending(conn, pub_slug: str, slug: str) -> None:
+    ensure_table(conn)
+    conn.execute("DELETE FROM pending_revisions WHERE publication=? AND slug=?", (pub_slug, slug))
+    conn.commit()
+
+
+INTERRUPTED = "Interrupted (the PC was off or Letter Center closed)."
+
+
+def recover(conn, pubs: dict[str, Publication], stale_after_s: int = TIMEOUT_S + 600) -> list[dict]:
+    """Jobs still 'running' long after their time limit died with their process (PC off, app closed).
+    Import what they saved, else mark them interrupted. Returns the recovered jobs."""
+    ensure_table(conn)
+    cutoff = datetime.now(timezone.utc) - timedelta(seconds=stale_after_s)
+    out = []
     for row in conn.execute("SELECT * FROM writer_jobs WHERE status='running'").fetchall():
         pub = pubs.get(row["publication"])
-        if pub:
-            finish(conn, row["id"], pub, "The app closed while the writer was working. Start it again.")
+        if pub and datetime.fromisoformat(row["started_at"]) < cutoff:
+            finish(conn, row["id"], pub, INTERRUPTED)
+            out.append(dict(conn.execute("SELECT * FROM writer_jobs WHERE id=?", (row["id"],)).fetchone()))
+    return out

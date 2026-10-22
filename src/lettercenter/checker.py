@@ -27,7 +27,8 @@ JOBS_DIR = Path("data/checker")
 REPORT_FILE = "check.json"
 TIMEOUT_S = 30 * 60
 TOOLS = ["WebFetch", "Read", "Write"]
-MATH_TOLERANCE = 0.06   # stated results may be rounded ("~16 h"); beyond 6% is an error
+MATH_TOLERANCE = 0.06    # exact numbers may be rounded; beyond 6% is an error
+APPROX_TOLERANCE = 0.15  # "about" / "roughly" wording
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS checks (
@@ -48,7 +49,7 @@ CREATE TABLE IF NOT EXISTS checks (
 
 REPORT_SHAPE = """{
   "claims": [{"claim": "string", "source_url": "https://...", "found": true, "note": "where/why"}],
-  "calculations": [{"what": "string", "expression": "1070 * 0.85 / 56", "stated": 16.2}],
+  "calculations": [{"what": "string", "expression": "1070 * 0.85 / 56", "stated": 16.2, "wording": "exact"}],
   "safety": {"ok": true, "notes": "string"},
   "fairness": {"ok": true, "notes": "string"},
   "issues": [{"problem": "string", "fix": "string"}]
@@ -70,8 +71,10 @@ def build_brief(pub: Publication, article: dict, sources: list[dict]) -> str:
         "2. For each claim, open the URL it cites with WebFetch and decide whether that page supports it. "
         "If the page doesn't load or doesn't say it, mark found=false and explain in note.\n"
         "3. List every calculation the article states (run times, watt-hours, costs, percentages) as a plain "
-        "arithmetic expression using only numbers and + - * / ( ), plus the result the article states. "
-        "Don't compute it yourself; it will be recomputed in code.\n"
+        "arithmetic expression using only numbers and + - * / ( ), plus the result the article states. Set "
+        "wording to \"exact\" for a precise number, \"about\" for approximate wording (about, roughly, ~), \"over\" "
+        "for at least / more than / a little over, or \"under\" for less than / just under. Don't compute it "
+        "yourself; it will be recomputed in code.\n"
         "4. Safety: anything about wiring into a home must tell readers to use a licensed electrician; "
         "medical devices (CPAP, oxygen) must tell readers to confirm with their doctor or equipment supplier; "
         "no advice that could cause carbon monoxide, fire or shock risk. Set safety.ok accordingly.\n"
@@ -105,6 +108,16 @@ def safe_eval(expression: str) -> float:
     return walk(ast.parse(cleaned, mode="eval"))
 
 
+def math_ok(actual: float, stated: float, wording: str) -> bool:
+    """Exact numbers allow rounding; 'over'/'under' are one-sided; 'about' allows looser rounding."""
+    if wording == "over":
+        return actual >= stated * (1 - MATH_TOLERANCE)
+    if wording == "under":
+        return actual <= stated * (1 + MATH_TOLERANCE)
+    tol = APPROX_TOLERANCE if wording == "about" else MATH_TOLERANCE
+    return abs(actual - stated) <= tol * max(abs(actual), 1e-9)
+
+
 def evaluate(pub: Publication, article: dict, sources: list[dict], report: dict) -> dict:
     """Turn the checker's report into a strict pass/fail with every reason listed."""
     reasons = []
@@ -119,7 +132,7 @@ def evaluate(pub: Publication, article: dict, sources: list[dict], report: dict)
         try:
             actual = safe_eval(str(calc.get("expression", "")))
             stated = float(calc.get("stated"))
-            ok = abs(actual - stated) <= MATH_TOLERANCE * max(abs(actual), 1e-9)
+            ok = math_ok(actual, stated, str(calc.get("wording") or "exact"))
         except (ValueError, TypeError, ZeroDivisionError, SyntaxError):
             actual, ok = None, False
         math.append({**calc, "actual": None if actual is None else round(actual, 3), "ok": ok})

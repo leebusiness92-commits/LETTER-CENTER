@@ -64,6 +64,13 @@ def test_checking_a_live_article_keeps_it_live(conn, pub, monkeypatch):
     assert conn.execute("SELECT status FROM articles").fetchone()[0] == "published"
 
 
+def test_checker_math_reads_approximate_wording():
+    # From the real check: "a little over two days" for 54 / 1 / 24 = 2.25 is right, not an error.
+    assert checker.math_ok(2.25, 2, "over") and not checker.math_ok(2.25, 2, "exact")
+    assert checker.math_ok(5.82, 6, "about") and checker.math_ok(5.82, 6, "under")
+    assert not checker.math_ok(1.5, 2, "over") and not checker.math_ok(16.2, 31, "about")
+
+
 def test_checker_math_is_arithmetic_only():
     assert checker.safe_eval("(1,070 × 0.85) ÷ 56") == pytest.approx(16.24, abs=0.01)
     for evil in ("__import__('os')", "open('x')", "2 ** 999"):

@@ -267,7 +267,7 @@ def _run(check_id, pub, article, sources, folder: Path, db_path, on_done) -> Non
 
 def finish(conn, check_id, pub, article, sources, error=None) -> dict:
     folder = Path(conn.execute("SELECT folder FROM checks WHERE id=?", (check_id,)).fetchone()[0])
-    verdict = {"passed": False, "reasons": [error or "The checker didn't save a report."]}
+    verdict = {"passed": False, "error": True, "reasons": [error or "The checker didn't save a report."]}
     status = "error"
     path = folder / REPORT_FILE
     if path.exists():
@@ -275,7 +275,7 @@ def finish(conn, check_id, pub, article, sources, error=None) -> dict:
             verdict = evaluate(pub, article, sources, json.loads(path.read_text(encoding="utf-8")))
             status = "passed" if verdict["passed"] else "failed"
         except (ValueError, TypeError, AttributeError) as exc:
-            verdict = {"passed": False, "reasons": [f"The checker's report couldn't be read: {exc}"]}
+            verdict = {"passed": False, "error": True, "reasons": [f"The checker's report couldn't be read: {exc}"]}
     # a failed or broken check never leaves the article in limbo
     conn.execute("UPDATE articles SET status='needs_review' WHERE publication=? AND slug=? AND status='checking'",
                  (pub.slug, article["slug"]))

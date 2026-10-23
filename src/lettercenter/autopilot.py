@@ -9,6 +9,7 @@ weekly newsletter, publishes articles that waited for a new week, and refills id
 from __future__ import annotations
 
 import base64
+import re
 import json
 import logging
 import shutil
@@ -49,7 +50,14 @@ DEFAULTS = {
     "weekly_cap": "3",
     "last_draft_date": "",
     "last_newsletter_week": "",
+    "daily_new": "1",          # autopilot-started new articles per day
+    "daily_rewrites": "2",     # autopilot-started rewrites per day (includes retries)
+    "paused_until": "",        # set when Claude reports a usage/session limit
+    "queue": "[]",             # writer work waiting for the limit to reset or tomorrow's budget
 }
+LIMIT_MARKERS = ("session limit", "usage limit", "rate limit", "limit reached", "hit your limit")
+REWRITE_NOTE = ("The independent checker rejected this article. Fix every point, re-checking each against its source. "
+                "Don't add new claims you can't cite; when in doubt, cut the claim:\n- ")
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 MAX_CHECKS = 3          # first check + 2 rewrites
 MIN_IDEAS = 2
@@ -124,8 +132,90 @@ def register() -> None:
         _registered = True
 
 
+# ---------- Claude usage: limits and daily budget ----------
+
+def is_usage_limit(error: str | None) -> bool:
+    return bool(error) and any(m in error.lower() for m in LIMIT_MARKERS)
+
+
+def reset_time(error: str, now: datetime) -> datetime:
+    """'... resets 5:10am (America/New_York)' -> the next 5:10 AM local; otherwise 5 hours from now."""
+    m = re.search(r"resets\s+(\d{1,2})(?::(\d{2}))?\s*([ap]m)", error or "", re.I)
+    if not m:
+        return now + timedelta(hours=5)
+    hour = int(m.group(1)) % 12 + (12 if m.group(3).lower() == "pm" else 0)
+    at = now.replace(hour=hour, minute=int(m.group(2) or 0), second=0, microsecond=0)
+    return at if at > now else at + timedelta(days=1)
+
+
+def paused(conn, pub: Publication, now: datetime | None = None) -> datetime | None:
+    until = settings(conn, pub)["paused_until"]
+    if until and (now or datetime.now()) < datetime.fromisoformat(until):
+        return datetime.fromisoformat(until)
+    return None
+
+
+def pause(conn, pub: Publication, error: str, now: datetime | None = None) -> datetime:
+    now = now or datetime.now()
+    until = reset_time(error, now) + timedelta(minutes=10)
+    already = paused(conn, pub, now)
+    set_setting(conn, pub, "paused_until", until.isoformat(timespec="minutes"))
+    note(conn, pub, "paused", None, f"Claude usage limit; resuming after {until:%a %I:%M %p}")
+    if not already:
+        notify("Letter Center paused", f"Claude's usage limit was reached. The autopilot resumes after {until:%I:%M %p}.")
+    return until
+
+
+def queue(conn, pub: Publication) -> list[dict]:
+    return json.loads(settings(conn, pub)["queue"] or "[]")
+
+
+def enqueue(conn, pub: Publication, item: dict, why: str) -> None:
+    items = queue(conn, pub)
+    key = (item.get("kind"), item.get("slug"), item.get("topic_id"))
+    if not any((i.get("kind"), i.get("slug"), i.get("topic_id")) == key for i in items):
+        items.append(item)
+        set_setting(conn, pub, "queue", json.dumps(items))
+    note(conn, pub, "queued_work", item.get("slug"), f"{item.get('kind')}: {why}")
+
+
+def used_today(conn, pub: Publication, kind: str, now: datetime | None = None) -> int:
+    now = now or datetime.now()
+    start = now.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc).isoformat(timespec="seconds")
+    actions = ("drafting",) if kind == "write" else ("rewriting", "retried")
+    return conn.execute(f"SELECT COUNT(*) FROM autopilot_log WHERE publication=? AND at>=? AND action IN ({','.join('?' * len(actions))})",
+                        (pub.slug, start, *actions)).fetchone()[0]
+
+
+def can_start(conn, pub: Publication, kind: str, now: datetime | None = None) -> bool:
+    s = settings(conn, pub)
+    budget = int(s["daily_new"] if kind == "write" else s["daily_rewrites"])
+    return not paused(conn, pub, now) and used_today(conn, pub, kind, now) < budget
+
+
+def _start_rewrite(conn, pub: Publication, slug: str, note_text: str, action: str = "rewriting") -> str:
+    """Start an autopilot rewrite if Claude and today's budget allow; otherwise queue it."""
+    item = {"kind": "revise", "slug": slug, "note": note_text}
+    if paused(conn, pub):
+        enqueue(conn, pub, item, "waiting for Claude's usage limit to reset")
+        return "queued"
+    if not can_start(conn, pub, "revise"):
+        enqueue(conn, pub, item, "today's rewrite budget is used; tomorrow")
+        return "queued"
+    writer_job.start_revise(conn, pub, slug, note_text, _db_path(conn))
+    note(conn, pub, action, slug)
+    return "started"
+
+
 def on_writer_done(conn, pub: Publication, job: dict, slug: str | None, error: str | None) -> None:
     if not enabled(conn, pub):
+        return
+    if is_usage_limit(error):
+        pause(conn, pub, error)
+        if job.get("kind") == "revise" and job.get("article_slug"):
+            enqueue(conn, pub, {"kind": "revise", "slug": job["article_slug"], "note": job.get("note") or ""}, "usage limit")
+        elif job.get("kind") == "write":
+            enqueue(conn, pub, {"kind": "write", "topic_id": job.get("topic_id")}, "usage limit")
         return
     if error or not slug:
         note(conn, pub, "writer_failed", job.get("article_slug"), error or "no article")
@@ -141,6 +231,13 @@ def on_writer_done(conn, pub: Publication, job: dict, slug: str | None, error: s
 
 def after_check(conn, pub: Publication, slug: str, verdict: dict) -> None:
     title = (conn.execute("SELECT title FROM articles WHERE publication=? AND slug=?", (pub.slug, slug)).fetchone() or [slug])[0]
+    if verdict.get("error"):
+        # The checker couldn't finish (usage limit, crash): not a verdict on the article. Re-check later.
+        reason = (verdict.get("reasons") or [""])[0]
+        if is_usage_limit(reason):
+            pause(conn, pub, reason)
+        note(conn, pub, "check_error", slug, reason[:300])
+        return
     if writer_job.pending(conn, pub.slug, slug):
         return _after_revision_check(conn, pub, slug, title, verdict)
     if verdict.get("passed"):
@@ -157,9 +254,7 @@ def after_check(conn, pub: Publication, slug: str, verdict: dict) -> None:
     note(conn, pub, "check_failed", slug, " | ".join(reasons)[:900])
     if checker.attempts(conn, pub.slug, slug) < MAX_CHECKS:
         try:
-            writer_job.start_revise(conn, pub, slug, "The independent checker rejected this article. Fix every point, "
-                                    "re-checking each against its source:\n- " + "\n- ".join(reasons[:25]), _db_path(conn))
-            note(conn, pub, "rewriting", slug)
+            _start_rewrite(conn, pub, slug, REWRITE_NOTE + "\n- ".join(reasons[:25]))
             return
         except RuntimeError as exc:
             reasons.append(str(exc))
@@ -186,9 +281,7 @@ def _after_revision_check(conn, pub: Publication, slug: str, title: str, verdict
     note(conn, pub, "revision_failed", slug, " | ".join(reasons)[:900])
     if checker.attempts(conn, pub.slug, slug) < MAX_CHECKS:
         try:
-            writer_job.start_revise(conn, pub, slug, "The independent checker rejected this rewrite. Fix every point, "
-                                    "re-checking each against its source:\n- " + "\n- ".join(reasons[:25]), _db_path(conn))
-            note(conn, pub, "rewriting", slug)
+            _start_rewrite(conn, pub, slug, REWRITE_NOTE + "\n- ".join(reasons[:25]))
             return
         except RuntimeError as exc:
             reasons.append(str(exc))
@@ -221,9 +314,17 @@ def tick(conn, pub: Publication, now: datetime | None = None, wait: bool = False
         return ["autopilot is off"]
     s = settings(conn, pub)
     cap = int(s["weekly_cap"])
-    did += _resume(conn, pub, interrupted)
+    hold = paused(conn, pub, now)
+    if hold:
+        did.append(f"Claude work paused until {hold:%a %I:%M %p} (usage limit)")
+        for job in interrupted:  # don't lose interrupted rewrites while paused
+            if job["kind"] == "revise" and job["article_slug"]:
+                enqueue(conn, pub, {"kind": "revise", "slug": job["article_slug"], "note": job["note"] or ""}, "interrupted")
+    else:
+        did += _resume(conn, pub, interrupted, now)
+        did += _run_queue(conn, pub, now)
 
-    # articles that passed but waited for a new week
+    # articles that passed but waited for a new week (no Claude needed)
     for row in conn.execute("SELECT slug, title FROM articles WHERE publication=? AND status='approved' ORDER BY created_at",
                             (pub.slug,)).fetchall():
         passed = checker.latest(conn, pub.slug, row["slug"])
@@ -240,7 +341,8 @@ def tick(conn, pub: Publication, now: datetime | None = None, wait: bool = False
 
     due = [t for t in (_slot(now, d, int(s["draft_hour"])) for d in s["draft_days"].split(",") if d in DAYS) if t <= now]
     draft_due = bool(due) and s["last_draft_date"] < max(due).date().isoformat()
-    if draft_due and published_this_week(conn, pub, now) < cap and not writer_job.running(conn) and not checker.running(conn):
+    if (draft_due and not hold and can_start(conn, pub, "write", now) and published_this_week(conn, pub, now) < cap
+            and not writer_job.running(conn) and not checker.running(conn)):
         set_setting(conn, pub, "last_draft_date", now.date().isoformat())
         if count_ideas(conn, pub) < MIN_IDEAS:
             did.append(f"ideas: {refill_ideas(conn, pub)}")
@@ -268,7 +370,30 @@ def _slot(now: datetime, day: str, hour: int) -> datetime:
 MAX_RETRIES = 2
 
 
-def _resume(conn, pub: Publication, interrupted: list[dict]) -> list[str]:
+def _run_queue(conn, pub: Publication, now: datetime) -> list[str]:
+    """Start the oldest waiting writer job, if Claude, the writer and today's budget allow."""
+    items = queue(conn, pub)
+    if not items or writer_job.running(conn) or checker.running(conn):
+        return []
+    item = items[0]
+    kind = "write" if item.get("kind") == "write" else "revise"
+    if not can_start(conn, pub, kind, now):
+        return [f"waiting: {kind} budget for today is used"]
+    set_setting(conn, pub, "queue", json.dumps(items[1:]))
+    try:
+        if kind == "write":
+            job = writer_job.start_write(conn, pub, item.get("topic_id"), _db_path(conn))
+            note(conn, pub, "drafting", None, f"from the queue (writer job {job})")
+            return [f"drafting from the queue (writer job {job})"]
+        writer_job.start_revise(conn, pub, item["slug"], item.get("note") or "", _db_path(conn))
+        note(conn, pub, "retried", item["slug"], "from the queue")
+        return [f"rewriting {item['slug']} from the queue"]
+    except RuntimeError as exc:
+        note(conn, pub, "queue_skipped", item.get("slug"), str(exc))
+        return [f"queue item skipped: {exc}"]
+
+
+def _resume(conn, pub: Publication, interrupted: list[dict], now: datetime | None = None) -> list[str]:
     """Pick work back up after the PC was off: retry interrupted rewrites, re-run interrupted checks."""
     did = []
     if writer_job.running(conn) or checker.running(conn):
@@ -279,6 +404,9 @@ def _resume(conn, pub: Publication, interrupted: list[dict]) -> list[str]:
         tries = conn.execute("SELECT COUNT(*) FROM autopilot_log WHERE publication=? AND action='retried' AND slug=?",
                              (pub.slug, job["article_slug"])).fetchone()[0]
         if tries < MAX_RETRIES:
+            if not can_start(conn, pub, "revise", now):
+                enqueue(conn, pub, {"kind": "revise", "slug": job["article_slug"], "note": job["note"] or ""}, "interrupted")
+                continue
             writer_job.start_revise(conn, pub, job["article_slug"], job["note"] or "", _db_path(conn))
             note(conn, pub, "retried", job["article_slug"], "rewrite interrupted; started again")
             return [f"retried rewrite of {job['article_slug']}"]

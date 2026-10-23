@@ -213,6 +213,8 @@ function renderWriter() {
       h("dt", null, "Newsletter"), h("dd", null, ap.newsletter),
       h("dt", null, "This week"), h("dd", null, `${ap.this_week} of ${ap.cap} published`))
       : h("div", { class: "line" }, "Off: nothing publishes unless you approve it."),
+    ap.enabled && ap.paused_until ? h("div", { class: "line" }, `Paused until ${ap.paused_until}: Claude usage limit.`) : null,
+    ap.enabled && ap.queued ? h("div", { class: "foot" }, `${ap.queued} job${ap.queued === 1 ? "" : "s"} waiting in the queue`) : null,
     ...lines,
     running ? null : h("button", { type: "button", class: "btn quiet block", disabled: !next && !(w && w.status === "failed"),
       onclick: () => (w && w.status === "failed" && w.kind === "write" ? write(w.topic_id) : write()) },

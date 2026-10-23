@@ -109,3 +109,51 @@ def test_missed_newsletter_and_draft_catch_up(conn, pub, monkeypatch):
     assert sent == [1] and drafts == [1]               # no repeats
     autopilot.tick(conn, pub, datetime(2026, 10, 26, 8))  # Monday before 9 AM: nothing new due
     assert drafts == [1]
+
+
+LIMIT = "You've hit your session limit · resets 5:10am (America/New_York)"
+
+
+def test_reset_time_is_read_from_the_message():
+    late = datetime(2026, 10, 22, 22, 14)
+    assert autopilot.reset_time(LIMIT, late) == datetime(2026, 10, 23, 5, 10)
+    assert autopilot.reset_time(LIMIT, datetime(2026, 10, 22, 4, 0)) == datetime(2026, 10, 22, 5, 10)
+    assert autopilot.reset_time("something else", late) == late + timedelta(hours=5)
+
+
+def test_usage_limit_pauses_queues_and_resumes(conn, pub, monkeypatch):
+    autopilot.set_setting(conn, pub, "enabled", "1")
+    monkeypatch.setattr(autopilot, "notify", lambda *a: None)
+    job = {"kind": "revise", "article_slug": "live", "note": "fix the EIA stat", "title": "Live"}
+    autopilot.on_writer_done(conn, pub, job, None, LIMIT)
+    assert autopilot.paused(conn, pub) and autopilot.queue(conn, pub)[0]["slug"] == "live"
+
+    started, sent = [], []
+    monkeypatch.setattr(writer_job, "start_revise", lambda c, p, slug, n, path=None: started.append(slug))
+    monkeypatch.setattr(publishing, "send_newsletter", lambda c, p: sent.append(1) or {"ok": True, "note": "sent"})
+    monkeypatch.setattr(writer_job, "start_write", lambda *a: 1)
+    until = autopilot.paused(conn, pub)
+    autopilot.tick(conn, pub, until - timedelta(hours=1))
+    assert started == [] and sent == [1]              # paused: no Claude work, but the newsletter still goes
+    autopilot.tick(conn, pub, until + timedelta(minutes=5))
+    assert started == ["live"] and autopilot.queue(conn, pub) == []
+
+
+def test_daily_rewrite_budget(conn, pub, monkeypatch):
+    autopilot.set_setting(conn, pub, "enabled", "1")
+    started = []
+    monkeypatch.setattr(writer_job, "start_revise", lambda c, p, slug, n, path=None: started.append(slug))
+    for _ in range(3):
+        autopilot._start_rewrite(conn, pub, "live", "fix")
+    assert started == ["live", "live"]                 # budget of 2 a day
+    assert autopilot.queue(conn, pub)[0]["kind"] == "revise"
+
+
+def test_check_that_could_not_finish_is_not_a_failure(conn, pub, monkeypatch):
+    autopilot.set_setting(conn, pub, "enabled", "1")
+    monkeypatch.setattr(autopilot, "notify", lambda *a: None)
+    rewrites = []
+    monkeypatch.setattr(writer_job, "start_revise", lambda *a: rewrites.append(1))
+    autopilot.after_check(conn, pub, "live", {"passed": False, "error": True, "reasons": [LIMIT]})
+    assert rewrites == [] and autopilot.paused(conn, pub)
+    assert autopilot.recent(conn, pub, 1)[0]["action"] == "check_error"

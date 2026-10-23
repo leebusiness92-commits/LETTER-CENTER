@@ -164,6 +164,8 @@ def autopilot_state(conn, pub) -> dict:
                       f"{'AM' if int(s['newsletter_hour']) < 12 else 'PM'}",
         "this_week": autopilot.published_this_week(conn, pub),
         "cap": int(s["weekly_cap"]),
+        "paused_until": (lambda t: t.strftime("%a %I:%M %p").replace(" 0", " ") if t else None)(autopilot.paused(conn, pub)),
+        "queued": len(autopilot.queue(conn, pub)),
         "recent": autopilot.recent(conn, pub, 6),
     }
 

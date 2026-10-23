@@ -185,11 +185,12 @@ def latest(conn, pub_slug: str, slug: str) -> dict | None:
     return out
 
 
-def attempts(conn, pub_slug: str, slug: str) -> int:
+def attempts(conn, pub_slug: str, slug: str, since: str | None = None) -> int:
+    """Finished checks of an article, optionally only those since a round of corrections began."""
     ensure_table(conn)
     return conn.execute(
-        "SELECT COUNT(*) FROM checks WHERE publication=? AND article_slug=? AND status IN ('passed','failed')",
-        (pub_slug, slug),
+        "SELECT COUNT(*) FROM checks WHERE publication=? AND article_slug=? AND status IN ('passed','failed') AND started_at>=?",
+        (pub_slug, slug, since or ""),
     ).fetchone()[0]
 
 

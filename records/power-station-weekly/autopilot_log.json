@@ -6,5 +6,101 @@
   "slug": null,
   "detail": "autopilot installed, switched off",
   "at": "2026-10-22T07:35:46+00:00"
+ },
+ {
+  "id": 2,
+  "publication": "power-station-weekly",
+  "action": "switched_on",
+  "slug": null,
+  "detail": "turned on by Lee's request",
+  "at": "2026-10-22T07:48:18+00:00"
+ },
+ {
+  "id": 3,
+  "publication": "power-station-weekly",
+  "action": "rewriting",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "detail": "checker fixes sent to the writer",
+  "at": "2026-10-22T07:48:18+00:00"
+ },
+ {
+  "id": 4,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "detail": "",
+  "at": "2026-10-22T07:50:29+00:00"
+ },
+ {
+  "id": 5,
+  "publication": "power-station-weekly",
+  "action": "check_failed",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "detail": "Unconfirmed: On a dollars-per-hour-of-backup basis, generators win as outages get longer (No cited page states this. It's the writer's own reasoning (fuel cost vs extra battery capacity), not a sourced claim.) | 'On a dollars-per-hour-of-backup basis, generators win as outages get longer' isn't supported by any cited source. Fix: Present it as reasoning, e.g. 'Because extra runtime for a generator means buying fuel rather than more batteries, the cost per hour of backup generally favors generators as outages get longer', or cite a source that compares cost per hour. | The 30-minute shutdown every 24 hours is stated for 'an air-cooled unit' in general, but Generac's page applies it to specific models (Next Generation Series 10-28 kW air-cooled; Guardian Series 10-26 kW air-cooled, 2017-present). Fix: Write 'Generac says its air-cooled Guardian (10-26 kW, 2017 and later) and Next Generatio",
+  "at": "2026-10-22T07:52:27+00:00"
+ },
+ {
+  "id": 6,
+  "publication": "power-station-weekly",
+  "action": "rewriting",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "detail": "",
+  "at": "2026-10-22T07:52:27+00:00"
+ },
+ {
+  "id": 7,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "detail": "",
+  "at": "2026-10-22T07:56:44+00:00"
+ },
+ {
+  "id": 8,
+  "publication": "power-station-weekly",
+  "action": "check_failed",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "detail": "Unconfirmed: To provide backup, Powerwall 3 needs an islanding device that disconnects the home from the grid (The page only lists 'Supported Islanding Devices'. It never says one is required for backup and never describes what the device does.) | Unconfirmed: Your installer will choose one islanding device to suit your panel (The cited Tesla page doesn't say this. It is the writer's own statement and has no source.) | Unconfirmed: A heat pump in freezing weather can draw several kW on its own (None of the cited sources supports this; the Tesla page listed here is the nearest related source, but it doesn't mention it. It's plausible but unsourced.) | 'To provide backup, Powerwall 3 needs an islanding device that disconnects your home from the grid' isn't on the cited Tesla page. The page only lists 'Supported Islanding Devices', and 'Your installer will choose one to suit your panel' has",
+  "at": "2026-10-22T07:58:38+00:00"
+ },
+ {
+  "id": 9,
+  "publication": "power-station-weekly",
+  "action": "rewriting",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "detail": "",
+  "at": "2026-10-22T07:58:38+00:00"
+ },
+ {
+  "id": 10,
+  "publication": "power-station-weekly",
+  "action": "writer_failed",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "detail": "You've hit your session limit · resets 5:10am (America/New_York)",
+  "at": "2026-10-22T07:59:29+00:00"
+ },
+ {
+  "id": 11,
+  "publication": "power-station-weekly",
+  "action": "drafting",
+  "slug": null,
+  "detail": "writer job 5",
+  "at": "2026-10-22T08:00:00+00:00"
+ },
+ {
+  "id": 12,
+  "publication": "power-station-weekly",
+  "action": "writer_failed",
+  "slug": null,
+  "detail": "You've hit your session limit · resets 5:10am (America/New_York)",
+  "at": "2026-10-22T08:00:01+00:00"
+ },
+ {
+  "id": 13,
+  "publication": "power-station-weekly",
+  "action": "newsletter",
+  "slug": null,
+  "detail": "Sent through Buttondown to your confirmed subscribers.",
+  "at": "2026-10-23T00:33:55+00:00"
  }
 ]

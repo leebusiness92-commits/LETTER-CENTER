@@ -221,12 +221,22 @@ def on_writer_done(conn, pub: Publication, job: dict, slug: str | None, error: s
         note(conn, pub, "writer_failed", job.get("article_slug"), error or "no article")
         notify("Letter Center: the writer stopped", f"{job.get('title')}: {error or 'no article saved'}")
         return
+    # A new article or a correction you asked for starts a fresh round with its own tries;
+    # rewrites the autopilot makes after a failed check continue the current round.
+    if job.get("kind") == "write" or not (job.get("note") or "").startswith(REWRITE_NOTE[:40]):
+        note(conn, pub, "round_start", slug)
     status = conn.execute("SELECT status FROM articles WHERE publication=? AND slug=?", (pub.slug, slug)).fetchone()
     revision = writer_job.pending(conn, pub.slug, slug)
     if not status or (status[0] != "needs_review" and not revision):
         return
     note(conn, pub, "checking", slug, "revision of a live article" if revision else "")
     checker.start(conn, pub, slug, _db_path(conn), on_done=after_check)
+
+
+def round_start(conn, pub: Publication, slug: str) -> str | None:
+    row = conn.execute("SELECT at FROM autopilot_log WHERE publication=? AND slug=? AND action='round_start' "
+                       "ORDER BY id DESC LIMIT 1", (pub.slug, slug)).fetchone()
+    return row[0] if row else None
 
 
 def after_check(conn, pub: Publication, slug: str, verdict: dict) -> None:
@@ -252,7 +262,7 @@ def after_check(conn, pub: Publication, slug: str, verdict: dict) -> None:
         return
     reasons = verdict.get("reasons") or ["failed"]
     note(conn, pub, "check_failed", slug, " | ".join(reasons)[:900])
-    if checker.attempts(conn, pub.slug, slug) < MAX_CHECKS:
+    if checker.attempts(conn, pub.slug, slug, round_start(conn, pub, slug)) < MAX_CHECKS:
         try:
             _start_rewrite(conn, pub, slug, REWRITE_NOTE + "\n- ".join(reasons[:25]))
             return
@@ -279,7 +289,7 @@ def _after_revision_check(conn, pub: Publication, slug: str, title: str, verdict
         return
     reasons = verdict.get("reasons") or ["failed"]
     note(conn, pub, "revision_failed", slug, " | ".join(reasons)[:900])
-    if checker.attempts(conn, pub.slug, slug) < MAX_CHECKS:
+    if checker.attempts(conn, pub.slug, slug, round_start(conn, pub, slug)) < MAX_CHECKS:
         try:
             _start_rewrite(conn, pub, slug, REWRITE_NOTE + "\n- ".join(reasons[:25]))
             return

@@ -157,3 +157,20 @@ def test_check_that_could_not_finish_is_not_a_failure(conn, pub, monkeypatch):
     autopilot.after_check(conn, pub, "live", {"passed": False, "error": True, "reasons": [LIMIT]})
     assert rewrites == [] and autopilot.paused(conn, pub)
     assert autopilot.recent(conn, pub, 1)[0]["action"] == "check_error"
+
+
+def test_each_round_of_corrections_gets_its_own_tries(conn, pub, monkeypatch):
+    """Last night's checks must not use up the tries of a correction requested today."""
+    autopilot.set_setting(conn, pub, "enabled", "1")
+    old = (datetime.now(timezone.utc) - timedelta(hours=10)).isoformat(timespec="seconds")
+    for i in range(3):
+        conn.execute("INSERT INTO checks (publication, article_slug, attempt, status, folder, started_at) VALUES (?,?,?,?,?,?)",
+                     (pub.slug, "live", i + 1, "failed", "", old))
+    conn.commit()
+    monkeypatch.setattr(checker, "start", lambda *a, **k: None)
+    autopilot.on_writer_done(conn, pub, {"kind": "revise", "note": "Make ONLY these corrections", "title": "Live"}, "live", None)
+    conn.execute("INSERT INTO checks (publication, article_slug, attempt, status, folder, started_at) VALUES (?,?,?,?,?,?)",
+                 (pub.slug, "live", 4, "failed", "", db.now()))
+    conn.commit()
+    assert checker.attempts(conn, pub.slug, "live") == 4
+    assert checker.attempts(conn, pub.slug, "live", autopilot.round_start(conn, pub, "live")) == 1

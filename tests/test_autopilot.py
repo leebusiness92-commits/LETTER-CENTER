@@ -111,7 +111,7 @@ def test_failed_check_rewrites_then_holds(conn, pub, monkeypatch):
     monkeypatch.setattr(writer_job, "start_revise", lambda c, p, slug, note, path: rewrites.append(note))
     monkeypatch.setattr(autopilot, "notify", lambda t, x: notes.append(t))
     attempts = iter([1, 3])
-    monkeypatch.setattr(checker, "attempts", lambda c, p, s: next(attempts))
+    monkeypatch.setattr(checker, "attempts", lambda *a: next(attempts))
     autopilot.after_check(conn, pub, "fridge", {"passed": False, "reasons": ["Unconfirmed: 56 W"]})
     assert len(rewrites) == 1 and "Unconfirmed: 56 W" in rewrites[0]
     autopilot.after_check(conn, pub, "fridge", {"passed": False, "reasons": ["still wrong"]})

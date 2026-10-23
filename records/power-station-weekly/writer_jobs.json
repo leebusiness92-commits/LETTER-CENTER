@@ -78,5 +78,21 @@
   "error": "You've hit your session limit · resets 5:10am (America/New_York)",
   "started_at": "2026-10-22T08:00:00+00:00",
   "finished_at": "2026-10-22T08:00:01+00:00"
+ },
+ {
+  "id": 6,
+  "publication": "power-station-weekly",
+  "kind": "revise",
+  "topic_id": 2,
+  "article_slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "title": "Home Battery Backup vs Generator: Which Fits Your Outage Risk?",
+  "note": "Make ONLY these corrections. Every one comes from an independent checker that re-read the cited pages.\nDo not add any new facts, numbers or claims. Earlier rewrites failed because they added unsourced claims\n(an 'islanding device' requirement, heat-pump power draw). If a sentence can't be backed by a cited page, cut it.\n\n1. EIA: say \"EIA says major events, such as Hurricanes Beryl, Helene and Milton, accounted for 80% of the hours without power in 2024.\" (EIA attributes the 80% to major events, with those hurricanes as examples.)\n2. Exhaust advice: cite CPSC, not CDC, and match CPSC's wording: \"with the exhaust directed away from the home (CPSC)\".\n3. CO alarms: CPSC says battery-operated CO alarms OR CO alarms with battery backup.\n4. Medical devices: in the step that lists must-stay-on loads, add: \"If anyone relies on a CPAP, oxygen concentrator or other powered medical device, confirm its power draw and backup plan with their doctor or equipment supplier.\"\n5. \"Generators win on dollars per hour of backup as outages get longer\" has no source: present it clearly as our reasoning from the cited fuel and battery figures, or cut it.\n6. Generac's 30-minute shutdown every 24 hours applies to the specific models named on Generac's page; say which models instead of \"an air-cooled unit\" in general.\n7. Powerwall specs: cite Tesla's own spec page instead of a UK reseller if you can confirm the same numbers there; otherwise keep the numbers but note they're from that reseller.\n8. Propane: 6 h x 0.97 gal/hr = 5.82 gallons; say \"just under 6 gallons\".\nKeep everything else exactly as it is.",
+  "status": "done",
+  "step": "Done",
+  "searches": 2,
+  "pages": 5,
+  "error": null,
+  "started_at": "2026-10-23T02:42:08+00:00",
+  "finished_at": "2026-10-23T02:44:30+00:00"
  }
 ]

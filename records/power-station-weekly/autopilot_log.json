@@ -102,5 +102,37 @@
   "slug": null,
   "detail": "Sent through Buttondown to your confirmed subscribers.",
   "at": "2026-10-23T00:33:55+00:00"
+ },
+ {
+  "id": 14,
+  "publication": "power-station-weekly",
+  "action": "rewriting",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "detail": "fix redone safely at Lee's request (live version stays up)",
+  "at": "2026-10-23T02:42:08+00:00"
+ },
+ {
+  "id": 15,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "detail": "revision of a live article",
+  "at": "2026-10-23T02:44:30+00:00"
+ },
+ {
+  "id": 16,
+  "publication": "power-station-weekly",
+  "action": "revision_failed",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "detail": "Scenario 2 estimates about 160 gallons of propane for the week, but the article doesn't point out that this is more than the 125-gallon tank in Generac's own example, so readers may underestimate tank needs. Fix: Add: 'That's more than a 125-gallon tank (the size in Generac's example) holds, so you may need a larger tank or a mid-outage refill.' | 'Portable generators ... are where most of the danger is' is stated without direct support. CPSC gives portable-generator CO deaths but doesn't compare them with standby units. Fix: Reword to: 'Portable generators, which many people use instead, are linked to most generator CO deaths in CPSC's data,' or soften to 'are a major source of danger.' | Powerwall 3 specs (13.5 kWh, 54 kWh with expansions, Backup Gateway 2 switchover) come only from a UK reseller page, and U.S. configurations may differ. Fix: Add a short note telling U.S. readers to co",
+  "at": "2026-10-23T02:45:54+00:00"
+ },
+ {
+  "id": 17,
+  "publication": "power-station-weekly",
+  "action": "revision_rejected",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "detail": "the live version stays; the rewrite failed the check twice",
+  "at": "2026-10-23T02:45:54+00:00"
  }
 ]

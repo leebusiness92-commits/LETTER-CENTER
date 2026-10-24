@@ -154,3 +154,11 @@ a:hover { color: #CFE0FC; }
 .gap-top { margin-top: 28px; }
 .gap-sm { margin-top: 10px; }
 h2.sub { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.gallery { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.thumb { background: transparent; border: 0; padding: 0; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 12px; text-align: left; }
+.thumb img, .thumb video { display: block; border-radius: 10px; background: var(--side); }
+.thumb img { width: 180px; height: 270px; object-fit: cover; }
+.thumb video { width: 240px; height: 426px; object-fit: cover; }
+.thumb[aria-current="true"] img, .thumb[aria-current="true"] video { outline: 3px solid var(--blue); outline-offset: 2px; }
+.copy-row { display: flex; gap: 8px; align-items: flex-start; }
+.copy-row .text { flex: 1; min-width: 0; background: var(--raise); border-radius: 8px; padding: 10px; color: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; max-height: 160px; overflow-y: auto; }

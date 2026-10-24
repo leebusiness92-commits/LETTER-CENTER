@@ -20,7 +20,7 @@ log = logging.getLogger(__name__)
 ROOT = Path("records")
 TABLES = {  # table -> columns left out of the export (noisy or local-only)
     "topics": (), "writer_jobs": ("folder",), "checks": ("folder",), "costs": (), "revenue": (), "events": (),
-    "issues": (), "affiliate_programs": (), "autopilot_log": (), "settings": (),
+    "issues": (), "affiliate_programs": (), "autopilot_log": (), "settings": (), "studio_items": (), "studio_runs": (),
 }
 _lock = threading.Lock()
 

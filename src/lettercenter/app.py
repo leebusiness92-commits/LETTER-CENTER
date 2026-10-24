@@ -11,6 +11,8 @@ import logging
 import os
 import re
 import secrets
+import subprocess
+import sys
 import threading
 import time
 import urllib.error
@@ -20,11 +22,11 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import resources
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
 import markdown
 
-from . import affiliates, autopilot, checker, db, deploy, newsletter, pipeline, publishing, records, writer_job
+from . import affiliates, autopilot, checker, db, deploy, newsletter, pipeline, publishing, records, studio, writer_job
 from .config import list_publications, load_network
 from .controller import metrics
 
@@ -32,6 +34,7 @@ log = logging.getLogger(__name__)
 
 UI_FILES = {"/": ("index.html", "text/html"), "/app.css": ("app.css", "text/css"), "/app.js": ("app.js", "text/javascript"),
             "/icon.png": ("icon.png", "image/png")}
+STUDIO_TYPES = {".png": "image/png", ".mp4": "video/mp4"}
 
 _domain_cache: dict[str, bool | None] = {}
 
@@ -246,6 +249,33 @@ class Handler(BaseHTTPRequestHandler):
     def _authorized(self) -> bool:
         return secrets.compare_digest(self.headers.get("X-LC-Token", ""), self.token)
 
+    def _studio_file(self, url):
+        """Studio images and videos for <img>/<video> tags, which can't send headers: token in the query."""
+        q = parse_qs(url.query)
+        if not secrets.compare_digest((q.get("t") or [""])[0], self.token):
+            return self._send(403, b"Not allowed", "text/plain")
+        path = studio.file_path(unquote(url.path.removeprefix("/files/studio/")))
+        if not path or path.suffix.lower() not in STUDIO_TYPES:
+            return self._send(404, b"Not found", "text/plain")
+        data = path.read_bytes()
+        ctype = STUDIO_TYPES[path.suffix.lower()]
+        rng = re.match(r"bytes=(\d*)-(\d*)$", self.headers.get("Range", ""))
+        if rng and (rng.group(1) or rng.group(2)):           # video seeking
+            start = int(rng.group(1)) if rng.group(1) else max(0, len(data) - int(rng.group(2)))
+            end = min(int(rng.group(2)), len(data) - 1) if rng.group(1) and rng.group(2) else len(data) - 1
+            self.send_response(206)
+            self.send_header("Content-Range", f"bytes {start}-{end}/{len(data)}")
+            body = data[start:end + 1]
+        else:
+            self.send_response(200)
+            body = data
+        self.send_header("Content-Type", ctype)
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self):
         url = urlparse(self.path)
         if url.path in UI_FILES:
@@ -254,6 +284,8 @@ class Handler(BaseHTTPRequestHandler):
             if name == "index.html":
                 data = data.replace(b"__LC_TOKEN__", self.token.encode())
             return self._send(200, data, ctype)
+        if url.path.startswith("/files/studio/"):
+            return self._studio_file(url)
         if not url.path.startswith("/api/"):
             return self._send(404, b"Not found", "text/plain")
         if not self._authorized():
@@ -268,6 +300,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(article(conn, pub, q.get("slug", "")))
             if url.path == "/api/affiliates":
                 return self._json(affiliates_state(conn, pub))
+            if url.path == "/api/studio":
+                return self._json(studio_state(conn, pub, self.token))
             return self._json({"error": "Unknown request."}, 404)
         except LookupError as exc:
             return self._json({"error": str(exc)}, 404)
@@ -322,6 +356,20 @@ class Handler(BaseHTTPRequestHandler):
                 autopilot.note(conn, pub, "switched_on" if body.get("enabled") else "switched_off")
                 records.sync_async(conn, "autopilot " + ("on" if body.get("enabled") else "off"))
                 return self._json(autopilot_state(conn, pub))
+            if action == "studio/make":
+                return self._json({"run": studio.start(conn, pub, body.get("slug", ""), self.db_path)})
+            if action == "studio/posted":
+                studio.mark_posted(conn, pub, int(body.get("id") or 0), bool(body.get("posted", True)))
+                records.sync_async(conn, "studio post marked")
+                return self._json(studio_state(conn, pub, self.token))
+            if action == "studio/reveal":
+                item = next((i for i in studio.items(conn, pub) if i["id"] == int(body.get("id") or 0)), None)
+                path = studio.file_path(item["path"]) if item else None
+                if not path:
+                    return self._json({"error": "File not found."}, 404)
+                if sys.platform == "win32":
+                    subprocess.Popen(["explorer", "/select,", str(path)])
+                return self._json({"ok": True})
             if action == "affiliates/save":
                 saved = affiliates.save(conn, pub, body.get("program") or {})
                 records.sync_async(conn, f"affiliate {saved['name']}")
@@ -348,6 +396,23 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"error": str(exc)}, 409)
         finally:
             conn.close()
+
+
+def studio_state(conn, pub, token: str) -> dict:
+    by_slug: dict[str, list] = {}
+    for it in studio.items(conn, pub):
+        extra = json.loads(it.pop("extra_json") or "{}")
+        it.update(extra)
+        it["url"] = f"/files/studio/{quote(it['path'])}?t={token}"
+        by_slug.setdefault(it["slug"], []).append(it)
+    live = [dict(r) for r in conn.execute(
+        "SELECT slug, title, published_at FROM articles WHERE publication=? AND status='published' ORDER BY published_at DESC",
+        (pub.slug,))]
+    for a in live:
+        a["items"] = by_slug.get(a["slug"], [])
+        a["run"] = studio.latest_run(conn, pub, a["slug"])
+    return {"articles": live, "busy": studio.running(conn), "pinterest": pub.social.get("pinterest", ""),
+            "youtube": pub.social.get("youtube", "")}
 
 
 def affiliates_state(conn, pub) -> dict:

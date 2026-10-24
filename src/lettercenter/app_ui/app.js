@@ -69,6 +69,7 @@ async function load() {
   watchWriter(d.writer);
   renderTop();
   if (S.page === "affiliates") return loadAffiliates();
+  if (S.page === "studio") return loadStudio();
   renderLists();
   renderWriter();
   if (!S.sel || !stillThere(S.sel)) S.sel = defaultSel();
@@ -131,7 +132,7 @@ function watchWriter(job) {
 }
 
 function schedule() {
-  const busy = S.data && ((S.data.writer && S.data.writer.status === "running") || S.data.checking.length);
+  const busy = S.data && ((S.data.writer && S.data.writer.status === "running") || S.data.checking.length || (S.studio && S.studio.busy));
   setTimeout(async () => { await run(load); schedule(); }, busy ? 2000 : 15000);
 }
 
@@ -645,12 +646,112 @@ function recordCommission(p, amount, note) {
   });
 }
 
+// ---------- studio page ----------
+
+async function loadStudio() {
+  const fresh = await api(`/api/studio?pub=${encodeURIComponent(S.pub)}`);
+  // the background refresh must not restart a Short you're watching: redraw only when something changed
+  if (S.studio && $("tab-studio").getAttribute("aria-current") === "page" && document.querySelector(".gallery, .blank")
+      && JSON.stringify(fresh) === JSON.stringify(S.studio)) return;
+  S.studio = fresh;
+  const arts = S.studio.articles;
+  if (!S.stSel || !arts.some((a) => a.slug === S.stSel.slug)) S.stSel = arts[0] ? { slug: arts[0].slug, item: null } : null;
+  renderStudio();
+}
+
+function studioArticle() { return S.stSel && S.studio.articles.find((a) => a.slug === S.stSel.slug); }
+
+function studioLabel(a) {
+  if (a.run && a.run.status === "running") return ["blue", a.run.step || "Making posts"];
+  if (a.run && a.run.status === "failed" && !a.items.length) return ["amber", "Couldn't make posts"];
+  if (!a.items.length) return ["gray", "No posts yet"];
+  const posted = a.items.filter((i) => i.status === "posted").length;
+  const pins = a.items.filter((i) => i.kind === "pin").length;
+  const short = a.items.some((i) => i.kind === "short");
+  if (posted === a.items.length) return ["green", "All posted"];
+  return [posted ? "green" : "blue", `${pins} pins${short ? " · Short" : ""} · ${posted} of ${a.items.length} posted`];
+}
+
+function renderStudio() {
+  $("writer").hidden = true;
+  const arts = S.studio.articles;
+  $("lists").replaceChildren(h("section", null, h("h2", null, "Live articles"),
+    arts.length ? arts.map((a) => {
+      const [tone, label] = studioLabel(a);
+      return h("button", { type: "button", class: "item", "aria-current": S.stSel && S.stSel.slug === a.slug ? "true" : null,
+        onclick: () => { S.stSel = { slug: a.slug, item: null }; renderStudio(); } },
+        h("div", { class: "t" }, a.title), h("span", { class: `pill ${tone}` }, label));
+    }) : h("p", { class: "empty" }, "Publish an article first.")));
+  const a = studioArticle();
+  if (!a) {
+    $("center").replaceChildren(h("div", { class: "blank" }, "Publish an article and its posts appear here."));
+    $("right").replaceChildren(h("div", { class: "scroll" }));
+    return;
+  }
+  const running = a.run && a.run.status === "running";
+  const pick = (it) => { S.stSel.item = it.id; renderStudio(); };
+  const sel = a.items.find((i) => i.id === S.stSel.item) || a.items[0];
+  const pins = a.items.filter((i) => i.kind === "pin").map((it) => h("button", { type: "button", class: "thumb",
+    "aria-current": sel && sel.id === it.id ? "true" : null, onclick: () => pick(it) },
+    h("img", { src: it.url, alt: it.title || "Pin" }), `Pin ${it.idx + 1}${it.status === "posted" ? " · posted" : ""}`));
+  const short = a.items.filter((i) => i.kind === "short").map((it) => h("div", { class: "thumb", "aria-current": sel && sel.id === it.id ? "true" : null },
+    h("video", { src: it.url, controls: true, preload: "metadata", onplay: () => pick(it) }),
+    h("button", { type: "button", class: "btn ghost", onclick: () => pick(it) }, `Short${it.status === "posted" ? " · posted" : ""}`)));
+  $("center").replaceChildren(h("div", { class: "read" },
+    h("div", { class: "meta" }, h("span", { class: `pill ${studioLabel(a)[0]}` }, studioLabel(a)[1])),
+    h("h1", null, a.title),
+    a.run && a.run.status === "failed" ? h("p", { class: "hint" }, `Last attempt: ${a.run.error || "failed"}`) : null,
+    a.items.length ? h("div", { class: "gallery" }, ...pins, ...short)
+      : h("p", { class: "lede small" }, running ? "Planning and rendering posts. Pins take seconds; the Short about half a minute."
+        : "No posts yet. Make 3 Pinterest pins and a teaser Short from this article."),
+    h("div", { class: "row gap-top" },
+      h("button", { type: "button", class: "btn primary", disabled: running || S.studio.busy, onclick: () => makePosts(a) },
+        a.items.length ? "Make new posts" : "Make posts"))));
+  renderStudioRight(sel);
+}
+
+function renderStudioRight(it) {
+  if (!it) { $("right").replaceChildren(h("div", { class: "scroll" }, h("p", { class: "hint" }, "Posts appear here once made."))); return; }
+  const field = (label, text) => text ? h("section", null, h("h2", null, label),
+    h("div", { class: "copy-row" }, h("div", { class: "text" }, text), h("button", { type: "button", class: "btn quiet", onclick: () => copy(text) }, "Copy"))) : null;
+  const isPin = it.kind === "pin";
+  const upload = isPin ? "https://www.pinterest.com/pin-builder/" : "https://www.youtube.com/upload";
+  $("right").replaceChildren(
+    h("div", { class: "scroll" },
+      h("section", null, h("h2", null, isPin ? `Pinterest pin ${it.idx + 1}` : "YouTube Short"),
+        h("p", { class: "hint" }, isPin ? "Upload the image, paste the title, description and link." : "Upload the video as a Short and paste the title and description. Shorts links aren't clickable, so the domain is on screen and in your channel.")),
+      field("Title", it.title), field("Description", it.description), field("Link", it.link),
+      it.tags && it.tags.length ? field("Tags", it.tags.join(", ")) : null),
+    h("div", { class: "actions" },
+      h("button", { type: "button", class: "btn primary block", onclick: () => openLink(upload) }, isPin ? "Open Pinterest" : "Open YouTube upload"),
+      h("div", { class: "row" },
+        h("button", { type: "button", class: "btn quiet grow", onclick: () => run(() => api("/api/studio/reveal", { id: it.id })) }, "Show file"),
+        h("button", { type: "button", class: "btn quiet grow", onclick: () => markPosted(it) }, it.status === "posted" ? "Mark not posted" : "Mark posted"))));
+}
+
+function makePosts(a) {
+  run(async () => {
+    await api("/api/studio/make", { slug: a.slug });
+    toast("The Studio started. Posts are ready in about a minute.");
+    await loadStudio();
+  });
+}
+
+function markPosted(it) {
+  run(async () => {
+    S.studio = await api("/api/studio/posted", { id: it.id, posted: it.status !== "posted" });
+    toast(it.status === "posted" ? "Marked not posted." : "Marked posted.");
+    renderStudio();
+  });
+}
+
 function setPage(page) {
   S.page = page;
   S.view = null;
   S.changing = false;
   $("tab-newsroom").setAttribute("aria-current", page === "newsroom" ? "page" : "false");
   $("tab-affiliates").setAttribute("aria-current", page === "affiliates" ? "page" : "false");
+  $("tab-studio").setAttribute("aria-current", page === "studio" ? "page" : "false");
   $("writer").hidden = page !== "newsroom";
   run(load);
 }
@@ -659,6 +760,7 @@ function setPage(page) {
 
 $("tab-newsroom").addEventListener("click", () => setPage("newsroom"));
 $("tab-affiliates").addEventListener("click", () => setPage("affiliates"));
+$("tab-studio").addEventListener("click", () => setPage("studio"));
 
 $("pub").addEventListener("change", (e) => { S.pub = e.target.value; S.sel = null; run(load); });
 $("new-article").addEventListener("click", async () => {
@@ -666,5 +768,5 @@ $("new-article").addEventListener("click", async () => {
   S.view = "new"; S.result = null; renderLists(); renderCenter(); renderRight(); $("na-topic").focus();
 });
 $("open-site").addEventListener("click", () => openLink("site"));
-if (location.hash === "#affiliates") { S.page = "affiliates"; $("tab-newsroom").setAttribute("aria-current", "false"); $("tab-affiliates").setAttribute("aria-current", "page"); }
+for (const p of ["affiliates", "studio"]) if (location.hash === `#${p}`) { S.page = p; $("tab-newsroom").setAttribute("aria-current", "false"); $(`tab-${p}`).setAttribute("aria-current", "page"); }
 run(load).then(schedule);

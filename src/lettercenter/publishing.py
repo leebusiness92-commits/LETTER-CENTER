@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 from . import db, deploy, newsletter, pipeline, records, site
 from .config import Publication
 
@@ -26,7 +28,24 @@ def publish(conn, pub: Publication, slug: str, targets: list[str], by: str = "yo
     if "newsletter" in targets:
         result["newsletter"] = send_newsletter(conn, pub)
     records.sync_async(conn, f"published {slug}")
+    result["studio"] = auto_studio(conn, pub, slug)
     return result
+
+
+def auto_studio(conn, pub: Publication, slug: str) -> str:
+    """Make pins and a Short for a newly published article, unless Claude work is paused or busy."""
+    from . import autopilot, studio
+
+    if os.environ.get("LC_NO_AGENTS") == "1":
+        return "skipped"
+    if autopilot.paused(conn, pub):
+        return "paused: use Make posts in the Studio later"
+    try:
+        db_path = conn.execute("PRAGMA database_list").fetchone()[2] or None
+        studio.start(conn, pub, slug, db_path)
+        return "making posts"
+    except RuntimeError as exc:
+        return str(exc)
 
 
 def unpublish(conn, pub: Publication, slug: str) -> dict:

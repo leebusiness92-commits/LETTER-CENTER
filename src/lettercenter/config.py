@@ -34,6 +34,7 @@ class Publication:
     analytics: dict[str, Any] = field(default_factory=dict)
     landing: dict[str, Any] = field(default_factory=dict)
     deploy: dict[str, Any] = field(default_factory=dict)
+    social: dict[str, str] = field(default_factory=dict)
 
     @property
     def requires_approval(self) -> bool:

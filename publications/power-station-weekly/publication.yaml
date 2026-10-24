@@ -44,6 +44,10 @@ monetization:
   affiliates: []           # add programs once approved (e.g. Anker SOLIX, EcoFlow)
   sponsorship_cpm_usd: 35
 
+social:
+  pinterest: https://www.pinterest.com/powerstationweekly/
+  youtube: https://www.youtube.com/@powerstationweekly
+
 distribution:
   channels: [reddit, facebook-groups, youtube-shorts]
   communities: [r/preppers, r/SolarDIY, r/GoRVing]

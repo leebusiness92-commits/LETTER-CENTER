@@ -166,5 +166,93 @@
   "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
   "detail": "revision of a live article",
   "at": "2026-10-23T04:14:03+00:00"
+ },
+ {
+  "id": 22,
+  "publication": "power-station-weekly",
+  "action": "round_start",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "",
+  "at": "2026-10-24T02:47:01+00:00"
+ },
+ {
+  "id": 23,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "",
+  "at": "2026-10-24T02:47:01+00:00"
+ },
+ {
+  "id": 24,
+  "publication": "power-station-weekly",
+  "action": "check_failed",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "Unconfirmed: Anker SOLIX C1000 Gen 2 uses an LFP battery (The product page doesn't state the chemistry. Notebookcheck's review text doesn't either; 'LiFePO4' appears only in an embedded Amazon listing title on that page. Weakly supported.) | Unconfirmed: Anker's car input is 12V, 10A, 120W (The product page lists 12V 10A 120W as a car charger OUTPUT, not an input. Notebookcheck also lists the 12V socket as an output; its inputs are AC and XT60i only.) | The article says 'Anker's car input is 12V, 10A, 120W' and derives an 8.5-hour car charge. Anker's page lists 12V 10A 120W as a car charger OUTPUT. Notebookcheck lists the 12V socket as an output, with inputs as AC and XT60i only. Fix: Delete the Anker car-input sentence and the 8.5-hour calculation. Say instead that Anker's spec page lists no dedicated car-charging input or rate (Notebookcheck says car charging works via the on-board soc",
+  "at": "2026-10-24T02:48:43+00:00"
+ },
+ {
+  "id": 25,
+  "publication": "power-station-weekly",
+  "action": "rewriting",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "",
+  "at": "2026-10-24T02:48:43+00:00"
+ },
+ {
+  "id": 26,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "",
+  "at": "2026-10-24T02:51:32+00:00"
+ },
+ {
+  "id": 27,
+  "publication": "power-station-weekly",
+  "action": "check_failed",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "The short version and verdict say EcoFlow 'delivered a larger share of its rated capacity' / 'more usable energy in testing' with no caveat, but the body admits the tests aren't comparable (230V EU unit at 250W vs a different StorageReview method). Fix: Add a qualifier in both places, e.g. 'in separate independent tests (not run the same way), it delivered a somewhat larger share of its rated capacity', or rest the verdict mainly on expandability. | 'StorageReview's list puts expanded capacity at 2kWh to 5kWh depending on the battery' confuses the extra battery's own capacity with the total expanded capacity. Base 1,024Wh plus a 2kWh extra battery is about 3kWh, not 2kWh. A 5kWh DELTA Pro 3 Extra Battery plus the base would also exceed the stated 'up to 5kWh' maximum, so the source is internally inconsistent. Fix: Say 'extra batteries listed by StorageReview range from 2kWh to 5kWh each;",
+  "at": "2026-10-24T02:53:10+00:00"
+ },
+ {
+  "id": 28,
+  "publication": "power-station-weekly",
+  "action": "queued_work",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "revise: today's rewrite budget is used; tomorrow",
+  "at": "2026-10-24T02:53:10+00:00"
+ },
+ {
+  "id": 29,
+  "publication": "power-station-weekly",
+  "action": "retried",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "from the queue",
+  "at": "2026-10-24T04:00:02+00:00"
+ },
+ {
+  "id": 30,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "",
+  "at": "2026-10-24T04:03:29+00:00"
+ },
+ {
+  "id": 31,
+  "publication": "power-station-weekly",
+  "action": "check_failed",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "Unconfirmed: EcoFlow extra batteries range from 2kWh to 5kWh each: DELTA 3 EB (2kWh), DELTA 2 EB (2kWh), DELTA 2 Max EB (3kWh), DELTA Pro 3 EB (5kWh) (Misread. StorageReview says each battery 'Expands capacity to 2kWh / 3kWh / 5kWh', i.e. the combined total with the base unit, not the capacity of each extra battery. The page does not say any extra battery is 5kWh by itself, so the article's 'numbers don't fully add up' remark rests on this misreading.) | Unconfirmed: Anker UPS switchover under 10ms (table); 10ms or less (summary) (Anker page, Notebookcheck and CleanTechnica all say 10 ms, not 'under 10ms'. '10ms or less' in the summary is acceptable; the table's 'under 10ms' is not supported.) | The expansion section and the fridge bullet say EcoFlow extra batteries 'range from 2kWh to 5kWh each' and that the numbers 'don't fully add up'. StorageReview actually says each extra battery 'e",
+  "at": "2026-10-24T04:05:01+00:00"
+ },
+ {
+  "id": 32,
+  "publication": "power-station-weekly",
+  "action": "held",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "failed the independent check twice",
+  "at": "2026-10-24T04:05:01+00:00"
  }
 ]

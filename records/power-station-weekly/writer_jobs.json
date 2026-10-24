@@ -110,5 +110,53 @@
   "error": null,
   "started_at": "2026-10-23T04:10:19+00:00",
   "finished_at": "2026-10-23T04:14:03+00:00"
+ },
+ {
+  "id": 8,
+  "publication": "power-station-weekly",
+  "kind": "write",
+  "topic_id": 5,
+  "article_slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "title": "EcoFlow vs Anker SOLIX: spec-by-spec comparison for real loads",
+  "note": "",
+  "status": "done",
+  "step": "Done",
+  "searches": 8,
+  "pages": 19,
+  "error": null,
+  "started_at": "2026-10-24T02:41:38+00:00",
+  "finished_at": "2026-10-24T02:47:01+00:00"
+ },
+ {
+  "id": 9,
+  "publication": "power-station-weekly",
+  "kind": "revise",
+  "topic_id": 5,
+  "article_slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "title": "EcoFlow vs Anker SOLIX: DELTA 3 Plus vs C1000 Gen 2, Spec by Spec for Real Loads",
+  "note": "The independent checker rejected this article. Fix every point, re-checking each against its source. Don't add new claims you can't cite; when in doubt, cut the claim:\n- Unconfirmed: Anker SOLIX C1000 Gen 2 uses an LFP battery (The product page doesn't state the chemistry. Notebookcheck's review text doesn't either; 'LiFePO4' appears only in an embedded Amazon listing title on that page. Weakly supported.)\n- Unconfirmed: Anker's car input is 12V, 10A, 120W (The product page lists 12V 10A 120W as a car charger OUTPUT, not an input. Notebookcheck also lists the 12V socket as an output; its inputs are AC and XT60i only.)\n- The article says 'Anker's car input is 12V, 10A, 120W' and derives an 8.5-hour car charge. Anker's page lists 12V 10A 120W as a car charger OUTPUT. Notebookcheck lists the 12V socket as an output, with inputs as AC and XT60i only. Fix: Delete the Anker car-input sentence and the 8.5-hour calculation. Say instead that Anker's spec page lists no dedicated car-charging input or rate (Notebookcheck says car charging works via the on-board socket but gives no wattage), so check with Anker before counting on car charging.\n- Anker's LFP chemistry is stated in the intro and table, but neither the Anker product page nor the Notebookcheck review text says so; it appears only in an embedded Amazon listing title. Fix: Cite a source that explicitly states LiFePO4 for the C1000 Gen 2 (e.g. Anker's spec sheet or user manual), or attribute it: 'Anker's retail listing describes it as LiFePO4'.\n- The article says CleanTechnica 'measured' about an hour at ~1,200W. CleanTechnica's text reads as a calculated estimate ('That means you can recharge it in around an hour'), not a timed test. It also repeats CleanTechnica's '1,600W or 1,800W' ultra-fast figure, but Anker's page lists UltraFast at 1,600W and 1,800W as AC bypass. Fix: Change to 'CleanTechnica estimates about an hour at the normal ~1,200W rate' and give the ultra-fast rate as 1,600W per Anker's spec page.\n- The 49-minute Anker claim leaves out conditions shown on the product page: UltraFast must be turned on in the app and works only above 20 C (68 F). Fix: Add: 'UltraFast must be enabled in the Anker app and only works above 68°F (20°C).' This matters for winter outages.\n- 'Two USB-C ports at up to 140W' can be read as 140W per port; StorageReview gives 140W max combined. Fix: Change to 'two USB-C ports, up to 140W combined'.\n- Grammar error in the short version: 'you're sure about 1kWh is all you'll ever need'. Fix: Change to 'you're sure about 1kWh is all you'll ever need' -> 'you're sure 1kWh or so is all you'll ever need'.\n- The Anker warranty term (60 months) comes from a flattened policy table where periods were matched to products by position; the product page itself gives no duration. Fix: Optionally confirm the 60-month term with Anker support or a clearer Anker warranty page before publishing; keep the citation.",
+  "status": "done",
+  "step": "Done",
+  "searches": 1,
+  "pages": 8,
+  "error": null,
+  "started_at": "2026-10-24T02:48:43+00:00",
+  "finished_at": "2026-10-24T02:51:32+00:00"
+ },
+ {
+  "id": 10,
+  "publication": "power-station-weekly",
+  "kind": "revise",
+  "topic_id": 5,
+  "article_slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "title": "EcoFlow vs Anker SOLIX: DELTA 3 Plus vs C1000 Gen 2, Spec by Spec for Real Loads",
+  "note": "The independent checker rejected this article. Fix every point, re-checking each against its source. Don't add new claims you can't cite; when in doubt, cut the claim:\n- The short version and verdict say EcoFlow 'delivered a larger share of its rated capacity' / 'more usable energy in testing' with no caveat, but the body admits the tests aren't comparable (230V EU unit at 250W vs a different StorageReview method). Fix: Add a qualifier in both places, e.g. 'in separate independent tests (not run the same way), it delivered a somewhat larger share of its rated capacity', or rest the verdict mainly on expandability.\n- 'StorageReview's list puts expanded capacity at 2kWh to 5kWh depending on the battery' confuses the extra battery's own capacity with the total expanded capacity. Base 1,024Wh plus a 2kWh extra battery is about 3kWh, not 2kWh. A 5kWh DELTA Pro 3 Extra Battery plus the base would also exceed the stated 'up to 5kWh' maximum, so the source is internally inconsistent. Fix: Say 'extra batteries listed by StorageReview range from 2kWh to 5kWh each; StorageReview gives a maximum of 5kWh total' and tell readers to confirm the supported combinations with EcoFlow.\n- The short version says 'both have app control over Bluetooth and Wi-Fi', but the table and Notebookcheck say Anker connects over Bluetooth *or* Wi-Fi. This is inconsistent wording. Fix: Change it to 'both have app control via Bluetooth and/or Wi-Fi', or match the table wording.\n- The UltraFast temperature condition is described as 'only works above 68°F (20°C)', with a cold-garage example. Anker's page specifies battery temperature above 20°C, not air temperature. Fix: Write 'only activates when the battery is above 68°F (20°C)'. The cold-garage example can stay.\n- 'StorageReview drained it from 100% to 0%': the test procedure and load weren't confirmed in the fetched review content. Only the 0.91kWh / 88.9% result was. Fix: Re-verify the procedure wording against the review, or simplify it to 'StorageReview's discharge test got 0.91kWh out'. If available, state the test load so readers can compare it with Notebookcheck's 250W.\n- The 'they tie on warranty: both list 5-year (60-month)' bullet overstates Anker's listing. The product page gives no duration, and the 60-month grouping on the policy page is inferred from its layout. Fix: Change it to 'EcoFlow lists 5 years; Anker's warranty policy appears to group the C1000 Gen 2 under 60 months (confirm at purchase)'.",
+  "status": "done",
+  "step": "Done",
+  "searches": 0,
+  "pages": 6,
+  "error": null,
+  "started_at": "2026-10-24T04:00:01+00:00",
+  "finished_at": "2026-10-24T04:03:29+00:00"
  }
 ]

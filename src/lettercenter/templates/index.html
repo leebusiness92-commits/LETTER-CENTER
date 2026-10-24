@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 {% block head %}
+<script type="application/ld+json">
+{{ {"@context": "https://schema.org", "@type": "Organization", "name": pub.name, "url": base_url + "/",
+    "email": pub.email.get("contact") or None, "sameAs": pub.social.values() | list} | tojson }}
+</script>
 <style>
   .front { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 36px; }
   .top h1 { font-family: var(--serif); font-size: clamp(30px, 4.2vw, 46px); line-height: 1.1; letter-spacing: -.01em; color: var(--ink); margin: 8px 0 12px; }

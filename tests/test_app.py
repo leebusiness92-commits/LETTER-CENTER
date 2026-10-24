@@ -220,6 +220,18 @@ def test_site_pages_and_analytics(conn, pub, tmp_path, monkeypatch):
     assert "cloudflareinsights" not in (auto / "index.html").read_text(encoding="utf-8")  # Cloudflare injects it
 
 
+def test_social_links_in_footer_and_structured_data(conn, pub, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    from lettercenter import site
+
+    home = (site.build(conn, pub) / "index.html").read_text(encoding="utf-8")
+    assert 'href="https://www.pinterest.com/powerstationweekly/" rel="me noopener"' in home and ">YouTube</a>" in home
+    data = json.loads(home.split('<script type="application/ld+json">')[1].split("</script>")[0])
+    assert data["@type"] == "Organization" and "https://www.youtube.com/@powerstationweekly" in data["sameAs"]
+    bare = (site.build(conn, replace(pub, social={})) / "index.html").read_text(encoding="utf-8")
+    assert "Follow us" not in bare
+
+
 def test_attach_domain_adds_once(monkeypatch):
     import io
 

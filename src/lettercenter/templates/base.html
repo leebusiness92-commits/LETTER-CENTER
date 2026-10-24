@@ -64,6 +64,7 @@
   .foot-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0; }
   .foot-links a { color: var(--ink); font-weight: 600; text-decoration: none; }
   .foot-links a:hover { text-decoration: underline; }
+  .foot-links .follow { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -90,6 +91,7 @@
   <p>{{ pub.tagline }}</p>
   {% if pub.monetization.get('disclosure') %}<p>{{ pub.monetization.disclosure }}</p>{% endif %}
   <nav class="foot-links" aria-label="Site"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/rss.xml">RSS</a></nav>
+  {% if pub.social %}<nav class="foot-links" aria-label="Follow us"><span class="follow">Follow</span>{% for name, url in pub.social.items() %}<a href="{{ url }}" rel="me noopener" target="_blank">{{ {'youtube': 'YouTube', 'pinterest': 'Pinterest', 'x': 'X', 'tiktok': 'TikTok', 'linkedin': 'LinkedIn'}.get(name, name | capitalize) }}</a>{% endfor %}</nav>{% endif %}
   <p>© {{ pub.name }}</p>
 </div></footer>
 {% block scripts %}{% endblock %}

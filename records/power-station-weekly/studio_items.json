@@ -51,8 +51,8 @@
   "title": "The Fridge Wattage Mistake That Throws Off Power Station Run Time Estimates",
   "description": "The wattage on a fridge's nameplate is built for sizing, not for estimating energy use. Run a 725 W nameplate through the usual divide-by-three rule and you get 5,800 Wh a day, more than four times the ENERGY STAR full-size average. Learn how to use your fridge's annual kWh rating instead, and how to turn it into a realistic power station run time.",
   "extra_json": "{\"link\": \"https://powerstationweekly.com/how-long-will-a-power-station-run-a-refrigerator-a-worked-calculator-guide/?utm_source=pinterest&utm_medium=social\"}",
-  "status": "ready",
-  "posted_at": null,
+  "status": "posted",
+  "posted_at": "2026-10-24T02:40:59+00:00",
   "created_at": "2026-10-24T01:22:11+00:00"
  },
  {

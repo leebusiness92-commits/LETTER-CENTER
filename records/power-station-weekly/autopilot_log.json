@@ -134,5 +134,37 @@
   "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
   "detail": "the live version stays; the rewrite failed the check twice",
   "at": "2026-10-23T02:45:54+00:00"
+ },
+ {
+  "id": 18,
+  "publication": "power-station-weekly",
+  "action": "queued_work",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "detail": "revise: retry tomorrow with the checker's 3 new points",
+  "at": "2026-10-23T02:47:50+00:00"
+ },
+ {
+  "id": 19,
+  "publication": "power-station-weekly",
+  "action": "retried",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "detail": "from the queue",
+  "at": "2026-10-23T04:10:19+00:00"
+ },
+ {
+  "id": 20,
+  "publication": "power-station-weekly",
+  "action": "round_start",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "detail": "",
+  "at": "2026-10-23T04:14:03+00:00"
+ },
+ {
+  "id": 21,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "detail": "revision of a live article",
+  "at": "2026-10-23T04:14:03+00:00"
  }
 ]

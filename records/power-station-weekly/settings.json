@@ -13,5 +13,10 @@
   "publication": "power-station-weekly",
   "key": "last_newsletter_week",
   "value": "2026-W43"
+ },
+ {
+  "publication": "power-station-weekly",
+  "key": "queue",
+  "value": "[]"
  }
 ]

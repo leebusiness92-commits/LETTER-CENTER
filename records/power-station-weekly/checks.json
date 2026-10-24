@@ -37,5 +37,18 @@
   "error": null,
   "started_at": "2026-10-23T02:44:30+00:00",
   "finished_at": "2026-10-23T02:45:54+00:00"
+ },
+ {
+  "id": 4,
+  "publication": "power-station-weekly",
+  "article_slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "attempt": 4,
+  "status": "passed",
+  "step": "Done",
+  "pages": 9,
+  "report_json": "{\"passed\": true, \"claims_total\": 28, \"claims_found\": 28, \"math\": [{\"what\": \"Battery cost for 13.5 kWh at $1,300/kWh\", \"expression\": \"13.5 * 1300\", \"stated\": 17550, \"wording\": \"about\", \"actual\": 17550.0, \"ok\": true}, {\"what\": \"Powerwall 3 runtime at 0.5 kW\", \"expression\": \"13.5 / 0.5\", \"stated\": 27, \"wording\": \"about\", \"actual\": 27.0, \"ok\": true}, {\"what\": \"Powerwall 3 runtime at 1 kW\", \"expression\": \"13.5 / 1\", \"stated\": 13.5, \"wording\": \"about\", \"actual\": 13.5, \"ok\": true}, {\"what\": \"Powerwall 3 runtime at 2.25 kW\", \"expression\": \"13.5 / 2.25\", \"stated\": 6, \"wording\": \"about\", \"actual\": 6.0, \"ok\": true}, {\"what\": \"54 kWh stack is four times one Powerwall 3\", \"expression\": \"54 / 13.5\", \"stated\": 4, \"wording\": \"exact\", \"actual\": 4.0, \"ok\": true}, {\"what\": \"Scenario 1 outage length, 4 p.m. to 10 p.m.\", \"expression\": \"22 - 16\", \"stated\": 6, \"wording\": \"exact\", \"actual\": 6.0, \"ok\": true}, {\"what\": \"Scenario 1 propane use, 6 h at 0.97 gal/hr\", \"expression\": \"6 * 0.97\", \"stated\": 5.82, \"wording\": \"exact\", \"actual\": 5.82, \"ok\": true}, {\"what\": \"Scenario 1 propane use described as just under 6 gallons\", \"expression\": \"6 * 0.97\", \"stated\": 6, \"wording\": \"under\", \"actual\": 5.82, \"ok\": true}, {\"what\": \"Hours in seven days\", \"expression\": \"7 * 24\", \"stated\": 168, \"wording\": \"exact\", \"actual\": 168.0, \"ok\": true}, {\"what\": \"Energy for 168 h at 1 kW\", \"expression\": \"168 * 1\", \"stated\": 168, \"wording\": \"exact\", \"actual\": 168.0, \"ok\": true}, {\"what\": \"168 kWh as a multiple of one 13.5 kWh battery\", \"expression\": \"168 / 13.5\", \"stated\": 12, \"wording\": \"over\", \"actual\": 12.444, \"ok\": true}, {\"what\": \"54 kWh stack runtime at 1 kW, in days\", \"expression\": \"54 / 1 / 24\", \"stated\": 2, \"wording\": \"over\", \"actual\": 2.25, \"ok\": true}, {\"what\": \"Week of propane at 0.97 gal/hr minus seven 30-minute shutdowns\", \"expression\": \"0.97 * (168 - 7 * 0.5)\", \"stated\": 160, \"wording\": \"about\", \"actual\": 159.565, \"ok\": true}, {\"what\": \"Generac example: 3 days at about 1 gal/hr\", \"expression\": \"3 * 24 * 1\", \"stated\": 72, \"wording\": \"about\", \"actual\": 72.0, \"ok\": true}], \"safety\": {\"ok\": true, \"notes\": \"Licensed electrician or authorized installer is required for all home wiring (intro, switchover, coverage, safety section, decision framework). CPAP/oxygen readers are told to confirm with their doctor or equipment supplier. CO guidance matches CDC/CPSC: outdoors, 20 ft from openings, exhaust away from home, CO alarms, CO auto-shutoff. Never back-feed home wiring yourself.\"}, \"fairness\": {\"ok\": true, \"notes\": \"Both options get pros and cons, and each has a 'not for you if' list. Brand figures are attributed (Generac, Tesla via UK reseller, Solar.com). The author's own cost-per-hour reasoning is labeled as such. The UK-source caveat for Powerwall specs is included, and the expired tax credit is flagged. No hype.\"}, \"reasons\": []}",
+  "error": null,
+  "started_at": "2026-10-23T04:14:04+00:00",
+  "finished_at": "2026-10-23T04:15:57+00:00"
  }
 ]

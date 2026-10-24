@@ -1,0 +1,22 @@
+[
+ {
+  "id": 1,
+  "publication": "power-station-weekly",
+  "slug": "home-battery-backup-vs-generator-which-fits-your-outage-risk",
+  "status": "done",
+  "step": "Done",
+  "error": null,
+  "started_at": "2026-10-24T01:20:47+00:00",
+  "finished_at": "2026-10-24T01:21:40+00:00"
+ },
+ {
+  "id": 2,
+  "publication": "power-station-weekly",
+  "slug": "how-long-will-a-power-station-run-a-refrigerator-a-worked-calculator-guide",
+  "status": "running",
+  "step": "Planning posts",
+  "error": null,
+  "started_at": "2026-10-24T01:21:40+00:00",
+  "finished_at": null
+ }
+]

@@ -26,5 +26,61 @@
   "status": "ready",
   "posted_at": null,
   "created_at": "2026-10-24T01:21:40+00:00"
+ },
+ {
+  "id": 3,
+  "publication": "power-station-weekly",
+  "slug": "how-long-will-a-power-station-run-a-refrigerator-a-worked-calculator-guide",
+  "kind": "pin",
+  "idx": 0,
+  "path": "power-station-weekly/how-long-will-a-power-station-run-a-refrigerator-a-worked-calculator-guide/pin-1.png",
+  "title": "How Long Will a Power Station Run a Refrigerator? A Worked Calculator Guide",
+  "description": "A typical ENERGY STAR full-size fridge gets roughly 16 hours from a ~1 kWh power station, about 31 hours from ~2 kWh and about 54 hours from ~3.6 kWh, on paper. The key is your fridge's average draw over a day, not the wattage on its back. See the simple formula and worked tables, plus why startup surge and hot weather shrink the real number.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/how-long-will-a-power-station-run-a-refrigerator-a-worked-calculator-guide/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-10-24T01:22:11+00:00"
+ },
+ {
+  "id": 4,
+  "publication": "power-station-weekly",
+  "slug": "how-long-will-a-power-station-run-a-refrigerator-a-worked-calculator-guide",
+  "kind": "pin",
+  "idx": 1,
+  "path": "power-station-weekly/how-long-will-a-power-station-run-a-refrigerator-a-worked-calculator-guide/pin-2.png",
+  "title": "The Fridge Wattage Mistake That Throws Off Power Station Run Time Estimates",
+  "description": "The wattage on a fridge's nameplate is built for sizing, not for estimating energy use. Run a 725 W nameplate through the usual divide-by-three rule and you get 5,800 Wh a day, more than four times the ENERGY STAR full-size average. Learn how to use your fridge's annual kWh rating instead, and how to turn it into a realistic power station run time.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/how-long-will-a-power-station-run-a-refrigerator-a-worked-calculator-guide/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-10-24T01:22:11+00:00"
+ },
+ {
+  "id": 5,
+  "publication": "power-station-weekly",
+  "slug": "how-long-will-a-power-station-run-a-refrigerator-a-worked-calculator-guide",
+  "kind": "pin",
+  "idx": 2,
+  "path": "power-station-weekly/how-long-will-a-power-station-run-a-refrigerator-a-worked-calculator-guide/pin-3.png",
+  "title": "Can a Power Station Keep Your Fridge Running Through an Outage? Who It Suits",
+  "description": "Planning for an outage? A ~2 kWh power station takes most full-size fridges through about a day, and a ~1 kWh unit can get an efficient one through an overnight outage, on paper. The guide shows who this setup suits, who it doesn't, and why any home-circuit connection is a job for a licensed electrician. Plug in your own fridge's numbers to find your size.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/how-long-will-a-power-station-run-a-refrigerator-a-worked-calculator-guide/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-10-24T01:22:11+00:00"
+ },
+ {
+  "id": 6,
+  "publication": "power-station-weekly",
+  "slug": "how-long-will-a-power-station-run-a-refrigerator-a-worked-calculator-guide",
+  "kind": "short",
+  "idx": 0,
+  "path": "power-station-weekly/how-long-will-a-power-station-run-a-refrigerator-a-worked-calculator-guide/short.mp4",
+  "title": "How Long Can a Power Station Run Your Fridge? #Shorts",
+  "description": "Your fridge's nameplate wattage won't tell you how long a power station can run it. Its average draw over a day will, and the math is simple once you know it. Full guide: https://powerstationweekly.com/how-long-will-a-power-station-run-a-refrigerator-a-worked-calculator-guide/?utm_source=pinterest&utm_medium=social",
+  "extra_json": "{\"tags\": [\"power station\", \"refrigerator\", \"power outage\", \"backup power\", \"portable power station\", \"fridge run time\", \"emergency preparedness\"], \"link\": \"https://powerstationweekly.com/how-long-will-a-power-station-run-a-refrigerator-a-worked-calculator-guide/?utm_source=youtube&utm_medium=social\"}",
+  "status": "posted",
+  "posted_at": "2026-10-24T02:40:56+00:00",
+  "created_at": "2026-10-24T01:22:30+00:00"
  }
 ]

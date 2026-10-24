@@ -202,6 +202,8 @@ def test_site_pages_and_analytics(conn, pub, tmp_path, monkeypatch):
     for slug in ("about", "contact", "privacy"):
         assert (out / slug / "index.html").exists()
         assert f"/{slug}/</loc>" in (out / "sitemap.xml").read_text(encoding="utf-8")
+    missing = (out / "404.html").read_text(encoding="utf-8")
+    assert "Page not found" in missing and 'content="noindex"' in missing and "canonical" not in missing
     privacy = (out / "privacy" / "index.html").read_text(encoding="utf-8")
     assert "Buttondown" in privacy and "don't run visitor analytics" in privacy
     assert "cloudflareinsights" not in (out / "index.html").read_text(encoding="utf-8")

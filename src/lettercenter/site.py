@@ -107,6 +107,15 @@ def build(conn, pub: Publication, out_root: Path = Path("build")) -> Path:
             ),
             encoding="utf-8",
         )
+    # Cloudflare Pages serves the home page for any missing path unless a 404.html exists,
+    # which hides broken links and makes a missing sitemap look like HTML to Google.
+    (out / "404.html").write_text(
+        env.get_template("404.html").render(
+            **ctx, page_slug="", page_title="Page not found",
+            page_description=f"This page isn't on {pub.name}.",
+        ),
+        encoding="utf-8",
+    )
     (out / "search.json").write_text(
         json.dumps([{"t": a["title"], "d": a["meta_description"], "u": f"/{a['slug']}/"} for a in articles]),
         encoding="utf-8",

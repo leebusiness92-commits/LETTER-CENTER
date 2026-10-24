@@ -2,7 +2,8 @@
 {% block title %}{{ page_title }} | {{ pub.name }}{% endblock %}
 {% block description %}{{ page_description }}{% endblock %}
 {% block head %}
-<link rel="canonical" href="{{ base_url }}/{{ page_slug }}/">
+{% if page_slug %}<link rel="canonical" href="{{ base_url }}/{{ page_slug }}/">{% endif %}
+{% block page_head %}{% endblock %}
 <style>
   .page { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; }
   .page h1 { font-family: var(--serif); font-size: clamp(32px, 4.4vw, 44px); line-height: 1.1; color: var(--ink); margin: 10px 0 18px; }

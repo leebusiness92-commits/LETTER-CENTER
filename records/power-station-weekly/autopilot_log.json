@@ -254,5 +254,117 @@
   "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
   "detail": "failed the independent check twice",
   "at": "2026-10-24T04:05:01+00:00"
+ },
+ {
+  "id": 33,
+  "publication": "power-station-weekly",
+  "action": "rewriting",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "3 checker fixes, at Lee's request",
+  "at": "2026-10-26T03:40:48+00:00"
+ },
+ {
+  "id": 34,
+  "publication": "power-station-weekly",
+  "action": "round_start",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "",
+  "at": "2026-10-26T03:43:24+00:00"
+ },
+ {
+  "id": 35,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "",
+  "at": "2026-10-26T03:43:24+00:00"
+ },
+ {
+  "id": 36,
+  "publication": "power-station-weekly",
+  "action": "check_failed",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "The article says StorageReview lists the DELTA 3 Plus as 'IP65 rated', but StorageReview's body text calls it an 'IP65-rated battery pack', so the rating may not apply to the whole unit. Fix: Reword to: 'StorageReview's spec table lists IP65 (its text describes an IP65-rated battery pack); confirm with EcoFlow what the rating covers. Either way, keep the unit dry, ventilated and off wet ground.' | Notebookcheck's 'just under 55 minutes without Boost' recharge time is from the 230V European unit, but the recharge section doesn't say so. US units charge at 1,200W normally, so their times may differ. Fix: Add '(on the 230V European model)' after the Notebookcheck charging figure. | 'Anker's warranty list still includes a BP1000 expansion battery for the original C1000': the policy page says only 'For Anker SOLIX C1000' and never uses the word 'original'. Fix: Reword to 'a BP1000 expansion b",
+  "at": "2026-10-26T03:44:54+00:00"
+ },
+ {
+  "id": 37,
+  "publication": "power-station-weekly",
+  "action": "rewriting",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "",
+  "at": "2026-10-26T03:44:54+00:00"
+ },
+ {
+  "id": 38,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "",
+  "at": "2026-10-26T03:47:02+00:00"
+ },
+ {
+  "id": 39,
+  "publication": "power-station-weekly",
+  "action": "check_failed",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "Unconfirmed: For a better fridge estimate, divide EnergyGuide kWh/year by 8,760 hours and multiply by 1,000 (Uncited general method; the Virginia Tech page does not mention the EnergyGuide label. The arithmetic method is standard.) | Unconfirmed: EcoFlow delivered a larger share of its rated capacity 'as AC power' (StorageReview gives 0.91kWh discharged but does not say the output was AC or what load was used. The comparison (88.9% vs 83%) is supported; the 'as AC power' qualifier is not.) | The short version says the EcoFlow delivered a larger share of its capacity 'as AC power', and the table row is labeled 'Measured usable AC energy'. StorageReview doesn't say the discharge was over AC or what load it used. Fix: Drop 'as AC power' from the short-version bullet and rename the table row 'Measured usable energy (independent tests)', or add a footnote that StorageReview doesn't specify th",
+  "at": "2026-10-26T03:48:42+00:00"
+ },
+ {
+  "id": 40,
+  "publication": "power-station-weekly",
+  "action": "queued_work",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "revise: today's rewrite budget is used; tomorrow",
+  "at": "2026-10-26T03:48:42+00:00"
+ },
+ {
+  "id": 41,
+  "publication": "power-station-weekly",
+  "action": "retried",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "from the queue",
+  "at": "2026-10-26T04:00:01+00:00"
+ },
+ {
+  "id": 42,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "",
+  "at": "2026-10-26T04:02:19+00:00"
+ },
+ {
+  "id": 43,
+  "publication": "power-station-weekly",
+  "action": "check_passed",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "44/44 claims confirmed; 1 minor fixes",
+  "at": "2026-10-26T04:03:50+00:00"
+ },
+ {
+  "id": 44,
+  "publication": "power-station-weekly",
+  "action": "polishing",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "1 minor fixes",
+  "at": "2026-10-26T04:03:50+00:00"
+ },
+ {
+  "id": 45,
+  "publication": "power-station-weekly",
+  "action": "polished",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "",
+  "at": "2026-10-26T04:05:30+00:00"
+ },
+ {
+  "id": 46,
+  "publication": "power-station-weekly",
+  "action": "published",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "detail": "https://powerstationweekly.com",
+  "at": "2026-10-26T04:05:53+00:00"
  }
 ]

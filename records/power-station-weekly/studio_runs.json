@@ -18,5 +18,15 @@
   "error": null,
   "started_at": "2026-10-24T01:21:40+00:00",
   "finished_at": "2026-10-24T01:22:30+00:00"
+ },
+ {
+  "id": 3,
+  "publication": "power-station-weekly",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "status": "running",
+  "step": "Planning posts",
+  "error": null,
+  "started_at": "2026-10-26T04:05:53+00:00",
+  "finished_at": null
  }
 ]

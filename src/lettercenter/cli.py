@@ -155,6 +155,7 @@ def cmd_autopilot(args, conn):
             for r in autopilot.recent(conn, pub):
                 print(f"    {r['at'][:16]}  {r['action']:<14} {r['slug'] or ''}  {r['detail'] or ''}"[:160])
         else:  # tick
+            autopilot.log_to_file()
             for line in autopilot.tick(conn, pub, wait=True):
                 print(f"[{pub.slug}] {line}")
 

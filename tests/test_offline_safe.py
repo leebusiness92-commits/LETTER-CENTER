@@ -132,7 +132,9 @@ def test_usage_limit_pauses_queues_and_resumes(conn, pub, monkeypatch):
     monkeypatch.setattr(writer_job, "start_revise", lambda c, p, slug, n, path=None: started.append(slug))
     monkeypatch.setattr(publishing, "send_newsletter", lambda c, p: sent.append(1) or {"ok": True, "note": "sent"})
     monkeypatch.setattr(writer_job, "start_write", lambda *a: 1)
-    until = autopilot.paused(conn, pub)
+    # pin the clock: a Friday morning pause, after Thursday's newsletter slot (so the test doesn't depend on today)
+    until = datetime(2026, 10, 23, 5, 20)
+    autopilot.set_setting(conn, pub, "paused_until", until.isoformat(timespec="minutes"))
     autopilot.tick(conn, pub, until - timedelta(hours=1))
     assert started == [] and sent == [1]              # paused: no Claude work, but the newsletter still goes
     autopilot.tick(conn, pub, until + timedelta(minutes=5))
@@ -174,3 +176,21 @@ def test_each_round_of_corrections_gets_its_own_tries(conn, pub, monkeypatch):
     conn.commit()
     assert checker.attempts(conn, pub.slug, "live") == 4
     assert checker.attempts(conn, pub.slug, "live", autopilot.round_start(conn, pub, "live")) == 1
+
+
+def test_hourly_task_waits_for_the_publish_step(conn, monkeypatch):
+    """Friday's bug: the check was marked done, the task exited, and the publish step that follows was cut off."""
+    import threading
+    import time as real_time
+
+    class FastTime:  # scale the wait loop's sleeps down so the test is quick
+        time = staticmethod(real_time.time)
+        sleep = staticmethod(lambda s: real_time.sleep(s / 100))
+
+    monkeypatch.setattr(autopilot, "time", FastTime)
+    finished = []
+    publish_step = threading.Thread(target=lambda: (real_time.sleep(0.5), finished.append("published")),
+                                    name="checker-99", daemon=True)
+    publish_step.start()                     # the database already says no check is running
+    autopilot._wait_idle(conn, limit_s=30)
+    assert finished == ["published"]

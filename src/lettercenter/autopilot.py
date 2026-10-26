@@ -15,6 +15,7 @@ import logging
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -431,12 +432,42 @@ def _resume(conn, pub: Publication, interrupted: list[dict], now: datetime | Non
     return did
 
 
+LOG_FILE = Path("data/autopilot.log")
+
+
+def log_to_file() -> None:
+    """Warnings and errors from background work (which nobody sees on screen) go to data/autopilot.log."""
+    from logging.handlers import RotatingFileHandler
+
+    root = logging.getLogger()
+    if any(isinstance(h, RotatingFileHandler) for h in root.handlers):
+        return
+    LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+    handler = RotatingFileHandler(LOG_FILE, maxBytes=1_000_000, backupCount=2, encoding="utf-8")
+    handler.setLevel(logging.WARNING)
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+    root.addHandler(handler)
+
+
+WORK_THREADS = ("writer-", "checker-", "studio-", "records-sync")
+
+
+def busy_threads() -> list[str]:
+    return [t.name for t in threading.enumerate() if t.is_alive() and t.name.startswith(WORK_THREADS)]
+
+
 def _wait_idle(conn, limit_s: int = 110 * 60) -> None:
-    """Keep the process alive until the writer/checker chain has finished."""
+    """Keep the process alive until the whole chain is done: writer -> checker -> publish/rewrite -> Studio -> backup.
+    Waiting on the database alone isn't enough: a check is marked done just before its publish step runs, and
+    exiting then cut publishing off mid-way. Work runs in named threads, so wait for those to end too."""
     end = time.time() + limit_s
     time.sleep(5)
-    while time.time() < end and (writer_job.running(conn) or checker.running(conn)):
-        time.sleep(15)
+    while time.time() < end:
+        if not (writer_job.running(conn) or checker.running(conn) or busy_threads()):
+            time.sleep(5)  # a follow-up thread may be starting right now; confirm it's really quiet
+            if not (writer_job.running(conn) or checker.running(conn) or busy_threads()):
+                return
+        time.sleep(10)
 
 
 def _recover(conn, pub: Publication) -> None:

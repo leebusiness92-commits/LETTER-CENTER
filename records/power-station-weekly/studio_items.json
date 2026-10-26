@@ -93,8 +93,8 @@
   "title": "EcoFlow DELTA 3 Plus vs Anker SOLIX C1000 Gen 2: How Long Each Runs a Fridge",
   "description": "The EcoFlow DELTA 3 Plus and Anker SOLIX C1000 Gen 2 both carry a 1,024Wh rating, but independent tests got about 910Wh and about 850Wh out of them. Using a conservative fridge figure, that works out to about 3.8 hours versus about 3.5 hours. See the full spec-by-spec comparison, plus run times for a laptop and a microwave.",
   "extra_json": "{\"link\": \"https://powerstationweekly.com/ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads/?utm_source=pinterest&utm_medium=social\"}",
-  "status": "ready",
-  "posted_at": null,
+  "status": "posted",
+  "posted_at": "2026-10-26T06:37:19+00:00",
   "created_at": "2026-10-26T04:06:27+00:00"
  },
  {

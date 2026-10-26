@@ -140,6 +140,8 @@ def import_messages(conn, pub: Publication, messages: list[dict]) -> list[dict]:
 # ---------- the cloud check's file in GitHub ----------
 
 REPO_FILE = "inbox/affiliate_updates.jsonl"   # one JSON email per line, appended by the scheduled cloud check
+# Cloud sessions push to their own claude/... branch; main is checked too in case the file is merged there.
+REPO_BRANCHES = ("claude/affiliate-inbox", "main")
 
 
 def parse_lines(text: str) -> list[dict]:
@@ -158,7 +160,7 @@ def parse_lines(text: str) -> list[dict]:
 
 
 def import_from_repo(conn, pub: Publication) -> list[dict]:
-    """Fetch GitHub and import what the cloud check saved (reads origin/main without touching local files)."""
+    """Fetch GitHub and import what the cloud check saved (reads remote branches without touching local files)."""
     if os.environ.get("LC_NO_INBOX") == "1":  # tests
         return []
     import subprocess
@@ -167,10 +169,14 @@ def import_from_repo(conn, pub: Publication) -> list[dict]:
     flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
     run = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True, encoding="utf-8",  # noqa: E731
                                     errors="replace", timeout=60, creationflags=flags)
-    if run("fetch", "-q", "origin", "main").returncode != 0:
-        return []
-    shown = run("show", f"origin/main:{REPO_FILE}")
-    return import_messages(conn, pub, parse_lines(shown.stdout)) if shown.returncode == 0 else []
+    found = []
+    for branch in REPO_BRANCHES:
+        if run("fetch", "-q", "origin", branch).returncode != 0:
+            continue                      # the branch doesn't exist yet
+        shown = run("show", f"FETCH_HEAD:{REPO_FILE}")
+        if shown.returncode == 0:
+            found += import_messages(conn, pub, parse_lines(shown.stdout))
+    return found
 
 
 # ---------- IMAP (Letter Center reads the inbox itself) ----------

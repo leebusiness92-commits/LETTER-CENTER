@@ -51,6 +51,9 @@ def main(argv: list[str] | None = None) -> None:
     os.chdir(_project_root())
     load_env()
     logging.basicConfig(level=logging.WARNING)
+    from . import autopilot
+
+    autopilot.log_to_file()
     if sys.platform == "win32":
         import ctypes
 

@@ -302,6 +302,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(affiliates_state(conn, pub))
             if url.path == "/api/studio":
                 return self._json(studio_state(conn, pub, self.token))
+            if url.path == "/api/hub":
+                from . import hub
+                return self._json(hub.status(conn))
             if url.path == "/api/visitors":
                 v = dict(analytics.visitors(pub, fresh=q.get("fresh") == "1"))
                 v["titles"] = {f"/{r['slug']}/": r["title"] for r in conn.execute(
@@ -390,6 +393,13 @@ class Handler(BaseHTTPRequestHandler):
                                              float(body.get("amount") or 0), str(body.get("note") or ""))
                 records.sync_async(conn, "commission")
                 return self._json(affiliates_state(conn, pub))
+            if action == "hub/pair-code":
+                from . import hub
+                return self._json({**hub.status(conn), "code": hub.new_code(conn), "minutes": hub.CODE_MINUTES})
+            if action == "hub/unpair":
+                from . import hub
+                hub.unpair(conn, int(body.get("id") or 0))
+                return self._json(hub.status(conn))
             if action == "open":
                 link = str(body.get("url") or "")
                 if link.startswith(("https://", "http://")):
@@ -455,8 +465,13 @@ def serve(port: int = 0, db_path: str | None = None) -> tuple[ThreadingHTTPServe
     handler = type("LCHandler", (Handler,), {"token": token, "db_path": db_path})
     server = ThreadingHTTPServer(("127.0.0.1", port), handler)
     threading.Thread(target=server.serve_forever, daemon=True, name="lc-server").start()
+    startup(db_path)
+    return server, f"http://127.0.0.1:{server.server_address[1]}/", token
+
+
+def startup(db_path: str | None = None) -> None:
+    """Shared by the desktop app and the phone hub."""
     conn = db.connect(db_path)
     writer_job.recover(conn, {p.slug: p for p in list_publications()})
     autopilot.register()  # app-started writer jobs flow into the checker when autopilot is on
     conn.close()
-    return server, f"http://127.0.0.1:{server.server_address[1]}/", token

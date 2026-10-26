@@ -182,3 +182,5 @@ h2.sub { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--muted)
 .rank .num { color: var(--muted); font-variant-numeric: tabular-nums; }
 .rank .meter { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .06); overflow: hidden; }
 .rank .meter i { display: block; height: 100%; background: var(--blue); border-radius: 2px; }
+.tile .v.code { font-size: 40px; letter-spacing: .18em; font-variant-numeric: tabular-nums; }
+.bigstats.one { grid-template-columns: minmax(0, 1fr); margin: 12px 0; }

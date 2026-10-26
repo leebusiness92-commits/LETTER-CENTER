@@ -36,6 +36,15 @@ lc track my-niche signup 12 --source reddit                 # record events manu
 lc track my-niche revenue 45 --stream affiliate
 ```
 
+Phone hub (Letter Center on your phone, private to your Tailscale devices):
+
+```bash
+powershell -ExecutionPolicy Bypass -File scripts\install_hub.ps1   # start at logon + https://<pc>.ts.net:8443
+lc hub pair                     # 6-digit code for a phone (or Phone in the desktop app)
+lc hub status                   # address, running or not, paired phones
+lc hub unpair <id>
+```
+
 ## Layout
 
 | Path | What it is |

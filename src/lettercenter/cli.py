@@ -189,6 +189,30 @@ def cmd_affiliate_inbox(args, conn):
     print(f"{len(found)} new" if args.action == "import" else "checked")
 
 
+def cmd_hub(args, conn):
+    from . import autopilot, hub
+
+    if args.action == "serve":
+        conn.close()
+        autopilot.log_to_file()
+        hub.serve(args.port)
+        print(f"Letter Center Hub on http://127.0.0.1:{args.port}/ (phone: {hub.address() or 'set up Tailscale'})")
+        import threading
+
+        threading.Event().wait()            # serve until the task or window is closed
+    elif args.action == "pair":
+        code = hub.new_code(conn)
+        print(f"Pairing code: {code} (good for {hub.CODE_MINUTES} minutes, one phone)")
+        print(f"On the phone open {hub.address() or 'https://<this-pc>.ts.net:8443'} and enter it.")
+    elif args.action == "unpair":
+        print("Unpaired." if hub.unpair(conn, int(args.id or 0)) else "No paired phone with that number.")
+    else:
+        s = hub.status(conn)
+        print(f"Address: {s['address'] or 'Tailscale not set up'} · hub {'running' if s['running'] else 'not running'}")
+        for d in s["devices"]:
+            print(f"  {d['id']:>3}  {d['name']:<20} paired {d['created_at'][:10]}  last used {(d['last_seen'] or 'never')[:16]}")
+
+
 def cmd_records(args, conn):
     from . import records
 
@@ -245,6 +269,9 @@ def main(argv: list[str] | None = None) -> None:
     s = sub.add_parser("affiliate-inbox", help="import or check affiliate approval/decline emails")
     s.add_argument("action", choices=["import", "check"]); s.add_argument("publication"); s.add_argument("file", nargs="?")
     s.set_defaults(fn=cmd_affiliate_inbox)
+    s = sub.add_parser("hub", help="the phone hub: serve it, pair a phone, list or unpair phones")
+    s.add_argument("action", choices=["serve", "pair", "status", "unpair"]); s.add_argument("id", nargs="?")
+    s.add_argument("--port", type=int, default=8765); s.set_defaults(fn=cmd_hub)
     s = sub.add_parser("records", help="back up all records to records/ and push to GitHub")
     s.add_argument("-m", "--message"); s.set_defaults(fn=cmd_records)
     s = sub.add_parser("track", help="record an event, revenue or cost manually")

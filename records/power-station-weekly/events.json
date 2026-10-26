@@ -25,5 +25,14 @@
   "source": "autopilot",
   "meta_json": "{\"slug\": \"ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads\"}",
   "occurred_at": "2026-10-26T04:05:30+00:00"
+ },
+ {
+  "id": 4,
+  "publication": "power-station-weekly",
+  "kind": "article_published",
+  "value": 1.0,
+  "source": "autopilot",
+  "meta_json": "{\"slug\": \"solar-generator-for-power-outages-what-it-can-and-cannot-do\"}",
+  "occurred_at": "2026-10-26T13:13:26+00:00"
  }
 ]

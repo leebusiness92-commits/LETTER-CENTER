@@ -366,5 +366,61 @@
   "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
   "detail": "https://powerstationweekly.com",
   "at": "2026-10-26T04:05:53+00:00"
+ },
+ {
+  "id": 47,
+  "publication": "power-station-weekly",
+  "action": "drafting",
+  "slug": null,
+  "detail": "writer job 15",
+  "at": "2026-10-26T13:00:07+00:00"
+ },
+ {
+  "id": 48,
+  "publication": "power-station-weekly",
+  "action": "round_start",
+  "slug": "solar-generator-for-power-outages-what-it-can-and-cannot-do",
+  "detail": "",
+  "at": "2026-10-26T13:06:51+00:00"
+ },
+ {
+  "id": 49,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "solar-generator-for-power-outages-what-it-can-and-cannot-do",
+  "detail": "",
+  "at": "2026-10-26T13:06:51+00:00"
+ },
+ {
+  "id": 50,
+  "publication": "power-station-weekly",
+  "action": "check_failed",
+  "slug": "solar-generator-for-power-outages-what-it-can-and-cannot-do",
+  "detail": "Unconfirmed: Under heavy clouds a single small panel barely keeps up with phone charging (No source cited. The article's own math (100 W x 1 h x 0.7 = 70 Wh/day) is several phone charges, so 'barely keeps up with phone charging' understates it and misleads.) | Unconfirmed: Most stations display incoming solar watts (General product claim with no cited page.) | Math: Listed five pvlib defaults combined loss (%) is stated as 14, but 100 * (1 - (0.98 * 0.97 * 0.98 * 0.98 * 0.97)) = 11.44 | 'Those defaults multiply out to about 14%' follows a list of only five categories (soiling, shading, mismatch, wiring, availability). Those five alone come to about 11.4%; the ~14% needs the full default set, which also includes connections 0.5%, LID 1.5% and nameplate 1%. Fix: Either add 'connections 0.5%, light-induced degradation 1.5% and nameplate rating 1%' to the list, or reword to 'The full set of ",
+  "at": "2026-10-26T13:08:37+00:00"
+ },
+ {
+  "id": 51,
+  "publication": "power-station-weekly",
+  "action": "rewriting",
+  "slug": "solar-generator-for-power-outages-what-it-can-and-cannot-do",
+  "detail": "",
+  "at": "2026-10-26T13:08:37+00:00"
+ },
+ {
+  "id": 52,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "solar-generator-for-power-outages-what-it-can-and-cannot-do",
+  "detail": "",
+  "at": "2026-10-26T13:12:04+00:00"
+ },
+ {
+  "id": 53,
+  "publication": "power-station-weekly",
+  "action": "check_passed",
+  "slug": "solar-generator-for-power-outages-what-it-can-and-cannot-do",
+  "detail": "20/20 claims confirmed; 4 minor fixes",
+  "at": "2026-10-26T13:13:26+00:00"
  }
 ]

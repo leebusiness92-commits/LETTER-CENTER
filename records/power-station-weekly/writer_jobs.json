@@ -222,5 +222,37 @@
   "error": null,
   "started_at": "2026-10-26T04:03:50+00:00",
   "finished_at": "2026-10-26T04:05:30+00:00"
+ },
+ {
+  "id": 15,
+  "publication": "power-station-weekly",
+  "kind": "write",
+  "topic_id": 3,
+  "article_slug": "solar-generator-for-power-outages-what-it-can-and-cannot-do",
+  "title": "Solar generator for power outages: what it can and cannot do",
+  "note": "",
+  "status": "done",
+  "step": "Done",
+  "searches": 6,
+  "pages": 31,
+  "error": null,
+  "started_at": "2026-10-26T13:00:07+00:00",
+  "finished_at": "2026-10-26T13:06:51+00:00"
+ },
+ {
+  "id": 16,
+  "publication": "power-station-weekly",
+  "kind": "revise",
+  "topic_id": 3,
+  "article_slug": "solar-generator-for-power-outages-what-it-can-and-cannot-do",
+  "title": "Solar Generator for Power Outages: What It Can and Cannot Do",
+  "note": "The independent checker rejected this article. Fix every point, re-checking each against its source. Don't add new claims you can't cite; when in doubt, cut the claim:\n- Unconfirmed: Under heavy clouds a single small panel barely keeps up with phone charging (No source cited. The article's own math (100 W x 1 h x 0.7 = 70 Wh/day) is several phone charges, so 'barely keeps up with phone charging' understates it and misleads.)\n- Unconfirmed: Most stations display incoming solar watts (General product claim with no cited page.)\n- Math: Listed five pvlib defaults combined loss (%) is stated as 14, but 100 * (1 - (0.98 * 0.97 * 0.98 * 0.98 * 0.97)) = 11.44\n- 'Those defaults multiply out to about 14%' follows a list of only five categories (soiling, shading, mismatch, wiring, availability). Those five alone come to about 11.4%; the ~14% needs the full default set, which also includes connections 0.5%, LID 1.5% and nameplate 1%. Fix: Either add 'connections 0.5%, light-induced degradation 1.5% and nameplate rating 1%' to the list, or reword to 'The full set of defaults multiplies out to about 14%.'\n- 'Under heavy clouds a single small panel barely keeps up with phone charging' is unsourced and contradicts the article's own math: 100 W x 1 h x 0.7 = 70 Wh/day, which is several phone charges. Fix: Reword to e.g. 'under heavy clouds a single 100 W panel may add only about 70 Wh a day: enough for phones and a few hours of a router, not much more.'\n- 'Most stations display incoming solar watts' has no cited source. Fix: Soften to 'many stations, including the Jackery models above, display incoming solar watts' and cite a page that shows it, or say 'if your station displays incoming solar watts'.",
+  "status": "done",
+  "step": "Done",
+  "searches": 0,
+  "pages": 12,
+  "error": null,
+  "started_at": "2026-10-26T13:08:37+00:00",
+  "finished_at": "2026-10-26T13:12:04+00:00"
  }
 ]

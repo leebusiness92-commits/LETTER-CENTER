@@ -26,7 +26,7 @@
   "url": "",
   "summary": "Explains realistic solar recharge math (panel watts times peak sun hours times efficiency) and how many sunny days a cloudy outage would require, plus which loads a typical solar-plus-station kit can actually carry.",
   "score": 82.0,
-  "status": "new",
+  "status": "used",
   "created_at": "2026-10-16T04:23:39+00:00"
  },
  {

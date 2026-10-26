@@ -71,6 +71,7 @@ async function load() {
   if (S.page === "affiliates") return loadAffiliates();
   if (S.page === "studio") return loadStudio();
   if (S.page === "visitors") return loadVisitors();
+  if (S.page === "phone") return loadPhone();
   renderLists();
   renderWriter();
   if (!S.sel || !stillThere(S.sel)) S.sel = defaultSel();
@@ -833,6 +834,44 @@ function renderVisitors() {
     h("section", null, h("h2", null, "Devices"), rankList(v.devices.map((d) => ({ ...d, name: d.name[0].toUpperCase() + d.name.slice(1) })), "views", "name"))));
 }
 
+// ---------- phone hub (pairing) ----------
+
+async function loadPhone() {
+  S.hub = await api("/api/hub");
+  renderPhone();
+}
+
+function renderPhone() {
+  const hub = S.hub, code = S.phoneCode;
+  $("writer").hidden = true;
+  $("lists").replaceChildren(h("section", null, h("h2", null, "Phone hub"),
+    h("ul", { class: "steps" },
+      h("li", { class: hub.address ? "done" : null }, icon(hub.address ? "ok" : "warn"), hub.address ? "Tailscale is connected" : "Tailscale isn't connected on this PC"),
+      h("li", { class: hub.running ? "done" : null }, icon(hub.running ? "ok" : "warn"), hub.running ? "The hub is running" : "The hub isn't running (run scripts\install_hub.ps1)"))),
+    h("p", { class: "hint" }, "The hub is Letter Center for your phone. It only works on your own Tailscale devices, and each phone is paired once."));
+  $("center").replaceChildren(h("div", { class: "read" },
+    h("h1", null, "Pair a phone"),
+    h("p", { class: "lede small" }, "On your phone (with Tailscale on), open this address in Safari, tap Share, then Add to Home Screen. Open Letter Center from the Home Screen and enter the code."),
+    h("div", { class: "bigstats one" },
+      h("div", { class: "tile" }, h("div", { class: "k" }, "Address"), h("div", { class: "v" }, hub.address || "Set up Tailscale first"))),
+    code ? h("div", { class: "bigstats one" },
+      h("div", { class: "tile" }, h("div", { class: "k" }, `Pairing code, good for ${code.minutes} minutes and one phone`), h("div", { class: "v code" }, code.code)))
+      : null,
+    h("div", { class: "row gap-top" },
+      h("button", { type: "button", class: "btn primary", onclick: () => run(async () => { S.phoneCode = await api("/api/hub/pair-code", {}); S.hub = S.phoneCode; renderPhone(); }) },
+        code ? "Make a new code" : "Show a pairing code"),
+      hub.address ? h("button", { type: "button", class: "btn quiet", onclick: () => copy(hub.address) }, "Copy address") : null)));
+  $("right").replaceChildren(h("div", { class: "scroll" },
+    h("section", null, h("h2", null, "Paired phones"),
+      hub.devices.length ? h("div", null, hub.devices.map((d) => h("div", { class: "copy-row" },
+        h("div", { class: "text" }, d.name, h("div", { class: "hint" }, `Paired ${d.created_at.slice(0, 10)}`, d.last_seen ? ` · last used ${d.last_seen.slice(0, 16).replace("T", " ")} UTC` : "")),
+        h("button", { type: "button", class: "btn quiet", onclick: () => {
+          if (confirm(`Unpair ${d.name}? It will need a new code to connect again.`))
+            run(async () => { S.hub = await api("/api/hub/unpair", { id: d.id }); renderPhone(); toast("Unpaired."); });
+        } }, "Unpair"))))
+        : h("p", { class: "hint" }, "No phones yet."))));
+}
+
 function setPage(page) {
   S.page = page;
   S.view = null;
@@ -841,6 +880,7 @@ function setPage(page) {
   $("tab-affiliates").setAttribute("aria-current", page === "affiliates" ? "page" : "false");
   $("tab-studio").setAttribute("aria-current", page === "studio" ? "page" : "false");
   $("visits").setAttribute("aria-current", page === "visitors" ? "page" : "false");
+  $("tab-phone").setAttribute("aria-current", page === "phone" ? "page" : "false");
   $("writer").hidden = page !== "newsroom";
   run(load);
 }
@@ -851,6 +891,7 @@ $("tab-newsroom").addEventListener("click", () => setPage("newsroom"));
 $("tab-affiliates").addEventListener("click", () => setPage("affiliates"));
 $("tab-studio").addEventListener("click", () => setPage("studio"));
 $("visits").addEventListener("click", () => setPage("visitors"));
+$("tab-phone").addEventListener("click", () => { S.phoneCode = null; setPage("phone"); });
 
 $("pub").addEventListener("change", (e) => { S.pub = e.target.value; S.sel = null; run(load); });
 $("new-article").addEventListener("click", async () => {

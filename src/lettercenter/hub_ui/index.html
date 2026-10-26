@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'">
+<meta name="theme-color" content="#32373B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Letter Center">
+<title>Letter Center</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="/icon-180.png">
+<link rel="stylesheet" href="/hub.css">
+</head>
+<body>
+<header class="bar">
+  <div class="title">
+    <div class="brand">Letter Center</div>
+    <div class="sub" id="pubname"></div>
+  </div>
+  <span class="chip" id="conn">…</span>
+  <button type="button" class="icon-btn" id="settings" aria-label="Settings">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+  </button>
+</header>
+<main id="main" tabindex="-1"></main>
+<nav class="tabs" id="tabs" aria-label="Screens">
+  <button type="button" data-tab="today" aria-current="page"><span class="dot" id="b-today" hidden></span>Today</button>
+  <button type="button" data-tab="post"><span class="dot" id="b-post" hidden></span>Post</button>
+  <button type="button" data-tab="articles"><span class="dot" id="b-articles" hidden></span>Articles</button>
+  <button type="button" data-tab="affiliates"><span class="dot" id="b-affiliates" hidden></span>Affiliates</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/hub.js"></script>
+</body>
+</html>

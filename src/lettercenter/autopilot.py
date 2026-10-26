@@ -211,6 +211,8 @@ def _start_rewrite(conn, pub: Publication, slug: str, note_text: str, action: st
 def on_writer_done(conn, pub: Publication, job: dict, slug: str | None, error: str | None) -> None:
     if not enabled(conn, pub):
         return
+    if (job.get("note") or "").startswith(POLISH_NOTE[:30]):
+        return _polish_done(conn, pub, job, slug, error)   # no second full check; guarded in code instead
     if is_usage_limit(error):
         pause(conn, pub, error)
         if job.get("kind") == "revise" and job.get("article_slug"):
@@ -252,14 +254,10 @@ def after_check(conn, pub: Publication, slug: str, verdict: dict) -> None:
     if writer_job.pending(conn, pub.slug, slug):
         return _after_revision_check(conn, pub, slug, title, verdict)
     if verdict.get("passed"):
-        note(conn, pub, "check_passed", slug, f"{verdict.get('claims_found')}/{verdict.get('claims_total')} claims confirmed")
-        if published_this_week(conn, pub) < int(settings(conn, pub)["weekly_cap"]):
-            publish(conn, pub, slug, title)
-        else:
-            conn.execute("UPDATE articles SET status='approved' WHERE publication=? AND slug=?", (pub.slug, slug))
-            conn.commit()
-            note(conn, pub, "queued", slug, "weekly cap reached; publishes next week")
-        records.sync_async(conn, f"checked {slug}")
+        note(conn, pub, "check_passed", slug, f"{verdict.get('claims_found')}/{verdict.get('claims_total')} claims confirmed"
+             + (f"; {len(verdict['minor'])} minor fixes" if verdict.get("minor") else ""))
+        if not _maybe_polish(conn, pub, slug, verdict, live=False):
+            _release(conn, pub, slug, title)
         return
     reasons = verdict.get("reasons") or ["failed"]
     note(conn, pub, "check_failed", slug, " | ".join(reasons)[:900])
@@ -279,14 +277,8 @@ def after_check(conn, pub: Publication, slug: str, verdict: dict) -> None:
 def _after_revision_check(conn, pub: Publication, slug: str, title: str, verdict: dict) -> None:
     """A rewrite of a live article: swap it in only if it passed; otherwise the live version stays."""
     if verdict.get("passed"):
-        writer_job.apply_pending(conn, pub.slug, slug)
-        result = publishing.rebuild_and_deploy(conn, pub, [f"https://{pub.domain}/{slug}/"] if pub.domain else None)
-        ok = result["deploy"].get("ok")
-        note(conn, pub, "republished", slug, f"{verdict.get('claims_found')}/{verdict.get('claims_total')} claims confirmed; "
-             + (result["deploy"].get("url") if ok else result["deploy"].get("reason", "")))
-        notify("Letter Center updated an article" if ok else "Letter Center: update problem",
-               f"{title} passed the independent check and is live." if ok else f"{title}: {result['deploy'].get('reason')}")
-        records.sync_async(conn, f"republished {slug}")
+        if not _maybe_polish(conn, pub, slug, verdict, live=True):
+            _swap_in(conn, pub, slug, title, verdict)
         return
     reasons = verdict.get("reasons") or ["failed"]
     note(conn, pub, "revision_failed", slug, " | ".join(reasons)[:900])
@@ -300,6 +292,108 @@ def _after_revision_check(conn, pub: Publication, slug: str, title: str, verdict
     note(conn, pub, "revision_rejected", slug, "the live version stays; the rewrite failed the check twice")
     notify("Letter Center: a rewrite needs you", f"The rewrite of \"{title}\" failed the check twice. The live version is unchanged.")
     records.sync_async(conn, f"rewrite rejected {slug}")
+
+
+def _release(conn, pub: Publication, slug: str, title: str) -> None:
+    """A checked (and polished) new article: publish within the weekly cap, else queue it for next week."""
+    if published_this_week(conn, pub) < int(settings(conn, pub)["weekly_cap"]):
+        publish(conn, pub, slug, title)
+    else:
+        conn.execute("UPDATE articles SET status='approved' WHERE publication=? AND slug=?", (pub.slug, slug))
+        conn.commit()
+        note(conn, pub, "queued", slug, "weekly cap reached; publishes next week")
+    records.sync_async(conn, f"checked {slug}")
+
+
+def _swap_in(conn, pub: Publication, slug: str, title: str, verdict: dict) -> None:
+    """A checked (and polished) rewrite of a live article replaces the live text and the site is redeployed."""
+    writer_job.apply_pending(conn, pub.slug, slug)
+    result = publishing.rebuild_and_deploy(conn, pub, [f"https://{pub.domain}/{slug}/"] if pub.domain else None)
+    ok = result["deploy"].get("ok")
+    note(conn, pub, "republished", slug, f"{verdict.get('claims_found')}/{verdict.get('claims_total')} claims confirmed; "
+         + (result["deploy"].get("url") if ok else result["deploy"].get("reason", "")))
+    notify("Letter Center updated an article" if ok else "Letter Center: update problem",
+           f"{title} passed the independent check and is live." if ok else f"{title}: {result['deploy'].get('reason')}")
+    records.sync_async(conn, f"republished {slug}")
+
+
+# ---------- polish: apply minor fixes without another full check ----------
+
+POLISH_NOTE = ("Polish only. The independent checker passed this article. Apply these small wording and attribution "
+               "fixes and change nothing else. Do not add or change any numbers, facts or links:\n- ")
+FIELDS = ("title", "meta_description", "body_md", "sources_json", "factcheck_json", "seo_json", "distribution_json")
+_NUM = re.compile(r"\d+(?:[.,]\d+)*")
+_URL = re.compile(r"\]\((https?://[^)\s]+)\)")
+
+
+def _snapshot_path(pub: Publication, slug: str) -> Path:
+    return Path("data/writer") / f"polish-{pub.slug}-{slug}.json"
+
+
+def _maybe_polish(conn, pub: Publication, slug: str, verdict: dict, live: bool) -> bool:
+    """Start a polish edit for the minor points, keeping a snapshot of the checked text. False = publish as is."""
+    minors = verdict.get("minor") or []
+    if not minors or paused(conn, pub) or not can_start(conn, pub, "revise"):
+        return False
+    src = writer_job.pending(conn, pub.slug, slug) if live else dict(
+        conn.execute("SELECT * FROM articles WHERE publication=? AND slug=?", (pub.slug, slug)).fetchone())
+    path = _snapshot_path(pub, slug)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"live": live, "verdict": verdict, "fields": {k: src[k] for k in FIELDS}}), encoding="utf-8")
+    try:
+        writer_job.start_revise(conn, pub, slug, POLISH_NOTE + "\n- ".join(minors[:15]), _db_path(conn))
+    except RuntimeError:
+        path.unlink(missing_ok=True)
+        return False
+    note(conn, pub, "polishing", slug, f"{len(minors)} minor fixes")
+    return True
+
+
+def polish_is_safe(before: str, after: str, pub: Publication) -> str | None:
+    """None if the polished text kept to wording; otherwise why it was rejected."""
+    from .agents.factcheck import rule_checks
+
+    norm = lambda n: n.replace(",", "")  # noqa: E731
+    new_numbers = {norm(n) for n in _NUM.findall(after)} - {norm(n) for n in _NUM.findall(before)}
+    if new_numbers:
+        return f"it added numbers that weren't checked: {', '.join(sorted(new_numbers)[:5])}"
+    new_links = set(_URL.findall(after)) - set(_URL.findall(before))
+    if new_links:
+        return "it added links that weren't checked"
+    if not 0.8 <= len(after.split()) / max(1, len(before.split())) <= 1.25:
+        return "it changed the length too much for a polish"
+    if rule_checks(pub, {"body_markdown": after}, {"sources": [{"url": u} for u in _URL.findall(before)], "facts": []}):
+        return "it broke a basic rule (length or citations)"
+    return None
+
+
+def _polish_done(conn, pub: Publication, job: dict, slug: str | None, error: str | None) -> None:
+    slug = slug or job.get("article_slug")
+    path = _snapshot_path(pub, slug)
+    if not path.exists():
+        return
+    snap = json.loads(path.read_text(encoding="utf-8"))
+    live, old = snap["live"], snap["fields"]
+    current = writer_job.pending(conn, pub.slug, slug) if live else dict(
+        conn.execute("SELECT * FROM articles WHERE publication=? AND slug=?", (pub.slug, slug)).fetchone())
+    problem = error or ("no polished text" if not current else polish_is_safe(old["body_md"], current["body_md"], pub))
+    if problem:  # put the checked text back exactly
+        if live:
+            conn.execute(f"INSERT OR REPLACE INTO pending_revisions (publication, slug, {', '.join(FIELDS)}, created_at) "
+                         f"VALUES (?,?,{','.join('?' * len(FIELDS))},?)", (pub.slug, slug, *[old[k] for k in FIELDS], db.now()))
+        else:
+            conn.execute(f"UPDATE articles SET {', '.join(f'{k}=?' for k in FIELDS)}, status='needs_review' "
+                         "WHERE publication=? AND slug=?", (*[old[k] for k in FIELDS], pub.slug, slug))
+        conn.commit()
+        note(conn, pub, "polish_discarded", slug, f"published the checked version instead: {problem}"[:300])
+    else:
+        note(conn, pub, "polished", slug)
+    path.unlink(missing_ok=True)
+    title = (current or old)["title"]
+    if live:
+        _swap_in(conn, pub, slug, title, snap["verdict"])
+    else:
+        _release(conn, pub, slug, title)
 
 
 def publish(conn, pub: Publication, slug: str, title: str) -> None:

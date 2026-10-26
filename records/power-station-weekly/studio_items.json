@@ -138,5 +138,61 @@
   "status": "posted",
   "posted_at": "2026-10-26T06:35:27+00:00",
   "created_at": "2026-10-26T04:06:52+00:00"
+ },
+ {
+  "id": 11,
+  "publication": "power-station-weekly",
+  "slug": "solar-generator-for-power-outages-what-it-can-and-cannot-do",
+  "kind": "pin",
+  "idx": 0,
+  "path": "power-station-weekly/solar-generator-for-power-outages-what-it-can-and-cannot-do/pin-1.png",
+  "title": "Solar Generator in a Cloudy Outage: Why One Panel May Need 15 Days",
+  "description": "Outages often come with storms, and storms come with clouds. Under heavy overcast, a single 100 W folding panel may add only about 70 Wh a day, so refilling a 1070 Wh battery could take about 15 days. See the simple solar math, how many sunny days your kit really needs, and how to size panels for your worst realistic sun.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/solar-generator-for-power-outages-what-it-can-and-cannot-do/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-10-26T13:14:18+00:00"
+ },
+ {
+  "id": 12,
+  "publication": "power-station-weekly",
+  "slug": "solar-generator-for-power-outages-what-it-can-and-cannot-do",
+  "kind": "pin",
+  "idx": 1,
+  "path": "power-station-weekly/solar-generator-for-power-outages-what-it-can-and-cannot-do/pin-2.png",
+  "title": "The Space Heater Mistake: What a Solar Generator Can and Cannot Power",
+  "description": "A solar generator can keep a modem, phones, lights and a laptop going for days, but heat is the fastest way to drain it. A 750-1500 W space heater empties a 1070 Wh battery in about 0.7 to 1.4 hours. Learn which loads are easy, which need a plan, which are short bursts only, and why hardwired loads belong to a licensed electrician.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/solar-generator-for-power-outages-what-it-can-and-cannot-do/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-10-26T13:14:18+00:00"
+ },
+ {
+  "id": 13,
+  "publication": "power-station-weekly",
+  "slug": "solar-generator-for-power-outages-what-it-can-and-cannot-do",
+  "kind": "pin",
+  "idx": 2,
+  "path": "power-station-weekly/solar-generator-for-power-outages-what-it-can-and-cannot-do/pin-3.png",
+  "title": "Is a Solar Generator Right for Power Outages? What It Can and Cannot Do",
+  "description": "A solar generator is a portable power station plus folding solar panels. It can run a 50 W laptop for about 21 hours and help keep communications, light, airflow and food safety covered through a multi-day outage. It cannot run your house. Find out who it suits, who should look at whole-home backup instead, and how to size your own kit.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/solar-generator-for-power-outages-what-it-can-and-cannot-do/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-10-26T13:14:18+00:00"
+ },
+ {
+  "id": 14,
+  "publication": "power-station-weekly",
+  "slug": "solar-generator-for-power-outages-what-it-can-and-cannot-do",
+  "kind": "short",
+  "idx": 0,
+  "path": "power-station-weekly/solar-generator-for-power-outages-what-it-can-and-cannot-do/short.mp4",
+  "title": "What a Solar Generator Can and Cannot Do in a Power Outage #Shorts",
+  "description": "A solar generator can keep phones, lights, fans and a laptop going through an outage, but it cannot run your house. The guide covers the solar recharge math, which loads are realistic, and how to size your kit for your worst realistic sun. Full guide: https://powerstationweekly.com/solar-generator-for-power-outages-what-it-can-and-cannot-do/?utm_source=pinterest&utm_medium=social",
+  "extra_json": "{\"tags\": [\"solar generator\", \"power outage\", \"portable power station\", \"solar panels\", \"emergency preparedness\", \"backup power\", \"off grid power\"], \"link\": \"https://powerstationweekly.com/solar-generator-for-power-outages-what-it-can-and-cannot-do/?utm_source=youtube&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-10-26T13:14:43+00:00"
  }
 ]

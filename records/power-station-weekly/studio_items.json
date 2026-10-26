@@ -82,5 +82,61 @@
   "status": "posted",
   "posted_at": "2026-10-24T02:40:56+00:00",
   "created_at": "2026-10-24T01:22:30+00:00"
+ },
+ {
+  "id": 7,
+  "publication": "power-station-weekly",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "kind": "pin",
+  "idx": 0,
+  "path": "power-station-weekly/ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads/pin-1.png",
+  "title": "EcoFlow DELTA 3 Plus vs Anker SOLIX C1000 Gen 2: How Long Each Runs a Fridge",
+  "description": "The EcoFlow DELTA 3 Plus and Anker SOLIX C1000 Gen 2 both carry a 1,024Wh rating, but independent tests got about 910Wh and about 850Wh out of them. Using a conservative fridge figure, that works out to about 3.8 hours versus about 3.5 hours. See the full spec-by-spec comparison, plus run times for a laptop and a microwave.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-10-26T04:06:27+00:00"
+ },
+ {
+  "id": 8,
+  "publication": "power-station-weekly",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "kind": "pin",
+  "idx": 1,
+  "path": "power-station-weekly/ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads/pin-2.png",
+  "title": "Power Station Capacity: Why You Don't Get the Full Number on the Box",
+  "description": "A common mistake is planning an outage around the number on the box. The battery stores DC power, and converting it to AC for your fridge or microwave loses some energy as heat. Based on two independent tests, a sensible planning number is 83-89% of the label. Learn how to turn that into real run times for the things you need.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-10-26T04:06:27+00:00"
+ },
+ {
+  "id": 9,
+  "publication": "power-station-weekly",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "kind": "pin",
+  "idx": 2,
+  "path": "power-station-weekly/ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads/pin-3.png",
+  "title": "EcoFlow DELTA 3 Plus or Anker SOLIX C1000 Gen 2? Which One Fits You",
+  "description": "Pick the EcoFlow DELTA 3 Plus if you want room to grow: it takes DELTA-series extra batteries for up to 5kWh total. Pick the Anker SOLIX C1000 Gen 2 if you want 2,000W continuous output and 600W solar input, and you're sure about 1kWh is all you'll ever need. See the full comparison, including who should skip both.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-10-26T04:06:27+00:00"
+ },
+ {
+  "id": 10,
+  "publication": "power-station-weekly",
+  "slug": "ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads",
+  "kind": "short",
+  "idx": 0,
+  "path": "power-station-weekly/ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads/short.mp4",
+  "title": "EcoFlow DELTA 3 Plus vs Anker C1000 Gen 2: Real Usable Capacity #Shorts",
+  "description": "Both power stations are rated at 1,024Wh, but independent tests got different amounts of usable energy out of each. The full guide turns that into run times for a fridge, a laptop and a microwave. Full guide: https://powerstationweekly.com/ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads/?utm_source=pinterest&utm_medium=social",
+  "extra_json": "{\"tags\": [\"power station\", \"EcoFlow DELTA 3 Plus\", \"Anker SOLIX C1000 Gen 2\", \"power outage\", \"backup power\", \"LiFePO4\", \"solar generator\"], \"link\": \"https://powerstationweekly.com/ecoflow-vs-anker-solix-delta-3-plus-vs-c1000-gen-2-spec-by-spec-for-real-loads/?utm_source=youtube&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-10-26T04:06:52+00:00"
  }
 ]

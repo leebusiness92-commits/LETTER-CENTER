@@ -537,6 +537,8 @@ async function loadAffiliates() {
     S.affSel = best ? { name: best.name } : { new: true, name: "" };
   }
   renderAffiliates();
+  // you've now seen them; the "New" tags clear on the next refresh (not instantly, so you can read them)
+  if (S.aff.inbox_unseen) api("/api/affiliates/seen", {}).catch(() => {});
 }
 
 function affProgram() {
@@ -560,7 +562,21 @@ function renderAffiliates() {
   const unclaimed = A.unclaimed.map((u) => h("button", { type: "button", class: "item idea",
     onclick: () => { S.affSel = { new: true, name: u.brand }; renderAffiliates(); } },
     h("span", null, u.brand), h("span", { class: "s" }, `${u.count} mentions`)));
+  const OUT = { approved: ["green", "Approved"], declined: ["red", "Declined"], needs_reply: ["amber", "Needs your reply"],
+    registered: ["blue", "Registered"], account: ["gray", "Account notice"], other: ["gray", "Email"] };
+  const inbox = (A.inbox || []).filter((u) => u.outcome !== "account").slice(0, 6);
+  const inboxItems = inbox.map((u) => {
+    const [tone, label] = OUT[u.outcome] || OUT.other;
+    return h("button", { type: "button", class: "item", title: u.subject, onclick: () => u.link && openLink(u.link) },
+      h("div", { class: "t" }, u.program || u.network || u.sender),
+      h("div", { class: "k" }, `${new Date(u.received_at).toLocaleDateString()} · ${u.subject}`.slice(0, 90)),
+      h("span", { class: `pill ${tone}` }, u.seen ? label : `New · ${label}`));
+  });
   $("lists").replaceChildren(
+    h("section", null, h("h2", null, A.inbox_unseen ? `Inbox updates · ${A.inbox_unseen} new` : "Inbox updates"),
+      inboxItems.length ? inboxItems : h("p", { class: "empty" }, "No decisions yet. Approvals and declines from CJ and the brands appear here."),
+      h("button", { type: "button", class: "btn ghost block", onclick: () => run(async () => {
+        S.aff = await api("/api/affiliates/check-inbox", {}); renderAffiliates(); toast("Inbox checked."); }) }, "Check inbox now")),
     h("section", null, h("h2", null, "Your programs"), progItems),
     h("section", null, h("h2", null, "Brands you write about, no program yet"),
       unclaimed.length ? unclaimed : h("p", { class: "empty" }, "None right now.")),

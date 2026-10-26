@@ -26,7 +26,7 @@ from urllib.parse import parse_qs, quote, unquote, urlparse
 
 import markdown
 
-from . import affiliates, analytics, autopilot, checker, db, deploy, newsletter, pipeline, publishing, records, studio, writer_job
+from . import affiliate_inbox, affiliates, analytics, autopilot, checker, db, deploy, newsletter, pipeline, publishing, records, studio, writer_job
 from .config import list_publications, load_network
 from .controller import metrics
 
@@ -379,6 +379,12 @@ class Handler(BaseHTTPRequestHandler):
                 saved = affiliates.save(conn, pub, body.get("program") or {})
                 records.sync_async(conn, f"affiliate {saved['name']}")
                 return self._json(saved)
+            if action == "affiliates/check-inbox":
+                autopilot.check_affiliate_inbox(conn, pub)
+                return self._json(affiliates_state(conn, pub))
+            if action == "affiliates/seen":
+                affiliate_inbox.mark_seen(conn, pub)
+                return self._json(affiliates_state(conn, pub))
             if action == "affiliates/commission":
                 affiliates.record_commission(conn, pub, str(body.get("program") or "Other"),
                                              float(body.get("amount") or 0), str(body.get("note") or ""))
@@ -438,6 +444,8 @@ def affiliates_state(conn, pub) -> dict:
         "approved": sum(1 for p in progs if p["status"] == "approved"),
         "site": pub.domain,
         "contact": pub.email.get("contact", ""),
+        "inbox": affiliate_inbox.updates(conn, pub),
+        "inbox_unseen": sum(1 for u in affiliate_inbox.updates(conn, pub) if not u["seen"] and u["outcome"] != "account"),
     }
 
 

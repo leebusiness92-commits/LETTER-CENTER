@@ -162,3 +162,23 @@ h2.sub { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--muted)
 .thumb[aria-current="true"] img, .thumb[aria-current="true"] video { outline: 3px solid var(--blue); outline-offset: 2px; }
 .copy-row { display: flex; gap: 8px; align-items: flex-start; }
 .copy-row .text { flex: 1; min-width: 0; background: var(--raise); border-radius: 8px; padding: 10px; color: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; max-height: 160px; overflow-y: auto; }
+.visits { display: flex; align-items: center; gap: 16px; background: var(--hover); border: 0; border-radius: 8px; padding: 6px 14px; min-height: 40px; cursor: pointer; color: var(--text); }
+.visits:hover, .visits[aria-current="page"] { background: var(--pick); }
+.visits > span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+.visits .vk { font-size: 11px; color: var(--faint); }
+.visits .vv { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.visits .live { color: var(--green); }
+.bigstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0 28px; }
+.chart { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 6px; align-items: end; height: 180px; padding-top: 18px; }
+.chart .bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+.chart .fill { width: 100%; max-width: 34px; border-radius: 6px 6px 2px 2px; background: var(--blue); min-height: 2px; }
+.chart .fill.zero { background: rgba(255, 255, 255, .08); }
+.chart .n { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chart .d { font-size: 11px; color: var(--faint); }
+.chart .today .d { color: var(--text); font-weight: 600; }
+.rank { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rank li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.rank .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank .num { color: var(--muted); font-variant-numeric: tabular-nums; }
+.rank .meter { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .06); overflow: hidden; }
+.rank .meter i { display: block; height: 100%; background: var(--blue); border-radius: 2px; }

@@ -70,6 +70,7 @@ async function load() {
   renderTop();
   if (S.page === "affiliates") return loadAffiliates();
   if (S.page === "studio") return loadStudio();
+  if (S.page === "visitors") return loadVisitors();
   renderLists();
   renderWriter();
   if (!S.sel || !stillThere(S.sel)) S.sel = defaultSel();
@@ -745,6 +746,77 @@ function markPosted(it) {
   });
 }
 
+// ---------- visitors (top bar + view) ----------
+
+async function refreshVisits(fresh) {
+  try {
+    const v = await api(`/api/visitors?pub=${encodeURIComponent(S.pub || "")}${fresh ? "&fresh=1" : ""}`);
+    S.visits = v;
+    $("v-now").textContent = v.ok ? v.live.visits : "–";
+    $("v-now").classList.toggle("live", !!(v.ok && v.live.visits));
+    $("v-today").textContent = v.ok ? v.today.visits.toLocaleString() : "–";
+    $("v-week").textContent = v.ok ? v.week.visits.toLocaleString() : "–";
+    $("visits").title = v.ok ? `Updated ${v.as_of}. Cloudflare reports a few minutes behind.` : v.reason;
+  } catch { /* keep the last numbers */ }
+}
+
+function sized(el, prop, value) { el.style[prop] = value; return el; }  // CSSOM, allowed by the page's security policy
+
+function rankList(rows, key, label) {
+  const max = Math.max(1, ...rows.map((r) => r[key]));
+  return rows.length ? h("ul", { class: "rank" }, rows.map((r) => h("li", null,
+    h("span", { class: "lbl", title: r[label] }, r[label]), h("span", { class: "num" }, r[key].toLocaleString()),
+    h("span", { class: "meter" }, sized(h("i"), "width", `${Math.round((r[key] / max) * 100)}%`)))))
+    : h("p", { class: "hint" }, "No data yet.");
+}
+
+async function loadVisitors(fresh = false) {
+  await refreshVisits(fresh);
+  renderVisitors();
+}
+
+function renderVisitors() {
+  const v = S.visits || { ok: false, reason: "Loading…" };
+  $("writer").hidden = true;
+  const stat = (k, n, sub) => h("div", null, h("div", { class: "k" }, k), h("div", { class: "v" }, n), sub ? h("div", { class: "k" }, sub) : null);
+  $("lists").replaceChildren(h("section", null, h("h2", null, "Visitors"),
+    v.ok ? h("div", { class: "steps" },
+      stat("Right now (last 30 min)", v.live.visits, `${v.live.views} page views`),
+      stat("Today", v.today.visits, `${v.today.views} page views`),
+      stat("Last 7 days", v.week.visits, `${v.week.views} page views`))
+      : h("p", { class: "hint" }, v.reason)),
+    h("p", { class: "hint" }, "From Cloudflare Web Analytics: no cookies, a few minutes behind. Counts include your own visits and some automated scanners."));
+  if (!v.ok) {
+    $("center").replaceChildren(h("div", { class: "blank" }, v.reason));
+    $("right").replaceChildren(h("div", { class: "scroll" }));
+    return;
+  }
+  const max = Math.max(1, ...v.daily.map((d) => d.visits));
+  const today = v.daily[v.daily.length - 1].date;
+  const chart = h("div", { class: "chart", role: "img", "aria-label": "Visits per day for the last 14 days" },
+    v.daily.map((d) => h("div", { class: d.date === today ? "bar today" : "bar", title: `${d.date}: ${d.visits} visits` },
+      h("span", { class: "n" }, d.visits || ""),
+      sized(h("span", { class: d.visits ? "fill" : "fill zero" }), "height", `${Math.max(2, Math.round((d.visits / max) * 130))}px`),
+      h("span", { class: "d" }, d.label))));
+  const named = { "/": "Home page", "/about/": "About", "/contact/": "Contact", "/privacy/": "Privacy", ...(v.titles || {}) };
+  const pages = v.pages.map((p) => ({ ...p, label: named[p.path] || p.path }));
+  $("center").replaceChildren(h("div", { class: "read" },
+    h("div", { class: "meta" }, h("span", { class: "pill gray" }, `Updated ${v.as_of}`),
+      h("button", { type: "button", class: "btn ghost", onclick: () => run(() => loadVisitors(true)) }, "Refresh")),
+    h("h1", null, "Visitors"),
+    h("div", { class: "bigstats" },
+      h("div", { class: "tile" }, h("div", { class: "k" }, "Right now"), h("div", { class: "v" }, v.live.visits)),
+      h("div", { class: "tile" }, h("div", { class: "k" }, "Today"), h("div", { class: "v" }, v.today.visits)),
+      h("div", { class: "tile" }, h("div", { class: "k" }, "Last 7 days"), h("div", { class: "v" }, v.week.visits))),
+    h("h2", { class: "sub" }, "Visits per day, last 14 days"), chart,
+    h("section", { class: "gap-top" }, h("h2", { class: "sub" }, "Top pages, last 7 days"), rankList(pages, "views", "label"))));
+  $("right").replaceChildren(h("div", { class: "scroll" },
+    h("section", null, h("h2", null, "Where visitors come from"), rankList(v.sources, "visits", "name"),
+      h("p", { class: "hint gap-sm" }, "Pinterest and YouTube show up here once people click through from your posts.")),
+    h("section", null, h("h2", null, "Countries"), rankList(v.countries, "views", "name")),
+    h("section", null, h("h2", null, "Devices"), rankList(v.devices.map((d) => ({ ...d, name: d.name[0].toUpperCase() + d.name.slice(1) })), "views", "name"))));
+}
+
 function setPage(page) {
   S.page = page;
   S.view = null;
@@ -752,6 +824,7 @@ function setPage(page) {
   $("tab-newsroom").setAttribute("aria-current", page === "newsroom" ? "page" : "false");
   $("tab-affiliates").setAttribute("aria-current", page === "affiliates" ? "page" : "false");
   $("tab-studio").setAttribute("aria-current", page === "studio" ? "page" : "false");
+  $("visits").setAttribute("aria-current", page === "visitors" ? "page" : "false");
   $("writer").hidden = page !== "newsroom";
   run(load);
 }
@@ -761,6 +834,7 @@ function setPage(page) {
 $("tab-newsroom").addEventListener("click", () => setPage("newsroom"));
 $("tab-affiliates").addEventListener("click", () => setPage("affiliates"));
 $("tab-studio").addEventListener("click", () => setPage("studio"));
+$("visits").addEventListener("click", () => setPage("visitors"));
 
 $("pub").addEventListener("change", (e) => { S.pub = e.target.value; S.sel = null; run(load); });
 $("new-article").addEventListener("click", async () => {
@@ -768,5 +842,7 @@ $("new-article").addEventListener("click", async () => {
   S.view = "new"; S.result = null; renderLists(); renderCenter(); renderRight(); $("na-topic").focus();
 });
 $("open-site").addEventListener("click", () => openLink("site"));
-for (const p of ["affiliates", "studio"]) if (location.hash === `#${p}`) { S.page = p; $("tab-newsroom").setAttribute("aria-current", "false"); $(`tab-${p}`).setAttribute("aria-current", "page"); }
+for (const p of ["affiliates", "studio", "visitors"]) if (location.hash === `#${p}`) { S.page = p; $("tab-newsroom").setAttribute("aria-current", "false"); const el = $(`tab-${p}`) || $("visits"); el.setAttribute("aria-current", "page"); }
 run(load).then(schedule);
+refreshVisits(false);
+setInterval(() => refreshVisits(false), 60000);

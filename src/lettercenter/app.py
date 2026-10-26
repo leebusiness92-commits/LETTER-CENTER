@@ -26,7 +26,7 @@ from urllib.parse import parse_qs, quote, unquote, urlparse
 
 import markdown
 
-from . import affiliates, autopilot, checker, db, deploy, newsletter, pipeline, publishing, records, studio, writer_job
+from . import affiliates, analytics, autopilot, checker, db, deploy, newsletter, pipeline, publishing, records, studio, writer_job
 from .config import list_publications, load_network
 from .controller import metrics
 
@@ -302,6 +302,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(affiliates_state(conn, pub))
             if url.path == "/api/studio":
                 return self._json(studio_state(conn, pub, self.token))
+            if url.path == "/api/visitors":
+                v = dict(analytics.visitors(pub, fresh=q.get("fresh") == "1"))
+                v["titles"] = {f"/{r['slug']}/": r["title"] for r in conn.execute(
+                    "SELECT slug, title FROM articles WHERE publication=?", (pub.slug,))}
+                return self._json(v)
             return self._json({"error": "Unknown request."}, 404)
         except LookupError as exc:
             return self._json({"error": str(exc)}, 404)

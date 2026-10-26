@@ -149,8 +149,8 @@
   "title": "Solar Generator in a Cloudy Outage: Why One Panel May Need 15 Days",
   "description": "Outages often come with storms, and storms come with clouds. Under heavy overcast, a single 100 W folding panel may add only about 70 Wh a day, so refilling a 1070 Wh battery could take about 15 days. See the simple solar math, how many sunny days your kit really needs, and how to size panels for your worst realistic sun.",
   "extra_json": "{\"link\": \"https://powerstationweekly.com/solar-generator-for-power-outages-what-it-can-and-cannot-do/?utm_source=pinterest&utm_medium=social\"}",
-  "status": "ready",
-  "posted_at": null,
+  "status": "posted",
+  "posted_at": "2026-10-26T14:59:37+00:00",
   "created_at": "2026-10-26T13:14:18+00:00"
  },
  {

@@ -172,6 +172,23 @@ def cmd_check(args, conn):
         print(f"  - {reason}")
 
 
+def cmd_affiliate_inbox(args, conn):
+    from . import affiliate_inbox, autopilot
+
+    pub = load_publication(args.publication)
+    if args.action == "import":
+        text = Path(args.file).read_text(encoding="utf-8")
+        found = affiliate_inbox.import_messages(conn, pub, affiliate_inbox.parse_lines(text) if args.file.endswith(".jsonl")
+                                                else json.loads(text))
+    else:
+        found = []
+        for line in autopilot.check_affiliate_inbox(conn, pub):
+            print(line)
+    for f in found:
+        print(f"  {f['outcome']:<12} {f['program'] or f['network'] or '?':<14} {f.get('subject') or ''}"[:120])
+    print(f"{len(found)} new" if args.action == "import" else "checked")
+
+
 def cmd_records(args, conn):
     from . import records
 
@@ -225,6 +242,9 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("publication"); s.add_argument("slug")
     s.add_argument("--act", action="store_true", help="publish/rewrite/hold based on the verdict, as the autopilot would")
     s.set_defaults(fn=cmd_check)
+    s = sub.add_parser("affiliate-inbox", help="import or check affiliate approval/decline emails")
+    s.add_argument("action", choices=["import", "check"]); s.add_argument("publication"); s.add_argument("file", nargs="?")
+    s.set_defaults(fn=cmd_affiliate_inbox)
     s = sub.add_parser("records", help="back up all records to records/ and push to GitHub")
     s.add_argument("-m", "--message"); s.set_defaults(fn=cmd_records)
     s = sub.add_parser("track", help="record an event, revenue or cost manually")

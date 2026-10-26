@@ -415,8 +415,9 @@ def tick(conn, pub: Publication, now: datetime | None = None, wait: bool = False
     did = []
     interrupted = writer_job.recover(conn, {pub.slug: pub})
     _recover(conn, pub)
+    did += check_affiliate_inbox(conn, pub)        # no Claude needed, so it runs even with the autopilot off
     if not enabled(conn, pub):
-        return ["autopilot is off"]
+        return did + ["autopilot is off"]
     s = settings(conn, pub)
     cap = int(s["weekly_cap"])
     hold = paused(conn, pub, now)
@@ -464,6 +465,26 @@ def tick(conn, pub: Publication, now: datetime | None = None, wait: bool = False
     if did:
         records.sync_async(conn, "autopilot")
     return did or ["nothing due"]
+
+
+def check_affiliate_inbox(conn, pub: Publication) -> list[str]:
+    """Import affiliate decision emails (from the cloud check's GitHub file, and over IMAP if set up); notify on news."""
+    from . import affiliate_inbox
+
+    found = []
+    for source in (affiliate_inbox.import_from_repo, affiliate_inbox.check_imap):
+        try:
+            found += source(conn, pub)
+        except Exception:
+            log.exception("affiliate inbox check failed (%s)", source.__name__)
+    news = [f for f in found if f["outcome"] in ("approved", "declined", "needs_reply")]
+    for f in news:
+        word = {"approved": "approved you", "declined": "declined your application", "needs_reply": "needs a reply from you"}[f["outcome"]]
+        notify(f"Affiliate update: {f['program'] or f['network'] or 'a program'}",
+               f"{f['program'] or 'A program'} {word}. Details on Letter Center's Affiliates tab.")
+    if found:
+        records.sync_async(conn, "affiliate inbox")
+    return [f"affiliate inbox: {len(found)} new email(s)"] if found else []
 
 
 def _slot(now: datetime, day: str, hour: int) -> datetime:

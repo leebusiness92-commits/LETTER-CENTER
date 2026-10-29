@@ -43,5 +43,14 @@
   "source": "autopilot",
   "meta_json": "{\"slug\": \"can-a-portable-power-station-run-a-sump-pump-surge-watts-run-times-and-safer-opt\"}",
   "occurred_at": "2026-10-29T13:08:08+00:00"
+ },
+ {
+  "id": 6,
+  "publication": "power-station-weekly",
+  "kind": "issue_sent",
+  "value": 1.0,
+  "source": null,
+  "meta_json": "{\"meta_ref\": \"buttondown:em_2bjgca075n9ea9c9zv5kmmxe4g (sending)\"}",
+  "occurred_at": "2026-10-29T14:00:31+00:00"
  }
 ]

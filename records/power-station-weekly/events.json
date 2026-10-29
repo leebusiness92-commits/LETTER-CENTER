@@ -34,5 +34,14 @@
   "source": "autopilot",
   "meta_json": "{\"slug\": \"solar-generator-for-power-outages-what-it-can-and-cannot-do\"}",
   "occurred_at": "2026-10-26T13:13:26+00:00"
+ },
+ {
+  "id": 5,
+  "publication": "power-station-weekly",
+  "kind": "article_published",
+  "value": 1.0,
+  "source": "autopilot",
+  "meta_json": "{\"slug\": \"can-a-portable-power-station-run-a-sump-pump-surge-watts-run-times-and-safer-opt\"}",
+  "occurred_at": "2026-10-29T13:08:08+00:00"
  }
 ]

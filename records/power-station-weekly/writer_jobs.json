@@ -254,5 +254,37 @@
   "error": null,
   "started_at": "2026-10-26T13:08:37+00:00",
   "finished_at": "2026-10-26T13:12:04+00:00"
+ },
+ {
+  "id": 17,
+  "publication": "power-station-weekly",
+  "kind": "write",
+  "topic_id": 6,
+  "article_slug": "can-a-portable-power-station-run-a-sump-pump-surge-watts-run-times-and-safer-opt",
+  "title": "Can a portable power station run a sump pump? Surge watts, run times and safer options",
+  "note": "",
+  "status": "done",
+  "step": "Done",
+  "searches": 8,
+  "pages": 16,
+  "error": null,
+  "started_at": "2026-10-29T13:00:39+00:00",
+  "finished_at": "2026-10-29T13:04:51+00:00"
+ },
+ {
+  "id": 18,
+  "publication": "power-station-weekly",
+  "kind": "revise",
+  "topic_id": 6,
+  "article_slug": "can-a-portable-power-station-run-a-sump-pump-surge-watts-run-times-and-safer-opt",
+  "title": "Can a Portable Power Station Run a Sump Pump? Surge Watts, Run Times and Safer Options",
+  "note": "Polish only. The independent checker passed this article. Apply these small wording and attribution fixes and change nothing else. Do not add or change any numbers, facts or links:\n- Unconfirmed: Converting battery power to household AC loses some energy, so real runtimes will be a little lower (No cited page states inverter conversion losses or an efficiency figure. The claim is accurate general knowledge and only makes the estimates more conservative.)\n- The claim that DC-to-AC conversion losses make real runtimes 'a little lower' has no cited source. Fix: Cite a source for inverter efficiency, or phrase it as general guidance (e.g. 'expect somewhat less, since converting battery power to AC wastes some energy').\n- Nameplate amps x volts usually overstates running watts. It gives an upper bound, not a typical running figure. Fix: Say that amps x volts gives a rough upper-end estimate and that the station's display during the bucket test shows the real running watts.\n- 'A single battery can last a day or more' (from RadonSeal's 5- and 15-minute interval figures) sits next to This Old House's 'about seven to 10 hours' with nothing to reconcile them. Readers may be confused. Fix: Add a clause explaining that run time depends on how often the pump cycles: RadonSeal lists 12 hours at 1-minute intervals and 48 hours or more at longer intervals, which is consistent with This Old House's 7-10 hour figure for heavy use.\n- The short answer's 'about 1,000 Wh gives roughly one hour of total motor-on time' fits the 1/2 HP case (about 1 h) but understates the 1/3 HP case (about 1.3 h). Fix: Write 'roughly one to 1.3 hours, depending on pump size'.\n- The EPS bypass-mode note about X-Boost comes from the manual's X-Boost section (3.9), not the EPS section. The fact is correct. Fix: No change needed. Optionally attribute it to the X-Boost tips.\n- The opening line 'storms tend to bring heavy rain and power outages together' has no source. Fix: Keep it as framing, or cite a utility or preparedness source.",
+  "status": "done",
+  "step": "Done",
+  "searches": 0,
+  "pages": 0,
+  "error": null,
+  "started_at": "2026-10-29T13:06:46+00:00",
+  "finished_at": "2026-10-29T13:08:08+00:00"
  }
 ]

@@ -48,5 +48,65 @@
   "score": 70.0,
   "status": "used",
   "created_at": "2026-10-16T04:23:39+00:00"
+ },
+ {
+  "id": 6,
+  "publication": "power-station-weekly",
+  "title": "Can a portable power station run a sump pump? Surge watts, run times and safer options",
+  "url": null,
+  "summary": "Work through running watts (about 600-1,200W) against startup surge (up to about 2,200W), size the station and runtime in watt-hours, and compare it with a purpose-built battery sump backup. Cover placing the unit somewhere dry, testing before a storm, and when to call an electrician.",
+  "score": 88.0,
+  "status": "used",
+  "created_at": "2026-10-29T13:00:39+00:00"
+ },
+ {
+  "id": 7,
+  "publication": "power-station-weekly",
+  "title": "Best portable power station for CPAP: run times with and without the humidifier",
+  "url": null,
+  "summary": "Numbers-first runtime tables for a 30-60W CPAP at 300Wh, 500Wh and 1,000Wh, showing how much the heated humidifier cuts runtime, plus DC versus AC efficiency and what to look for when buying for one or several nights of outages.",
+  "score": 86.0,
+  "status": "new",
+  "created_at": "2026-10-29T13:00:39+00:00"
+ },
+ {
+  "id": 8,
+  "publication": "power-station-weekly",
+  "title": "Power station transfer switch: how to back up home circuits safely",
+  "url": null,
+  "summary": "Plain-English comparison of manual transfer switches, inlet boxes and vendor home backup kits (Anker SOLIX F2600, Goal Zero Haven 10), with what each costs, which circuits to pick, and why installation belongs to a licensed electrician. No backfeeding.",
+  "score": 84.0,
+  "status": "new",
+  "created_at": "2026-10-29T13:00:39+00:00"
+ },
+ {
+  "id": 9,
+  "publication": "power-station-weekly",
+  "title": "Expandable power stations for home backup: when adding batteries beats buying bigger",
+  "url": null,
+  "summary": "Compare expansion paths and cost per kWh for units like the EcoFlow DELTA Pro 3, Jackery HomePower 3600 Plus and Anker SOLIX F2600, and size a system for 11-hour and multi-day outages using real household loads.",
+  "score": 80.0,
+  "status": "new",
+  "created_at": "2026-10-29T13:00:39+00:00"
+ },
+ {
+  "id": 10,
+  "publication": "power-station-weekly",
+  "title": "Best portable power station under $1,000: what capacity and output you actually get",
+  "url": null,
+  "summary": "Budget-tier buyer guide focused on the 500-1,000Wh band. Explain why continuous AC output matters as much as watt-hours, compare LiFePO4 options and recharge speed, and match picks to renters, campers and short outages.",
+  "score": 78.0,
+  "status": "new",
+  "created_at": "2026-10-29T13:00:39+00:00"
+ },
+ {
+  "id": 11,
+  "publication": "power-station-weekly",
+  "title": "Can a power station run a space heater? The honest math (and better ways to stay warm)",
+  "url": null,
+  "summary": "Show why a 750-1,500W heater drains a 1,000Wh station in under an hour, then compare lower-draw alternatives like heated blankets and pads with their runtimes, plus clear safety flags for heaters and carbon monoxide risks from fuel heaters during winter outages.",
+  "score": 74.0,
+  "status": "new",
+  "created_at": "2026-10-29T13:00:39+00:00"
  }
 ]

@@ -430,5 +430,61 @@
   "slug": "solar-generator-for-power-outages-what-it-can-and-cannot-do",
   "detail": "https://powerstationweekly.com",
   "at": "2026-10-26T13:13:47+00:00"
+ },
+ {
+  "id": 55,
+  "publication": "power-station-weekly",
+  "action": "ideas_added",
+  "slug": null,
+  "detail": "6 new ideas",
+  "at": "2026-10-29T13:00:39+00:00"
+ },
+ {
+  "id": 56,
+  "publication": "power-station-weekly",
+  "action": "drafting",
+  "slug": null,
+  "detail": "writer job 17",
+  "at": "2026-10-29T13:00:39+00:00"
+ },
+ {
+  "id": 57,
+  "publication": "power-station-weekly",
+  "action": "round_start",
+  "slug": "can-a-portable-power-station-run-a-sump-pump-surge-watts-run-times-and-safer-opt",
+  "detail": "",
+  "at": "2026-10-29T13:04:51+00:00"
+ },
+ {
+  "id": 58,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "can-a-portable-power-station-run-a-sump-pump-surge-watts-run-times-and-safer-opt",
+  "detail": "",
+  "at": "2026-10-29T13:04:51+00:00"
+ },
+ {
+  "id": 59,
+  "publication": "power-station-weekly",
+  "action": "check_passed",
+  "slug": "can-a-portable-power-station-run-a-sump-pump-surge-watts-run-times-and-safer-opt",
+  "detail": "32/33 claims confirmed; 7 minor fixes",
+  "at": "2026-10-29T13:06:46+00:00"
+ },
+ {
+  "id": 60,
+  "publication": "power-station-weekly",
+  "action": "polishing",
+  "slug": "can-a-portable-power-station-run-a-sump-pump-surge-watts-run-times-and-safer-opt",
+  "detail": "7 minor fixes",
+  "at": "2026-10-29T13:06:46+00:00"
+ },
+ {
+  "id": 61,
+  "publication": "power-station-weekly",
+  "action": "polished",
+  "slug": "can-a-portable-power-station-run-a-sump-pump-surge-watts-run-times-and-safer-opt",
+  "detail": "",
+  "at": "2026-10-29T13:08:08+00:00"
  }
 ]

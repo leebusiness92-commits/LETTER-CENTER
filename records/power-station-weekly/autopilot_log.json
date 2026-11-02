@@ -502,5 +502,53 @@
   "slug": null,
   "detail": "Sent through Buttondown to your confirmed subscribers.",
   "at": "2026-10-29T14:00:31+00:00"
+ },
+ {
+  "id": 64,
+  "publication": "power-station-weekly",
+  "action": "drafting",
+  "slug": null,
+  "detail": "writer job 19",
+  "at": "2026-11-02T14:00:06+00:00"
+ },
+ {
+  "id": 65,
+  "publication": "power-station-weekly",
+  "action": "round_start",
+  "slug": "best-portable-power-station-for-cpap-run-times-with-and-without-the-humidifier",
+  "detail": "",
+  "at": "2026-11-02T14:04:51+00:00"
+ },
+ {
+  "id": 66,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "best-portable-power-station-for-cpap-run-times-with-and-without-the-humidifier",
+  "detail": "",
+  "at": "2026-11-02T14:04:51+00:00"
+ },
+ {
+  "id": 67,
+  "publication": "power-station-weekly",
+  "action": "check_passed",
+  "slug": "best-portable-power-station-for-cpap-run-times-with-and-without-the-humidifier",
+  "detail": "23/23 claims confirmed; 5 minor fixes",
+  "at": "2026-11-02T14:06:24+00:00"
+ },
+ {
+  "id": 68,
+  "publication": "power-station-weekly",
+  "action": "polishing",
+  "slug": "best-portable-power-station-for-cpap-run-times-with-and-without-the-humidifier",
+  "detail": "5 minor fixes",
+  "at": "2026-11-02T14:06:24+00:00"
+ },
+ {
+  "id": 69,
+  "publication": "power-station-weekly",
+  "action": "polish_discarded",
+  "slug": "best-portable-power-station-for-cpap-run-times-with-and-without-the-humidifier",
+  "detail": "published the checked version instead: You've hit your weekly limit · resets 4am (America/New_York)",
+  "at": "2026-11-02T14:06:38+00:00"
  }
 ]

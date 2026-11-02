@@ -286,5 +286,37 @@
   "error": null,
   "started_at": "2026-10-29T13:06:46+00:00",
   "finished_at": "2026-10-29T13:08:08+00:00"
+ },
+ {
+  "id": 19,
+  "publication": "power-station-weekly",
+  "kind": "write",
+  "topic_id": 7,
+  "article_slug": "best-portable-power-station-for-cpap-run-times-with-and-without-the-humidifier",
+  "title": "Best portable power station for CPAP: run times with and without the humidifier",
+  "note": "",
+  "status": "done",
+  "step": "Done",
+  "searches": 8,
+  "pages": 14,
+  "error": null,
+  "started_at": "2026-11-02T14:00:06+00:00",
+  "finished_at": "2026-11-02T14:04:51+00:00"
+ },
+ {
+  "id": 20,
+  "publication": "power-station-weekly",
+  "kind": "revise",
+  "topic_id": 7,
+  "article_slug": "best-portable-power-station-for-cpap-run-times-with-and-without-the-humidifier",
+  "title": "Best Portable Power Station for CPAP: Run Times With and Without the Humidifier",
+  "note": "Polish only. The independent checker passed this article. Apply these small wording and attribution fixes and change nothing else. Do not add or change any numbers, facts or links:\n- 'A 500Wh station ... falls just short at 60W' (humidifier off). True for DC (7.5 h) but on AC the table shows 6.4 h, which is well short of eight hours. Fix: Change to 'falls just short at 60W on DC (7.5 h) and well short on AC (6.4 h).'\n- Humidifier-on section says a 500Wh station 'falls short of eight hours in almost every case', but the table shows it falls short in every row (max 7.5 h). Fix: Change 'in almost every case' to 'in every case in the table'.\n- The '12V port rated for at least 10A' takeaway is the article's inference from the converter's 12V/10A input rating, and ResMed's page discusses vehicle/deep-cycle batteries rather than power stations. Fix: Frame it as an inference: 'Because the converter draws up to 10A at 12V, look for a 12V port rated for at least 10A, and confirm compatibility with ResMed or your equipment supplier.'\n- Medical-device guidance on DC connection could be more explicit about confirming with the equipment supplier. Fix: In the DC vs AC section, add: 'Confirm the correct DC cable or converter for your model with your doctor or CPAP equipment supplier before relying on it in an outage.'\n- Quick answer 'roughly half the runtime' with humidifier on is a simplification; Anker gives 40%-60%, and the article's own table shows only about a one-third reduction for a 60W machine. Fix: Say 'expect roughly 40%-60% less runtime (Anker's estimate)'.",
+  "status": "failed",
+  "step": "Stopped",
+  "searches": 0,
+  "pages": 7,
+  "error": "You've hit your weekly limit · resets 4am (America/New_York)",
+  "started_at": "2026-11-02T14:06:24+00:00",
+  "finished_at": "2026-11-02T14:06:38+00:00"
  }
 ]

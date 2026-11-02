@@ -53,10 +53,10 @@
   "id": 6,
   "publication": "power-station-weekly",
   "slug": "best-portable-power-station-for-cpap-run-times-with-and-without-the-humidifier",
-  "status": "running",
-  "step": "Planning posts",
-  "error": null,
+  "status": "failed",
+  "step": "Stopped",
+  "error": "You've hit your weekly limit · resets 4am (America/New_York)",
   "started_at": "2026-11-02T14:07:00+00:00",
-  "finished_at": null
+  "finished_at": "2026-11-02T14:07:01+00:00"
  }
 ]

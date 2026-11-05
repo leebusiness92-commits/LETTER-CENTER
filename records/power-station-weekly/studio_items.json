@@ -250,5 +250,61 @@
   "status": "ready",
   "posted_at": null,
   "created_at": "2026-10-29T13:09:33+00:00"
+ },
+ {
+  "id": 19,
+  "publication": "power-station-weekly",
+  "slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
+  "kind": "pin",
+  "idx": 0,
+  "path": "power-station-weekly/power-station-transfer-switch-how-to-back-up-home-circuits-safely/pin-1.png",
+  "title": "Power Station Transfer Switch: How Long Can a Battery Back Up Your Home Circuits?",
+  "description": "Divide battery watt-hours by your average load to find your ceiling. At 400 W, the Anker F2600's 2,560 Wh lasts at most about 6.4 hours, and the Goal Zero Yeti PRO 4000's 3,993.6 Wh about 10 hours. Real numbers come in lower. The guide compares both transfer switch kits, shows which circuits to pick first, and explains why a licensed electrician must do the install.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/power-station-transfer-switch-how-to-back-up-home-circuits-safely/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-11-05T14:13:54+00:00"
+ },
+ {
+  "id": 20,
+  "publication": "power-station-weekly",
+  "slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
+  "kind": "pin",
+  "idx": 1,
+  "path": "power-station-weekly/power-station-transfer-switch-how-to-back-up-home-circuits-safely/pin-2.png",
+  "title": "Power Station Home Backup: The One Rule to Follow Before You Connect Home Circuits",
+  "description": "Plugging a power station into an outlet with a double-ended cord, or wiring it into the panel yourself, is backfeeding. Oregon's Building Codes Division warns downed utility lines may become energized, endangering utility workers. The safe route is a listed transfer switch installed under permit by a licensed electrician. See how transfer switches, inlet boxes and vendor kits fit together.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/power-station-transfer-switch-how-to-back-up-home-circuits-safely/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-11-05T14:13:54+00:00"
+ },
+ {
+  "id": 21,
+  "publication": "power-station-weekly",
+  "slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
+  "kind": "pin",
+  "idx": 2,
+  "path": "power-station-weekly/power-station-transfer-switch-how-to-back-up-home-circuits-safely/pin-3.png",
+  "title": "Anker F2600 vs Goal Zero Haven 10: Which Home Backup Transfer Switch Kit Fits You?",
+  "description": "For most people backing up a fridge, lights, internet and a furnace fan, Anker's 6-circuit kit is enough, at $499.99 on sale versus $999.95 for the Haven 10. The Haven 10 with a Yeti PRO 4000 suits those who need more circuits, more continuous watts or a path to 20 kWh. It is not for renters or whole-home backup seekers. The guide covers how to rank circuits and what to ask your electrician.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/power-station-transfer-switch-how-to-back-up-home-circuits-safely/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-11-05T14:13:54+00:00"
+ },
+ {
+  "id": 22,
+  "publication": "power-station-weekly",
+  "slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
+  "kind": "short",
+  "idx": 0,
+  "path": "power-station-weekly/power-station-transfer-switch-how-to-back-up-home-circuits-safely/short.mp4",
+  "title": "How to Back Up Home Circuits With a Power Station, Safely #Shorts",
+  "description": "Backfeeding a power station into an outlet or panel is dangerous and, in many places, illegal. A listed transfer switch installed under permit by a licensed electrician is the safe route. Full guide: https://powerstationweekly.com/power-station-transfer-switch-how-to-back-up-home-circuits-safely/?utm_source=pinterest&utm_medium=social",
+  "extra_json": "{\"tags\": [\"power station\", \"transfer switch\", \"home backup\", \"backfeeding\", \"Anker SOLIX F2600\", \"Goal Zero Haven 10\", \"power outage\"], \"link\": \"https://powerstationweekly.com/power-station-transfer-switch-how-to-back-up-home-circuits-safely/?utm_source=youtube&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-11-05T14:14:28+00:00"
  }
 ]

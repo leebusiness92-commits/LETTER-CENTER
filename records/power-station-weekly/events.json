@@ -61,5 +61,14 @@
   "source": "autopilot",
   "meta_json": "{\"slug\": \"best-portable-power-station-for-cpap-run-times-with-and-without-the-humidifier\"}",
   "occurred_at": "2026-11-02T14:06:38+00:00"
+ },
+ {
+  "id": 8,
+  "publication": "power-station-weekly",
+  "kind": "article_published",
+  "value": 1.0,
+  "source": "autopilot",
+  "meta_json": "{\"slug\": \"power-station-transfer-switch-how-to-back-up-home-circuits-safely\"}",
+  "occurred_at": "2026-11-05T14:12:56+00:00"
  }
 ]

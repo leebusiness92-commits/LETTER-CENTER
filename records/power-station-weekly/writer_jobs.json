@@ -318,5 +318,53 @@
   "error": "You've hit your weekly limit · resets 4am (America/New_York)",
   "started_at": "2026-11-02T14:06:24+00:00",
   "finished_at": "2026-11-02T14:06:38+00:00"
+ },
+ {
+  "id": 21,
+  "publication": "power-station-weekly",
+  "kind": "write",
+  "topic_id": 8,
+  "article_slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
+  "title": "Power station transfer switch: how to back up home circuits safely",
+  "note": "",
+  "status": "done",
+  "step": "Done",
+  "searches": 7,
+  "pages": 27,
+  "error": null,
+  "started_at": "2026-11-05T14:00:07+00:00",
+  "finished_at": "2026-11-05T14:05:44+00:00"
+ },
+ {
+  "id": 22,
+  "publication": "power-station-weekly",
+  "kind": "revise",
+  "topic_id": 8,
+  "article_slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
+  "title": "Power Station Transfer Switch: How to Back Up Home Circuits Safely",
+  "note": "The independent checker rejected this article. Fix every point, re-checking each against its source. Don't add new claims you can't cite; when in doubt, cut the claim:\n- Unconfirmed: Anker 6-circuit manual transfer switch is described as a Reliance Pro/Tran 2 30-amp unit (Page calls it 'Pro/Tran 2 30-Amp 6-Circuit 125V Manual Transfer Switch' but never says 'Reliance'. The 30-amp Pro/Tran 2 part is supported; the Reliance attribution is not on any cited page.)\n- Safety: Home wiring guidance is strong: repeatedly requires a listed transfer switch installed under permit by a licensed electrician, warns against suicide cords and DIY panel wiring, and says not to connect until inspected. However, the circuit-priority list names CPAP and oxygen concentrators as backup loads without telling readers to confirm with their doctor or equipment supplier (power needs, run time, and whether battery backup is adequate), which the brief requires for medical devices. No CO, fire or shock risk advice found.\n- Safety: CPAP and oxygen concentrators are listed as circuits to back up without telling readers to confirm with their doctor or equipment supplier. Fix: Add under item 2: 'If anyone depends on a CPAP, oxygen concentrator or other medical device, confirm its power needs and a backup plan with your doctor or equipment supplier; don't rely on a home battery as the only source for life-sustaining equipment.'\n- Anker switch is 'described as a Reliance Pro/Tran 2' but the cited Anker page never mentions Reliance. Fix: Change to 'described as a Pro/Tran 2 30-amp unit' (or cite a page that names Reliance as the maker).",
+  "status": "done",
+  "step": "Done",
+  "searches": 0,
+  "pages": 1,
+  "error": null,
+  "started_at": "2026-11-05T14:07:11+00:00",
+  "finished_at": "2026-11-05T14:08:57+00:00"
+ },
+ {
+  "id": 23,
+  "publication": "power-station-weekly",
+  "kind": "revise",
+  "topic_id": 8,
+  "article_slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
+  "title": "Power Station Transfer Switch: How to Back Up Home Circuits Safely",
+  "note": "Polish only. The independent checker passed this article. Apply these small wording and attribution fixes and change nothing else. Do not add or change any numbers, facts or links:\n- Unconfirmed: The same no-backfeed rule applies when the power source is a battery instead of a gas generator (The Oregon document talks only about portable generators. Extending it to batteries is the article's own inference. It is technically sound, but no cited page says it.)\n- Unconfirmed: Some listings suggest the kits are simple to install (The article gives no citation. The closest wording is on Earth Tech's Anker listing: 'though professional installation is recommended for safety', which implies installation is optional. No listing says 'simple to install'.)\n- PREVIOUSLY FLAGGED (Reliance attribution): FIXED. The article now says 'described as a Pro/Tran 2 30-amp unit', which the Anker page supports. Fix: None needed.\n- PREVIOUSLY FLAGGED (medical devices without doctor/supplier advice): FIXED. The recommended sentence has been added under item 2. Fix: None needed.\n- 'Some listings suggest the kits are simple to install' has no citation, and no cited page uses that wording. Fix: Link Earth Tech's Anker listing and paraphrase it accurately, e.g. 'one retailer listing calls professional installation \"recommended\" even though it also says installation must be done by a licensed electrician', or drop the sentence.\n- 'The same rule applies when the power source is a battery' is the article's inference. The Oregon document only discusses generators. Fix: Frame it as the article's own point, e.g. 'The same physics applies when the source is a battery's inverter instead of a gas generator.'\n- Verdict says the Anker kit 'costs less', but only the switch price is confirmed. The F2600 battery showed Sold Out with no price. Fix: Say 'the Anker switch kit costs about half as much as the Haven 10 ($499.99 vs $999.95 on sale)' and remind readers to check current battery pricing.\n- 'Anker says it is listed to UL 1008' paraphrases the page's wording ('Credited for use by Underwriter Laboratories to UL Standard 1008'). Fix: Optionally say 'Anker says it meets UL 1008' to match the page more closely.",
+  "status": "done",
+  "step": "Done",
+  "searches": 0,
+  "pages": 3,
+  "error": null,
+  "started_at": "2026-11-05T14:10:29+00:00",
+  "finished_at": "2026-11-05T14:12:56+00:00"
  }
 ]

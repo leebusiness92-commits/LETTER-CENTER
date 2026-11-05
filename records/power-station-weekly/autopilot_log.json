@@ -558,5 +558,77 @@
   "slug": "best-portable-power-station-for-cpap-run-times-with-and-without-the-humidifier",
   "detail": "https://powerstationweekly.com",
   "at": "2026-11-02T14:07:00+00:00"
+ },
+ {
+  "id": 71,
+  "publication": "power-station-weekly",
+  "action": "drafting",
+  "slug": null,
+  "detail": "writer job 21",
+  "at": "2026-11-05T14:00:07+00:00"
+ },
+ {
+  "id": 72,
+  "publication": "power-station-weekly",
+  "action": "round_start",
+  "slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
+  "detail": "",
+  "at": "2026-11-05T14:05:44+00:00"
+ },
+ {
+  "id": 73,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
+  "detail": "",
+  "at": "2026-11-05T14:05:44+00:00"
+ },
+ {
+  "id": 74,
+  "publication": "power-station-weekly",
+  "action": "check_failed",
+  "slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
+  "detail": "Unconfirmed: Anker 6-circuit manual transfer switch is described as a Reliance Pro/Tran 2 30-amp unit (Page calls it 'Pro/Tran 2 30-Amp 6-Circuit 125V Manual Transfer Switch' but never says 'Reliance'. The 30-amp Pro/Tran 2 part is supported; the Reliance attribution is not on any cited page.) | Safety: Home wiring guidance is strong: repeatedly requires a listed transfer switch installed under permit by a licensed electrician, warns against suicide cords and DIY panel wiring, and says not to connect until inspected. However, the circuit-priority list names CPAP and oxygen concentrators as backup loads without telling readers to confirm with their doctor or equipment supplier (power needs, run time, and whether battery backup is adequate), which the brief requires for medical devices. No CO, fire or shock risk advice found. | Safety: CPAP and oxygen concentrators are listed as circuits t",
+  "at": "2026-11-05T14:07:11+00:00"
+ },
+ {
+  "id": 75,
+  "publication": "power-station-weekly",
+  "action": "rewriting",
+  "slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
+  "detail": "",
+  "at": "2026-11-05T14:07:11+00:00"
+ },
+ {
+  "id": 76,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
+  "detail": "",
+  "at": "2026-11-05T14:08:57+00:00"
+ },
+ {
+  "id": 77,
+  "publication": "power-station-weekly",
+  "action": "check_passed",
+  "slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
+  "detail": "30/32 claims confirmed; 8 minor fixes",
+  "at": "2026-11-05T14:10:29+00:00"
+ },
+ {
+  "id": 78,
+  "publication": "power-station-weekly",
+  "action": "polishing",
+  "slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
+  "detail": "8 minor fixes",
+  "at": "2026-11-05T14:10:29+00:00"
+ },
+ {
+  "id": 79,
+  "publication": "power-station-weekly",
+  "action": "polished",
+  "slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
+  "detail": "",
+  "at": "2026-11-05T14:12:56+00:00"
  }
 ]

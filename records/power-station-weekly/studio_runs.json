@@ -58,5 +58,15 @@
   "error": "You've hit your weekly limit · resets 4am (America/New_York)",
   "started_at": "2026-11-02T14:07:00+00:00",
   "finished_at": "2026-11-02T14:07:01+00:00"
+ },
+ {
+  "id": 7,
+  "publication": "power-station-weekly",
+  "slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
+  "status": "running",
+  "step": "Planning posts",
+  "error": null,
+  "started_at": "2026-11-05T14:13:18+00:00",
+  "finished_at": null
  }
 ]

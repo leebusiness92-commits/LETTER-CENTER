@@ -70,5 +70,14 @@
   "source": "autopilot",
   "meta_json": "{\"slug\": \"power-station-transfer-switch-how-to-back-up-home-circuits-safely\"}",
   "occurred_at": "2026-11-05T14:12:56+00:00"
+ },
+ {
+  "id": 9,
+  "publication": "power-station-weekly",
+  "kind": "issue_sent",
+  "value": 1.0,
+  "source": null,
+  "meta_json": "{\"meta_ref\": \"buttondown:em_5v62xncm079ca9whmf744zem67 (sending)\"}",
+  "occurred_at": "2026-11-05T15:00:08+00:00"
  }
 ]

@@ -18,5 +18,15 @@
   "status": "sent",
   "created_at": "2026-10-29T14:00:30+00:00",
   "sent_at": "2026-10-29T14:00:31+00:00"
+ },
+ {
+  "id": 3,
+  "publication": "power-station-weekly",
+  "subject": "Power Station Weekly: Power Station Transfer Switch: How to Back Up Home Circuits Safely (+1 more)",
+  "body_html": "<div style=\"max-width:600px;margin:0 auto;font:16px/1.6 sans-serif;color:#1d1f24\"><p style=\"font-weight:800;font-size:18px;color:#d9480f\">Power Station Weekly</p><h2 style=\"font-size:20px;margin:24px 0 6px\"><a href=\"https://powerstationweekly.com/power-station-transfer-switch-how-to-back-up-home-circuits-safely/?utm_source=newsletter&utm_medium=email\" style=\"color:#d9480f\">Power Station Transfer Switch: How to Back Up Home Circuits Safely</a></h2><p style=\"margin:0\">Want your fridge, furnace fan and Wi-Fi running off a power station without extension cords everywhere? This week we compare the Anker SOLIX F2600 six-circuit kit with Goal Zero&#x27;s ten-circuit Haven 10. We cover what each switch costs, which circuits deserve a slot and simple run-time math. We also explain why backfeeding through an outlet is never OK and why a licensed electrician and a permit belong in your budget. Read it before you buy any kit.</p><h2 style=\"font-size:20px;margin:24px 0 6px\"><a href=\"https://powerstationweekly.com/best-portable-power-station-for-cpap-run-times-with-and-without-the-humidifier/?utm_source=newsletter&utm_medium=email\" style=\"color:#d9480f\">Best Portable Power Station for CPAP: Run Times With and Without the Humidifier</a></h2><p style=\"margin:0\">How big does a power station really need to be for your CPAP? We ran the numbers for 300Wh, 500Wh and 1,000Wh units, with and without the heated humidifier, on DC and AC. The humidifier can roughly halve your runtime, and running DC instead of AC wins back about 10-15%. Inside: two runtime tables, a simple multi-night sizing formula, the DC port specs to check for ResMed and Philips machines, and who this setup is not for.</p><hr style=\"margin-top:32px\"><p style=\"font-size:12px;color:#666\">Some links are affiliate links. We may earn a commission at no extra cost to you. It never changes our recommendations.\n</p></div>",
+  "article_ids": "[7, 6]",
+  "status": "sent",
+  "created_at": "2026-11-05T15:00:07+00:00",
+  "sent_at": "2026-11-05T15:00:08+00:00"
  }
 ]

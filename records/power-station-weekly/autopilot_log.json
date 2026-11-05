@@ -638,5 +638,13 @@
   "slug": "power-station-transfer-switch-how-to-back-up-home-circuits-safely",
   "detail": "https://powerstationweekly.com",
   "at": "2026-11-05T14:13:18+00:00"
+ },
+ {
+  "id": 81,
+  "publication": "power-station-weekly",
+  "action": "newsletter",
+  "slug": null,
+  "detail": "Sent through Buttondown to your confirmed subscribers.",
+  "at": "2026-11-05T15:00:08+00:00"
  }
 ]

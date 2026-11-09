@@ -306,5 +306,61 @@
   "status": "ready",
   "posted_at": null,
   "created_at": "2026-11-05T14:14:28+00:00"
+ },
+ {
+  "id": 23,
+  "publication": "power-station-weekly",
+  "slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
+  "kind": "pin",
+  "idx": 0,
+  "path": "power-station-weekly/best-portable-power-station-picks-by-watt-hours-and-use-case/pin-1.png",
+  "title": "How Many Watt-Hours Do You Need? Portable Power Station Picks by Use Case",
+  "description": "There is no single best portable power station. The right size depends on what you need to run and for how long. A fridge plus small loads for a full 24 hours takes about 3,700 Wh, while phones, a router and lights start at about 300 Wh. See the planning thresholds for outages, RV trips and CPAP nights, plus the models that fit each job.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/best-portable-power-station-picks-by-watt-hours-and-use-case/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-11-09T14:22:49+00:00"
+ },
+ {
+  "id": 24,
+  "publication": "power-station-weekly",
+  "slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
+  "kind": "pin",
+  "idx": 1,
+  "path": "power-station-weekly/best-portable-power-station-picks-by-watt-hours-and-use-case/pin-2.png",
+  "title": "Portable Power Station Mistake: Confusing Surge Watts With Running Watts",
+  "description": "A power station has two wattage limits, and they answer different questions. Continuous watts are what it supplies steadily. Surge watts are a brief allowance for motors and compressors as they start. In our worked example, a fridge, router, lights and sump pump peak at about 3,640 W, so a 3,000 W or 3,600 W peak rating falls short. Learn the simple sizing method before you buy.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/best-portable-power-station-picks-by-watt-hours-and-use-case/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-11-09T14:22:49+00:00"
+ },
+ {
+  "id": 25,
+  "publication": "power-station-weekly",
+  "slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
+  "kind": "pin",
+  "idx": 2,
+  "path": "power-station-weekly/best-portable-power-station-picks-by-watt-hours-and-use-case/pin-3.png",
+  "title": "Which Portable Power Station Size Fits You? Home, RV and CPAP Picks",
+  "description": "Most homes should start with about 2,000 Wh. A weekend with a 12 V fridge points to about 1,500 Wh, and a CPAP night at the high-end estimate needs about 600 Wh. Overnight RV air conditioning is a different story. If a medical device is on your list, confirm the plan with your prescriber and the device maker first. See which models fit each job.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/best-portable-power-station-picks-by-watt-hours-and-use-case/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-11-09T14:22:49+00:00"
+ },
+ {
+  "id": 26,
+  "publication": "power-station-weekly",
+  "slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
+  "kind": "short",
+  "idx": 0,
+  "path": "power-station-weekly/best-portable-power-station-picks-by-watt-hours-and-use-case/short.mp4",
+  "title": "How Long Will a Power Station Run Your Fridge? #Shorts",
+  "description": "A 1,024 Wh power station runs a 100 W fridge plus a router and lights for about 6.5 hours, by our planning estimate. Your own appliance labels can change that number. Full guide: https://powerstationweekly.com/best-portable-power-station-picks-by-watt-hours-and-use-case/?utm_source=pinterest&utm_medium=social",
+  "extra_json": "{\"tags\": [\"portable power station\", \"power station\", \"watt hours\", \"backup power\", \"power outage\", \"fridge backup\"], \"link\": \"https://powerstationweekly.com/best-portable-power-station-picks-by-watt-hours-and-use-case/?utm_source=youtube&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-11-09T14:23:09+00:00"
  }
 ]

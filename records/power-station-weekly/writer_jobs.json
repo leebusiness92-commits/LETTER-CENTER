@@ -366,5 +366,53 @@
   "error": null,
   "started_at": "2026-11-05T14:10:29+00:00",
   "finished_at": "2026-11-05T14:12:56+00:00"
+ },
+ {
+  "id": 24,
+  "publication": "power-station-weekly",
+  "kind": "write",
+  "topic_id": 4,
+  "article_slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
+  "title": "Best portable power station: picks by watt-hours and use case",
+  "note": "",
+  "status": "done",
+  "step": "Done",
+  "searches": 8,
+  "pages": 54,
+  "error": null,
+  "started_at": "2026-11-09T14:00:07+00:00",
+  "finished_at": "2026-11-09T14:06:44+00:00"
+ },
+ {
+  "id": 25,
+  "publication": "power-station-weekly",
+  "kind": "revise",
+  "topic_id": 4,
+  "article_slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
+  "title": "Best Portable Power Station: Picks by Watt-Hours and Use Case",
+  "note": "The independent checker rejected this article. Fix every point, re-checking each against its source. Don't add new claims you can't cite; when in doubt, cut the claim:\n- Unconfirmed: Honda's chart lists an Energy Star fridge at about 1,200 starting watts and 132 to 192 running watts (Page returned HTTP 403 on both attempts, so the figures could not be seen. No other cited page carries them. This does not show the figures are wrong.)\n- Unconfirmed: Honda lists a 1/2 HP sump pump at about 2,150 starting and 1,050 running watts (Page returned HTTP 403 on both attempts. No other cited page carries these figures. They feed the worked example and the sump pump run times.)\n- Unconfirmed: Cummins gives a sump pump range of 500 to 1,200 running and 1,000 to 2,500 starting watts (Page returned HTTP 403 on both attempts, so the figures could not be seen.)\n- Unconfirmed: Generator makers size by adding all running watts then the single largest starting surge; Cummins uses that approach, which assumes you won't start every motor at once (Page returned HTTP 403 on both attempts, and the Honda page also returned 403, so the method could not be seen on either.)\n- Unconfirmed: C1000 Gen 2 user guide describes SurgePad at up to 2,400 W (On both attempts the page returned only a loading/'CSS Error' shell with no guide text. The C1000 Gen 2 product page does not mention SurgePad or 2,400 W.)\n- Unconfirmed: DELTA 3 Plus: 3,600 W surge with X-Boost (US page returned HTTP 429. The AU blog lists surge output 3,600 W and, separately, 'maximum device power supported by X-Boost: 2,400 W', so it does not support tying 3,600 W to X-Boost.)\n- Unconfirmed: DELTA 3 Plus: 4,000 cycles to 80% (US page returned HTTP 429. The AU blog gives no cycle figure for this model and says the rating 'varies by model'.)\n- Unconfirmed: DELTA 3 Plus priced at $719, the only confirmable US price, listed as out of stock with a pre-order shipping in late November (US page returned HTTP 429 on all four attempts. The AU blog states no price or stock status, so no cited page supports this.)\n- The Honda page returned HTTP 403, so the fridge (1,200 starting, 132 to 192 running) and sump pump (2,150 starting, 1,050 running) figures are unverified. They drive the worked example, the sump pump run times and the claim that the C300 won't start a typical fridge. Fix: Have someone confirm the figures on the Honda page in a browser and keep them only if they match, or replace them with a source that can be checked. Rework the dependent passages if any figure changes.\n- The Cummins page returned HTTP 403, so the sump pump range and the attribution of the sizing method to Cummins are unverified. Fix: Confirm the range and method on the Cummins page in a browser, or cite an accessible source, or remove the Cummins references.\n- The stated sizing rule and the worked example disagree. The article says to add all running watts and then the largest starting surge, and next-step 2 repeats this. Applied to the example's own figures, that is the 1,282 W running load plus 2,150 W, not the stated 2,382 W peak, which leaves out the pump's running watts. A reader following the rule gets a different peak than the example, and the two answers can lead to different buying decisions, such as whether a 3,000 W peak unit is enough. Fix: Make the rule and example match. Either state the rule as 'running watts of everything else plus the starting watts of the largest motor', which gives 2,382 W, or keep the rule as worded and change the example's peak. Use whichever the Honda and Cummins pages actually support, and update next-step 2.\n- The SurgePad 'up to 2,400 W' claim cites a user guide that returned only a loading/CSS error shell. The C1000 Gen 2 product page does not mention SurgePad or 2,400 W, so the 'surge figures can be murky' example has no visible support. Fix: Confirm the figure in the guide or a downloadable PDF manual and cite that, or delete the sentence and the conflict it describes.\n- The $719 price, out-of-stock status and late-November pre-order for the DELTA 3 Plus could not be checked, because the US EcoFlow page returned HTTP 429 on all four attempts and no other cited page has them. 'The only US price we could confirm' depends on the same page. Fix: Re-check the US EcoFlow page and update or remove the price and stock sentence.\n- The '4,000 to 80%' cycle claim for the DELTA 3 Plus is unverified. The US page did not load, and the AU blog gives no cycle figure for this model. Fix: Confirm it on the US EcoFlow page, or change the table cell to 'Not on the page we could access'.\n- '3,600 W with X-Boost' appears to conflate two figures. The AU blog lists surge output of 3,600 W and, separately, X-Boost maximum device power of 2,400 W, and the US page did not load. Readers could think X-Boost supports 3,600 W devices. Fix: Confirm on the US page. If it matches the AU blog, write '3,600 W surge; X-Boost up to 2,400 W'.",
+  "status": "done",
+  "step": "Done",
+  "searches": 3,
+  "pages": 36,
+  "error": null,
+  "started_at": "2026-11-09T14:09:54+00:00",
+  "finished_at": "2026-11-09T14:14:06+00:00"
+ },
+ {
+  "id": 26,
+  "publication": "power-station-weekly",
+  "kind": "revise",
+  "topic_id": 4,
+  "article_slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
+  "title": "Best Portable Power Station: Picks by Watt-Hours and Use Case",
+  "note": "Polish only. The independent checker passed this article. Apply these small wording and attribution fixes and change nothing else. Do not add or change any numbers, facts or links:\n- The C300's 600 W surge is shown without a condition, but the page's FAQ says AC outlets deliver up to 300W (600W with SurgePad). Fix: In the table, write '600 W (with SurgePad, per Anker's FAQ)'.\n- The Jackery cell sits in a 'Continuous AC' column, but the compare page says only '2000W AC output'. Fix: Write '2,000 W AC output' in the cell, or confirm the continuous rating on Jackery's product page.\n- Four Jackery cells say 'Not on the page we could access', but the compare page links to an Explorer 1500 v2 product page that the article does not cite. Fix: Check the linked Jackery product page and fill in the surge, cycle, solar and weight cells from it, citing that page.\n- The article reports the F3800 Plus as sold out but omits shipping notices on its two most-recommended models. The C2000 Gen 2 page says shipping begins November 21, and the C1000 Gen 2 page says single-unit orders placed after October 30 begin shipping November 21. Fix: Add a sentence noting both shipping notices as of the check date, which matters to readers buying ahead of an outage.\n- The C2000 Gen 2 'pick for most homes' paragraph states no trade-offs, though the article gives its 41.7 lb weight and short pump run time elsewhere. Fix: Add its 41.7 lb weight and its roughly 1 hour 45 minutes of pump-on time to the pick paragraph.\n- 'The C300 won't start a typical fridge' is stated flatly but rests on Champion's general generator chart, not a test or an Anker statement. The C300 page does not mention fridges. Fix: Soften to 'is unlikely to start a typical fridge', keeping the Champion comparison.\n- 'About 6.5 hours' for 1,024 Wh at 140 W rounds down; the formula gives closer to 6.6 hours. Fix: Change the table cell to 'About 6.6 hours'.\n- 'Most of the Anker pages we checked did not show a price' may reflect how the pages loaded, since C300 and F3800 show a 'Price Loading' placeholder. Fix: Reword to 'we could not confirm a price on most of the Anker pages'.\n- The article says the thresholds are its own arithmetic from the figures below, but the 'About 300 Wh' for phones, router and lights row has no worked calculation behind it. Fix: Show the basis, for example 288 Wh at 40 W gives about 6.5 hours, or describe the row as a rough starting point.",
+  "status": "done",
+  "step": "Done",
+  "searches": 4,
+  "pages": 24,
+  "error": null,
+  "started_at": "2026-11-09T14:17:20+00:00",
+  "finished_at": "2026-11-09T14:21:35+00:00"
  }
 ]

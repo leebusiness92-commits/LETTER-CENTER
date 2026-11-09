@@ -68,5 +68,15 @@
   "error": null,
   "started_at": "2026-11-05T14:13:18+00:00",
   "finished_at": "2026-11-05T14:14:28+00:00"
+ },
+ {
+  "id": 8,
+  "publication": "power-station-weekly",
+  "slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
+  "status": "running",
+  "step": "Planning posts",
+  "error": null,
+  "started_at": "2026-11-09T14:21:56+00:00",
+  "finished_at": null
  }
 ]

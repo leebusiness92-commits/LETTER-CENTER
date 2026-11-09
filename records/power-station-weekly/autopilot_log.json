@@ -646,5 +646,77 @@
   "slug": null,
   "detail": "Sent through Buttondown to your confirmed subscribers.",
   "at": "2026-11-05T15:00:08+00:00"
+ },
+ {
+  "id": 82,
+  "publication": "power-station-weekly",
+  "action": "drafting",
+  "slug": null,
+  "detail": "writer job 24",
+  "at": "2026-11-09T14:00:07+00:00"
+ },
+ {
+  "id": 83,
+  "publication": "power-station-weekly",
+  "action": "round_start",
+  "slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
+  "detail": "",
+  "at": "2026-11-09T14:06:44+00:00"
+ },
+ {
+  "id": 84,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
+  "detail": "",
+  "at": "2026-11-09T14:06:44+00:00"
+ },
+ {
+  "id": 85,
+  "publication": "power-station-weekly",
+  "action": "check_failed",
+  "slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
+  "detail": "Unconfirmed: Honda's chart lists an Energy Star fridge at about 1,200 starting watts and 132 to 192 running watts (Page returned HTTP 403 on both attempts, so the figures could not be seen. No other cited page carries them. This does not show the figures are wrong.) | Unconfirmed: Honda lists a 1/2 HP sump pump at about 2,150 starting and 1,050 running watts (Page returned HTTP 403 on both attempts. No other cited page carries these figures. They feed the worked example and the sump pump run times.) | Unconfirmed: Cummins gives a sump pump range of 500 to 1,200 running and 1,000 to 2,500 starting watts (Page returned HTTP 403 on both attempts, so the figures could not be seen.) | Unconfirmed: Generator makers size by adding all running watts then the single largest starting surge; Cummins uses that approach, which assumes you won't start every motor at once (Page returned HTTP 403 on bot",
+  "at": "2026-11-09T14:09:54+00:00"
+ },
+ {
+  "id": 86,
+  "publication": "power-station-weekly",
+  "action": "rewriting",
+  "slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
+  "detail": "",
+  "at": "2026-11-09T14:09:54+00:00"
+ },
+ {
+  "id": 87,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
+  "detail": "",
+  "at": "2026-11-09T14:14:06+00:00"
+ },
+ {
+  "id": 88,
+  "publication": "power-station-weekly",
+  "action": "check_passed",
+  "slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
+  "detail": "42/42 claims confirmed; 9 minor fixes",
+  "at": "2026-11-09T14:17:20+00:00"
+ },
+ {
+  "id": 89,
+  "publication": "power-station-weekly",
+  "action": "polishing",
+  "slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
+  "detail": "9 minor fixes",
+  "at": "2026-11-09T14:17:20+00:00"
+ },
+ {
+  "id": 90,
+  "publication": "power-station-weekly",
+  "action": "polish_discarded",
+  "slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
+  "detail": "published the checked version instead: it added numbers that weren't checked: 21, 31.97, 6.6",
+  "at": "2026-11-09T14:21:35+00:00"
  }
 ]

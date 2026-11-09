@@ -36,7 +36,7 @@
   "url": "",
   "summary": "Instead of a single ranked list, group picks by use (essential outage loads, RV/camping, CPAP and medical-adjacent small loads) with explicit watt-hour thresholds and a clear note on continuous vs surge wattage and that medical devices need a backup plan verified with the prescriber.",
   "score": 80.0,
-  "status": "new",
+  "status": "used",
   "created_at": "2026-10-16T04:23:39+00:00"
  },
  {

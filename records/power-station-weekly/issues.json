@@ -28,5 +28,15 @@
   "status": "sent",
   "created_at": "2026-11-05T15:00:07+00:00",
   "sent_at": "2026-11-05T15:00:08+00:00"
+ },
+ {
+  "id": 4,
+  "publication": "power-station-weekly",
+  "subject": "Power Station Weekly: Best Portable Power Station: Picks by Watt-Hours and Use Case",
+  "body_html": "<div style=\"max-width:600px;margin:0 auto;font:16px/1.6 sans-serif;color:#1d1f24\"><p style=\"font-weight:800;font-size:18px;color:#d9480f\">Power Station Weekly</p><h2 style=\"font-size:20px;margin:24px 0 6px\"><a href=\"https://powerstationweekly.com/best-portable-power-station-picks-by-watt-hours-and-use-case/?utm_source=newsletter&utm_medium=email\" style=\"color:#d9480f\">Best Portable Power Station: Picks by Watt-Hours and Use Case</a></h2><p style=\"margin:0\">A 288 Wh power station sounds ready for a night of CPAP. At a 65 W worst case, the math says about four hours. This week we skip the single ranked list and group picks by job: outage essentials, RV and camping, and CPAP-type small loads. You get explicit watt-hour thresholds, a plain-English take on continuous versus surge watts, and the step no spec sheet replaces: confirming your medical backup plan with your prescriber.</p><hr style=\"margin-top:32px\"><p style=\"font-size:12px;color:#666\">Some links are affiliate links. We may earn a commission at no extra cost to you. It never changes our recommendations.\n</p></div>",
+  "article_ids": "[8]",
+  "status": "sent",
+  "created_at": "2026-11-12T15:00:07+00:00",
+  "sent_at": "2026-11-12T15:00:08+00:00"
  }
 ]

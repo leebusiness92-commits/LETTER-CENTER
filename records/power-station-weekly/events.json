@@ -88,5 +88,14 @@
   "source": "autopilot",
   "meta_json": "{\"slug\": \"best-portable-power-station-picks-by-watt-hours-and-use-case\"}",
   "occurred_at": "2026-11-09T14:21:35+00:00"
+ },
+ {
+  "id": 11,
+  "publication": "power-station-weekly",
+  "kind": "issue_sent",
+  "value": 1.0,
+  "source": null,
+  "meta_json": "{\"meta_ref\": \"buttondown:em_4g2tft3san9008w7vefe4mgwta (sending)\"}",
+  "occurred_at": "2026-11-12T15:00:08+00:00"
  }
 ]

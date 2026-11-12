@@ -758,5 +758,21 @@
   "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
   "detail": "You've hit your 5-hour limit · resets 10:30am (America/New_York)",
   "at": "2026-11-12T14:05:42+00:00"
+ },
+ {
+  "id": 96,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "detail": "check interrupted; started again",
+  "at": "2026-11-12T15:00:07+00:00"
+ },
+ {
+  "id": 97,
+  "publication": "power-station-weekly",
+  "action": "newsletter",
+  "slug": null,
+  "detail": "Sent through Buttondown to your confirmed subscribers.",
+  "at": "2026-11-12T15:00:08+00:00"
  }
 ]

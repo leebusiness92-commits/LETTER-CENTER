@@ -430,5 +430,37 @@
   "error": null,
   "started_at": "2026-11-12T14:00:07+00:00",
   "finished_at": "2026-11-12T14:05:22+00:00"
+ },
+ {
+  "id": 28,
+  "publication": "power-station-weekly",
+  "kind": "revise",
+  "topic_id": 9,
+  "article_slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "title": "Expandable Power Stations for Home Backup: When Adding Batteries Beats Buying Bigger",
+  "note": "The independent checker rejected this article. Fix every point, re-checking each against its source. Don't add new claims you can't cite; when in doubt, cut the claim:\n- The article says that if essentials average 'under about 300 W, a single DELTA Pro 3 or HomePower 3600 Plus covers 11 hours with no expansion at all', and the verdict repeats the 300 W threshold for 'one mid-size unit'. By the article's own table and 85% assumption, the HomePower 3600 Plus alone carries only about 275 W for 11 hours (3584 * 0.85 / 11 is about 277 W). A reader with a 280-300 W load would run out before 11 hours on the Jackery. Fix: Give each unit its own threshold: 'under about 275 W for the HomePower 3600 Plus, or under about 315 W for the DELTA Pro 3'. Or lower the shared threshold to 'under about 275 W' in both the sizing section and the verdict.",
+  "status": "done",
+  "step": "Done",
+  "searches": 0,
+  "pages": 10,
+  "error": null,
+  "started_at": "2026-11-12T16:02:16+00:00",
+  "finished_at": "2026-11-12T16:04:24+00:00"
+ },
+ {
+  "id": 29,
+  "publication": "power-station-weekly",
+  "kind": "revise",
+  "topic_id": 9,
+  "article_slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "title": "Expandable Power Stations for Home Backup: When Adding Batteries Beats Buying Bigger",
+  "note": "Polish only. The independent checker passed this article. Apply these small wording and attribution fixes and change nothing else. Do not add or change any numbers, facts or links:\n- The $1,999 Jackery price is described as a 'promotional price reported in May 2026'. Top Solar Gear's review is dated May 29, 2026, but it only says the unit 'has been listed as low as $1,999 during promotional periods' and gives no date for the price itself. Fix: Reword to '$1,999 promotional price cited in a May 2026 review' or 'listed as low as $1,999 during promotions, per a May 2026 review'.\n- The $1,215 Jackery price is called 'a January 2026 retailer deal' without saying it required a coupon code. The Slickdeals thread shows $1,518.99 at Wellbots less 20% with code 20JACK20, for $1,215.20. Fix: Say '$1,215 at Wellbots with a coupon code in a January 2026 deal' so readers know it was not a shelf price.\n- The lesson 'a discounted main unit can cost less per kWh than a full-price battery pack' compares a discounted Jackery main unit with a full-price EcoFlow extra battery. The article confirmed no Jackery Battery Pack 3600 price, so there is no same-brand comparison behind it. Fix: Make the cross-brand basis explicit, for example: 'The discounted Jackery main unit here cost less per kWh than a full-price EcoFlow extra battery, so a discounted main unit can beat a full-price pack.'\n- The EcoFlow extra battery link is a DealNews page whose URL and headline still say $1,799 while the article gives $1,899. The page's update note confirms $1,899, but a reader clicking through may be confused, and the deal was last verified on November 1, 2026. Fix: Add a short note such as 'originally posted at $1,799; price was $1,899 when DealNews last verified it on November 1, 2026'.\n- The safety section mentions plugging appliances into the station with extension cords without saying the cords should suit the load. Fix: Add 'use extension cords rated for the appliance's load, and outdoor-rated cords where needed'.",
+  "status": "done",
+  "step": "Done",
+  "searches": 0,
+  "pages": 10,
+  "error": null,
+  "started_at": "2026-11-12T16:06:14+00:00",
+  "finished_at": "2026-11-12T16:08:09+00:00"
  }
 ]

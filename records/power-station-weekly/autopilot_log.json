@@ -782,5 +782,69 @@
   "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
   "detail": "You've hit your 5-hour limit · resets 10:30am (America/New_York)",
   "at": "2026-11-12T15:00:08+00:00"
+ },
+ {
+  "id": 99,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "detail": "check interrupted; started again",
+  "at": "2026-11-12T16:00:08+00:00"
+ },
+ {
+  "id": 100,
+  "publication": "power-station-weekly",
+  "action": "check_failed",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "detail": "The article says that if essentials average 'under about 300 W, a single DELTA Pro 3 or HomePower 3600 Plus covers 11 hours with no expansion at all', and the verdict repeats the 300 W threshold for 'one mid-size unit'. By the article's own table and 85% assumption, the HomePower 3600 Plus alone carries only about 275 W for 11 hours (3584 * 0.85 / 11 is about 277 W). A reader with a 280-300 W load would run out before 11 hours on the Jackery. Fix: Give each unit its own threshold: 'under about 275 W for the HomePower 3600 Plus, or under about 315 W for the DELTA Pro 3'. Or lower the shared threshold to 'under about 275 W' in both the sizing section and the verdict.",
+  "at": "2026-11-12T16:02:16+00:00"
+ },
+ {
+  "id": 101,
+  "publication": "power-station-weekly",
+  "action": "rewriting",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "detail": "",
+  "at": "2026-11-12T16:02:16+00:00"
+ },
+ {
+  "id": 102,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "detail": "",
+  "at": "2026-11-12T16:04:24+00:00"
+ },
+ {
+  "id": 103,
+  "publication": "power-station-weekly",
+  "action": "check_passed",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "detail": "38/38 claims confirmed; 5 minor fixes",
+  "at": "2026-11-12T16:06:14+00:00"
+ },
+ {
+  "id": 104,
+  "publication": "power-station-weekly",
+  "action": "polishing",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "detail": "5 minor fixes",
+  "at": "2026-11-12T16:06:14+00:00"
+ },
+ {
+  "id": 105,
+  "publication": "power-station-weekly",
+  "action": "polish_discarded",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "detail": "published the checked version instead: it added numbers that weren't checked: 1799",
+  "at": "2026-11-12T16:08:09+00:00"
+ },
+ {
+  "id": 106,
+  "publication": "power-station-weekly",
+  "action": "published",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "detail": "https://powerstationweekly.com",
+  "at": "2026-11-12T16:08:46+00:00"
  }
 ]

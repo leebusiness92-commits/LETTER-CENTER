@@ -414,5 +414,21 @@
   "error": null,
   "started_at": "2026-11-09T14:17:20+00:00",
   "finished_at": "2026-11-09T14:21:35+00:00"
+ },
+ {
+  "id": 27,
+  "publication": "power-station-weekly",
+  "kind": "write",
+  "topic_id": 9,
+  "article_slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "title": "Expandable power stations for home backup: when adding batteries beats buying bigger",
+  "note": "",
+  "status": "done",
+  "step": "Done",
+  "searches": 8,
+  "pages": 56,
+  "error": null,
+  "started_at": "2026-11-12T14:00:07+00:00",
+  "finished_at": "2026-11-12T14:05:22+00:00"
  }
 ]

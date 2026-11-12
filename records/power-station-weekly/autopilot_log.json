@@ -726,5 +726,37 @@
   "slug": "best-portable-power-station-picks-by-watt-hours-and-use-case",
   "detail": "https://powerstationweekly.com",
   "at": "2026-11-09T14:21:56+00:00"
+ },
+ {
+  "id": 92,
+  "publication": "power-station-weekly",
+  "action": "drafting",
+  "slug": null,
+  "detail": "writer job 27",
+  "at": "2026-11-12T14:00:07+00:00"
+ },
+ {
+  "id": 93,
+  "publication": "power-station-weekly",
+  "action": "round_start",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "detail": "",
+  "at": "2026-11-12T14:05:22+00:00"
+ },
+ {
+  "id": 94,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "detail": "",
+  "at": "2026-11-12T14:05:22+00:00"
+ },
+ {
+  "id": 95,
+  "publication": "power-station-weekly",
+  "action": "check_error",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "detail": "You've hit your 5-hour limit · resets 10:30am (America/New_York)",
+  "at": "2026-11-12T14:05:42+00:00"
  }
 ]

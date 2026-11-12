@@ -362,5 +362,61 @@
   "status": "ready",
   "posted_at": null,
   "created_at": "2026-11-09T14:23:09+00:00"
+ },
+ {
+  "id": 27,
+  "publication": "power-station-weekly",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "kind": "pin",
+  "idx": 0,
+  "path": "power-station-weekly/expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big/pin-1.png",
+  "title": "How Much Battery an 11-Hour Outage Really Takes (Expandable Power Stations)",
+  "description": "The average US home draws about 1.2 kW around the clock, so 11 hours of normal use takes about 13.5 kWh. None of the three expandable power stations in this guide holds that on its own. See what the EcoFlow DELTA Pro 3, Jackery HomePower 3600 Plus and Anker SOLIX F2600 can carry through an 11-hour and a three-day outage, and when an extra battery is worth it.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-11-12T16:09:32+00:00"
+ },
+ {
+  "id": 28,
+  "publication": "power-station-weekly",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "kind": "pin",
+  "idx": 1,
+  "path": "power-station-weekly/expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big/pin-2.png",
+  "title": "The Expansion Battery Mistake: More Watt-Hours Will Not Fix a Watt Problem",
+  "description": "An expansion battery adds watt-hours, which is how long you can run things. It does not add watts, which is how much you can run at the same moment. The inverter in the main unit still sets that ceiling. If your unit trips when too many things start at once, or you need 240 V, more batteries will not help. This guide shows how to tell which limit you actually have before you spend money.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-11-12T16:09:32+00:00"
+ },
+ {
+  "id": 29,
+  "publication": "power-station-weekly",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "kind": "pin",
+  "idx": 2,
+  "path": "power-station-weekly/expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big/pin-3.png",
+  "title": "Who Needs an Expandable Power Station for Home Backup, and Who Does Not",
+  "description": "Expandable power stations suit households whose essentials fit under the inverter's rating and whose real problem is hours, not simultaneous load. If your essentials average under about 275 W, a single Jackery HomePower 3600 Plus covers an 11-hour outage with no expansion. They are not for whole-home backup at normal usage or for life-sustaining medical equipment with no other plan. Home wiring is a job for a licensed electrician.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-11-12T16:09:32+00:00"
+ },
+ {
+  "id": 30,
+  "publication": "power-station-weekly",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "kind": "short",
+  "idx": 0,
+  "path": "power-station-weekly/expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big/short.mp4",
+  "title": "Extra Battery or Bigger Power Station? The Limit That Decides #Shorts",
+  "description": "An expansion battery adds hours of runtime, but it does not let you run more at the same moment. The guide compares three expandable power stations across an 11-hour and a three-day outage and shows how to find your own number. Full guide: https://powerstationweekly.com/expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big/?utm_source=pinterest&utm_medium=social",
+  "extra_json": "{\"tags\": [\"power station\", \"home backup\", \"expansion battery\", \"power outage\", \"portable power station\", \"emergency preparedness\", \"watt hours\"], \"link\": \"https://powerstationweekly.com/expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big/?utm_source=youtube&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-11-12T16:09:56+00:00"
  }
 ]

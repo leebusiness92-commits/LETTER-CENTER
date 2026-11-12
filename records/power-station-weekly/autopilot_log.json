@@ -774,5 +774,13 @@
   "slug": null,
   "detail": "Sent through Buttondown to your confirmed subscribers.",
   "at": "2026-11-12T15:00:08+00:00"
+ },
+ {
+  "id": 98,
+  "publication": "power-station-weekly",
+  "action": "check_error",
+  "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
+  "detail": "You've hit your 5-hour limit · resets 10:30am (America/New_York)",
+  "at": "2026-11-12T15:00:08+00:00"
  }
 ]

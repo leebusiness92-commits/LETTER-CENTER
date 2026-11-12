@@ -251,12 +251,12 @@
   "publication": "power-station-weekly",
   "article_slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
   "attempt": 1,
-  "status": "running",
-  "step": "Starting",
+  "status": "error",
+  "step": "Done",
   "pages": 0,
-  "report_json": null,
-  "error": null,
+  "report_json": "{\"passed\": false, \"error\": true, \"reasons\": [\"You've hit your 5-hour limit \\u00b7 resets 10:30am (America/New_York)\"]}",
+  "error": "You've hit your 5-hour limit · resets 10:30am (America/New_York)",
   "started_at": "2026-11-12T15:00:07+00:00",
-  "finished_at": null
+  "finished_at": "2026-11-12T15:00:08+00:00"
  }
 ]

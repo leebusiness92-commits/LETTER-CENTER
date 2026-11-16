@@ -846,5 +846,21 @@
   "slug": "expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big",
   "detail": "https://powerstationweekly.com",
   "at": "2026-11-12T16:08:46+00:00"
+ },
+ {
+  "id": 107,
+  "publication": "power-station-weekly",
+  "action": "drafting",
+  "slug": null,
+  "detail": "writer job 30",
+  "at": "2026-11-16T14:00:06+00:00"
+ },
+ {
+  "id": 108,
+  "publication": "power-station-weekly",
+  "action": "writer_failed",
+  "slug": null,
+  "detail": "You've hit your weekly limit · resets 4am (America/New_York)",
+  "at": "2026-11-16T14:00:08+00:00"
  }
 ]

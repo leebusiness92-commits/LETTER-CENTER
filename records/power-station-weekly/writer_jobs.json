@@ -478,5 +478,53 @@
   "error": "You've hit your weekly limit · resets 4am (America/New_York)",
   "started_at": "2026-11-16T14:00:06+00:00",
   "finished_at": "2026-11-16T14:00:08+00:00"
+ },
+ {
+  "id": 31,
+  "publication": "power-station-weekly",
+  "kind": "write",
+  "topic_id": 10,
+  "article_slug": "best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge",
+  "title": "Best portable power station under $1,000: what capacity and output you actually get",
+  "note": "",
+  "status": "done",
+  "step": "Done",
+  "searches": 7,
+  "pages": 21,
+  "error": null,
+  "started_at": "2026-11-19T14:00:07+00:00",
+  "finished_at": "2026-11-19T14:03:18+00:00"
+ },
+ {
+  "id": 32,
+  "publication": "power-station-weekly",
+  "kind": "revise",
+  "topic_id": 10,
+  "article_slug": "best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge",
+  "title": "Best Portable Power Station Under $1,000: What Capacity and Output You Actually Get",
+  "note": "The independent checker rejected this article. Fix every point, re-checking each against its source. Don't add new claims you can't cite; when in doubt, cut the claim:\n- Unconfirmed: Under $1,000, most power stations land in a band of roughly 700 to 1,100Wh (No source is cited for this market-wide claim. The four sourced models (768 to 1,070Wh) fit inside the band, but that doesn't show what 'most' units under $1,000 offer.)\n- Unconfirmed: X-Boost is meant for resistive loads such as heating elements (StorageReview only says X-Boost is for 'even more demanding devices'. It doesn't mention resistive loads or heating elements.)\n- Fairness: The Anker section heading and the verdict say the C1000 has 'the most output'. The DELTA 2 has the same 1,800W continuous output and a higher surge (2,700W vs 2,400W) plus X-Boost to 2,200W, so this overstates the Anker's lead. Trade-offs are otherwise stated for each model, and prices are hedged as dated.\n- The 83.3% DELTA 2 efficiency is wrong: 850/1024 is about 83.0%. The article repeats StorageReview's arithmetic error. Fix: Change to 'about 83%'.\n- The X-Boost 'meant for resistive loads such as heating elements' claim isn't supported by the cited StorageReview page. Fix: Cite an EcoFlow page that says this, or change it to StorageReview's wording ('for more demanding devices').\n- The Anker C1000 is called the unit with 'most output' (section heading and verdict), but the DELTA 2 ties it at 1,800W continuous and beats it on surge (2,700W vs 2,400W). Fix: Change the heading to 'top-tier output and fastest wall charging' and the verdict to 'ties for the highest continuous output (1,800W), fastest full recharge, highest solar input'.\n- No source is cited for the opening claim that most units under $1,000 land at roughly 700 to 1,100Wh. Fix: Cite a source, or reword to 'the four models here range from 768Wh to 1,070Wh'.",
+  "status": "done",
+  "step": "Done",
+  "searches": 0,
+  "pages": 9,
+  "error": null,
+  "started_at": "2026-11-19T14:04:28+00:00",
+  "finished_at": "2026-11-19T14:06:08+00:00"
+ },
+ {
+  "id": 33,
+  "publication": "power-station-weekly",
+  "kind": "revise",
+  "topic_id": 10,
+  "article_slug": "best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge",
+  "title": "Best Portable Power Station Under $1,000: What Capacity and Output You Actually Get",
+  "note": "Polish only. The independent checker passed this article. Apply these small wording and attribution fixes and change nothing else. Do not add or change any numbers, facts or links:\n- The comparison table shows '—' for RIVER 2 Pro AC recharge even though the cited GearJunkie review gives 'a little over an hour' (and the article quotes it in the RIVER section). Fix: Fill the table cell with 'a little over 1 hr (tested)'.",
+  "status": "done",
+  "step": "Done",
+  "searches": 0,
+  "pages": 5,
+  "error": null,
+  "started_at": "2026-11-19T14:07:02+00:00",
+  "finished_at": "2026-11-19T14:08:30+00:00"
  }
 ]

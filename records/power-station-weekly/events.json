@@ -106,5 +106,14 @@
   "source": "autopilot",
   "meta_json": "{\"slug\": \"expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big\"}",
   "occurred_at": "2026-11-12T16:08:09+00:00"
+ },
+ {
+  "id": 13,
+  "publication": "power-station-weekly",
+  "kind": "article_published",
+  "value": 1.0,
+  "source": "autopilot",
+  "meta_json": "{\"slug\": \"best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge\"}",
+  "occurred_at": "2026-11-19T14:08:30+00:00"
  }
 ]

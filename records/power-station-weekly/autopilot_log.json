@@ -862,5 +862,85 @@
   "slug": null,
   "detail": "You've hit your weekly limit · resets 4am (America/New_York)",
   "at": "2026-11-16T14:00:08+00:00"
+ },
+ {
+  "id": 109,
+  "publication": "power-station-weekly",
+  "action": "drafting",
+  "slug": null,
+  "detail": "writer job 31",
+  "at": "2026-11-19T14:00:07+00:00"
+ },
+ {
+  "id": 110,
+  "publication": "power-station-weekly",
+  "action": "round_start",
+  "slug": "best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge",
+  "detail": "",
+  "at": "2026-11-19T14:03:18+00:00"
+ },
+ {
+  "id": 111,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge",
+  "detail": "",
+  "at": "2026-11-19T14:03:18+00:00"
+ },
+ {
+  "id": 112,
+  "publication": "power-station-weekly",
+  "action": "check_failed",
+  "slug": "best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge",
+  "detail": "Unconfirmed: Under $1,000, most power stations land in a band of roughly 700 to 1,100Wh (No source is cited for this market-wide claim. The four sourced models (768 to 1,070Wh) fit inside the band, but that doesn't show what 'most' units under $1,000 offer.) | Unconfirmed: X-Boost is meant for resistive loads such as heating elements (StorageReview only says X-Boost is for 'even more demanding devices'. It doesn't mention resistive loads or heating elements.) | Fairness: The Anker section heading and the verdict say the C1000 has 'the most output'. The DELTA 2 has the same 1,800W continuous output and a higher surge (2,700W vs 2,400W) plus X-Boost to 2,200W, so this overstates the Anker's lead. Trade-offs are otherwise stated for each model, and prices are hedged as dated. | The 83.3% DELTA 2 efficiency is wrong: 850/1024 is about 83.0%. The article repeats StorageReview's arithmetic err",
+  "at": "2026-11-19T14:04:28+00:00"
+ },
+ {
+  "id": 113,
+  "publication": "power-station-weekly",
+  "action": "rewriting",
+  "slug": "best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge",
+  "detail": "",
+  "at": "2026-11-19T14:04:28+00:00"
+ },
+ {
+  "id": 114,
+  "publication": "power-station-weekly",
+  "action": "checking",
+  "slug": "best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge",
+  "detail": "",
+  "at": "2026-11-19T14:06:08+00:00"
+ },
+ {
+  "id": 115,
+  "publication": "power-station-weekly",
+  "action": "check_passed",
+  "slug": "best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge",
+  "detail": "24/24 claims confirmed; 1 minor fixes",
+  "at": "2026-11-19T14:07:02+00:00"
+ },
+ {
+  "id": 116,
+  "publication": "power-station-weekly",
+  "action": "polishing",
+  "slug": "best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge",
+  "detail": "1 minor fixes",
+  "at": "2026-11-19T14:07:02+00:00"
+ },
+ {
+  "id": 117,
+  "publication": "power-station-weekly",
+  "action": "polished",
+  "slug": "best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge",
+  "detail": "",
+  "at": "2026-11-19T14:08:30+00:00"
+ },
+ {
+  "id": 118,
+  "publication": "power-station-weekly",
+  "action": "published",
+  "slug": "best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge",
+  "detail": "https://powerstationweekly.com",
+  "at": "2026-11-19T14:08:55+00:00"
  }
 ]

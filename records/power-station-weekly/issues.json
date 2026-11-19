@@ -38,5 +38,15 @@
   "status": "sent",
   "created_at": "2026-11-12T15:00:07+00:00",
   "sent_at": "2026-11-12T15:00:08+00:00"
+ },
+ {
+  "id": 5,
+  "publication": "power-station-weekly",
+  "subject": "Power Station Weekly: Best Portable Power Station Under $1,000: What Capacity and Output You Actually Get (+1 more)",
+  "body_html": "<div style=\"max-width:600px;margin:0 auto;font:16px/1.6 sans-serif;color:#1d1f24\"><p style=\"font-weight:800;font-size:18px;color:#d9480f\">Power Station Weekly</p><h2 style=\"font-size:20px;margin:24px 0 6px\"><a href=\"https://powerstationweekly.com/best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge/?utm_source=newsletter&utm_medium=email\" style=\"color:#d9480f\">Best Portable Power Station Under $1,000: What Capacity and Output You Actually Get</a></h2><p style=\"margin:0\">Shopping for a power station under $1,000? Battery size isn&#x27;t the whole story. A 1kWh unit that can&#x27;t push enough watts will cut out right when you need it. We compared four LiFePO4 models (Anker SOLIX C1000, EcoFlow DELTA 2, Jackery Explorer 1000 v2 and EcoFlow RIVER 2 Pro) on usable capacity, continuous output, recharge speed and weight. You&#x27;ll also get a simple run-time formula and our picks for renters, campers and short outages.</p><h2 style=\"font-size:20px;margin:24px 0 6px\"><a href=\"https://powerstationweekly.com/expandable-power-stations-for-home-backup-when-adding-batteries-beats-buying-big/?utm_source=newsletter&utm_medium=email\" style=\"color:#d9480f\">Expandable Power Stations for Home Backup: When Adding Batteries Beats Buying Bigger</a></h2><p style=\"margin:0\">The average US home buys about 29.6 kWh of electricity a day, far more than any of these three stations holds on its own. So should you buy a bigger unit or bolt on extra batteries? We ran the math on the EcoFlow DELTA Pro 3, Jackery HomePower 3600 Plus and Anker SOLIX F2600: what each can carry through an 11-hour outage, what three days really takes, and what an added kilowatt-hour costs. One of the three has a spec-sheet discrepancy worth knowing before you order.</p><hr style=\"margin-top:32px\"><p style=\"font-size:12px;color:#666\">Some links are affiliate links. We may earn a commission at no extra cost to you. It never changes our recommendations.\n</p></div>",
+  "article_ids": "[10, 9]",
+  "status": "sent",
+  "created_at": "2026-11-19T15:00:07+00:00",
+  "sent_at": "2026-11-19T15:00:08+00:00"
  }
 ]

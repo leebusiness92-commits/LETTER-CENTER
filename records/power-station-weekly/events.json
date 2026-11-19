@@ -115,5 +115,14 @@
   "source": "autopilot",
   "meta_json": "{\"slug\": \"best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge\"}",
   "occurred_at": "2026-11-19T14:08:30+00:00"
+ },
+ {
+  "id": 14,
+  "publication": "power-station-weekly",
+  "kind": "issue_sent",
+  "value": 1.0,
+  "source": null,
+  "meta_json": "{\"meta_ref\": \"buttondown:em_0kr67p6sbn83a9hxec5x1h902x (sending)\"}",
+  "occurred_at": "2026-11-19T15:00:08+00:00"
  }
 ]

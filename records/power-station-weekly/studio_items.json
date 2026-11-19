@@ -418,5 +418,61 @@
   "status": "ready",
   "posted_at": null,
   "created_at": "2026-11-12T16:09:56+00:00"
+ },
+ {
+  "id": 31,
+  "publication": "power-station-weekly",
+  "slug": "best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge",
+  "kind": "pin",
+  "idx": 0,
+  "path": "power-station-weekly/best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge/pin-1.png",
+  "title": "Portable Power Stations Under $1,000: How Much Capacity You Actually Get",
+  "description": "Battery size gets the attention, but converting power to 120V AC costs energy. In one independent test, a 1,070Wh unit delivered about 910Wh, roughly 85%. Our guide compares four LiFePO4 power stations under $1,000, shares a simple run-time formula, and explains which specs decide whether a unit works for you.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-11-19T14:09:23+00:00"
+ },
+ {
+  "id": 32,
+  "publication": "power-station-weekly",
+  "slug": "best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge",
+  "kind": "pin",
+  "idx": 1,
+  "path": "power-station-weekly/best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge/pin-2.png",
+  "title": "The Power Station Spec Buyers Overlook: Continuous AC Output",
+  "description": "Many buyers focus on watt-hours and miss continuous AC output. If the devices you plug in add up to more than that rating, the unit shuts off its output, even with a full battery. Surge numbers help motors start but aren't for steady use. See how four models under $1,000 compare on output, recharge speed and capacity.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-11-19T14:09:23+00:00"
+ },
+ {
+  "id": 33,
+  "publication": "power-station-weekly",
+  "slug": "best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge",
+  "kind": "pin",
+  "idx": 2,
+  "path": "power-station-weekly/best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge/pin-3.png",
+  "title": "Which Power Station Under $1,000 Fits Renters, Campers or Short Outages?",
+  "description": "These units, from 768 to 1,070Wh, suit renters, campers and short outages of a few hours to a day. They won't run a whole house, and any connection to home wiring is a job for a licensed electrician. Find out which of four LiFePO4 picks fits your situation, from the lightest to the fastest-charging.",
+  "extra_json": "{\"link\": \"https://powerstationweekly.com/best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge/?utm_source=pinterest&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-11-19T14:09:23+00:00"
+ },
+ {
+  "id": 34,
+  "publication": "power-station-weekly",
+  "slug": "best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge",
+  "kind": "short",
+  "idx": 0,
+  "path": "power-station-weekly/best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge/short.mp4",
+  "title": "Why Your Power Station Gives Less Than the Label Says #Shorts",
+  "description": "A power station's label capacity isn't what reaches your devices. Independent tests show about 80 to 85% makes it through to AC outlets, and output limits matter just as much. Full guide: https://powerstationweekly.com/best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge/?utm_source=pinterest&utm_medium=social",
+  "extra_json": "{\"tags\": [\"portable power station\", \"power station under 1000\", \"LiFePO4\", \"power outage prep\", \"camping power\", \"battery capacity\", \"home backup power\"], \"link\": \"https://powerstationweekly.com/best-portable-power-station-under-1-000-what-capacity-and-output-you-actually-ge/?utm_source=youtube&utm_medium=social\"}",
+  "status": "ready",
+  "posted_at": null,
+  "created_at": "2026-11-19T14:09:47+00:00"
  }
 ]

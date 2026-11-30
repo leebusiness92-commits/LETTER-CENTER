@@ -974,5 +974,61 @@
   "slug": null,
   "detail": "Claude Code can't use your Claude subscription, usually because a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly), or use an Anthropic API key instead",
   "at": "2026-11-23T14:00:10+00:00"
+ },
+ {
+  "id": 123,
+  "publication": "power-station-weekly",
+  "action": "newsletter",
+  "slug": null,
+  "detail": "No new articles for a newsletter issue.",
+  "at": "2026-11-28T04:47:18+00:00"
+ },
+ {
+  "id": 124,
+  "publication": "power-station-weekly",
+  "action": "ideas_failed",
+  "slug": null,
+  "detail": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\imlee\\\\dev\\\\LETTER-CENTER\\\\data\\\\ideas\\\\run-20261127-234718\\\\ideas.json'",
+  "at": "2026-11-28T04:48:50+00:00"
+ },
+ {
+  "id": 125,
+  "publication": "power-station-weekly",
+  "action": "drafting",
+  "slug": null,
+  "detail": "writer job 35",
+  "at": "2026-11-28T04:48:50+00:00"
+ },
+ {
+  "id": 126,
+  "publication": "power-station-weekly",
+  "action": "writer_failed",
+  "slug": null,
+  "detail": "Interrupted (the PC was off or Letter Center closed).",
+  "at": "2026-11-28T07:00:05+00:00"
+ },
+ {
+  "id": 127,
+  "publication": "power-station-weekly",
+  "action": "ideas_failed",
+  "slug": null,
+  "detail": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\imlee\\\\dev\\\\LETTER-CENTER\\\\data\\\\ideas\\\\run-20261130-090006\\\\ideas.json'",
+  "at": "2026-11-30T14:00:09+00:00"
+ },
+ {
+  "id": 128,
+  "publication": "power-station-weekly",
+  "action": "drafting",
+  "slug": null,
+  "detail": "writer job 36",
+  "at": "2026-11-30T14:00:09+00:00"
+ },
+ {
+  "id": 129,
+  "publication": "power-station-weekly",
+  "action": "writer_failed",
+  "slug": null,
+  "detail": "Claude Code can't use your Claude subscription, usually because a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly), or use an Anthropic API key instead",
+  "at": "2026-11-30T14:00:10+00:00"
  }
 ]

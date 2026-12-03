@@ -574,5 +574,21 @@
   "error": "Claude Code can't use your Claude subscription, usually because a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly), or use an Anthropic API key instead",
   "started_at": "2026-11-30T14:00:09+00:00",
   "finished_at": "2026-11-30T14:00:10+00:00"
+ },
+ {
+  "id": 37,
+  "publication": "power-station-weekly",
+  "kind": "write",
+  "topic_id": 11,
+  "article_slug": null,
+  "title": "Can a power station run a space heater? The honest math (and better ways to stay warm)",
+  "note": "",
+  "status": "failed",
+  "step": "Stopped",
+  "searches": 0,
+  "pages": 0,
+  "error": "Claude Code can't use your Claude subscription, usually because a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly), or use an Anthropic API key instead",
+  "started_at": "2026-12-03T14:00:10+00:00",
+  "finished_at": "2026-12-03T14:00:12+00:00"
  }
 ]

@@ -1086,5 +1086,29 @@
   "slug": null,
   "detail": "Claude Code can't use your Claude subscription, usually because a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly), or use an Anthropic API key instead",
   "at": "2026-12-07T14:00:13+00:00"
+ },
+ {
+  "id": 137,
+  "publication": "power-station-weekly",
+  "action": "ideas_failed",
+  "slug": null,
+  "detail": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\imlee\\\\dev\\\\LETTER-CENTER\\\\data\\\\ideas\\\\run-20261210-090008\\\\ideas.json'",
+  "at": "2026-12-10T14:00:14+00:00"
+ },
+ {
+  "id": 138,
+  "publication": "power-station-weekly",
+  "action": "drafting",
+  "slug": null,
+  "detail": "writer job 39",
+  "at": "2026-12-10T14:00:14+00:00"
+ },
+ {
+  "id": 139,
+  "publication": "power-station-weekly",
+  "action": "writer_failed",
+  "slug": null,
+  "detail": "Claude Code can't use your Claude subscription, usually because a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly), or use an Anthropic API key instead",
+  "at": "2026-12-10T14:00:15+00:00"
  }
 ]

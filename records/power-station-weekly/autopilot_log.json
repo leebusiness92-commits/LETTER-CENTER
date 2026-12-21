@@ -1174,5 +1174,29 @@
   "slug": null,
   "detail": "No new articles for a newsletter issue.",
   "at": "2026-12-17T15:00:07+00:00"
+ },
+ {
+  "id": 148,
+  "publication": "power-station-weekly",
+  "action": "ideas_failed",
+  "slug": null,
+  "detail": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\imlee\\\\dev\\\\LETTER-CENTER\\\\data\\\\ideas\\\\run-20261221-090006\\\\ideas.json'",
+  "at": "2026-12-21T14:00:09+00:00"
+ },
+ {
+  "id": 149,
+  "publication": "power-station-weekly",
+  "action": "drafting",
+  "slug": null,
+  "detail": "writer job 42",
+  "at": "2026-12-21T14:00:09+00:00"
+ },
+ {
+  "id": 150,
+  "publication": "power-station-weekly",
+  "action": "writer_failed",
+  "slug": null,
+  "detail": "Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs",
+  "at": "2026-12-21T14:00:10+00:00"
  }
 ]

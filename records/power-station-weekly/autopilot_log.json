@@ -1230,5 +1230,29 @@
   "slug": null,
   "detail": "Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs",
   "at": "2026-12-24T16:00:14+00:00"
+ },
+ {
+  "id": 155,
+  "publication": "power-station-weekly",
+  "action": "ideas_failed",
+  "slug": null,
+  "detail": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\imlee\\\\dev\\\\LETTER-CENTER\\\\data\\\\ideas\\\\run-20261228-090009\\\\ideas.json'",
+  "at": "2026-12-28T14:00:12+00:00"
+ },
+ {
+  "id": 156,
+  "publication": "power-station-weekly",
+  "action": "drafting",
+  "slug": null,
+  "detail": "writer job 44",
+  "at": "2026-12-28T14:00:12+00:00"
+ },
+ {
+  "id": 157,
+  "publication": "power-station-weekly",
+  "action": "writer_failed",
+  "slug": null,
+  "detail": "Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs",
+  "at": "2026-12-28T14:00:13+00:00"
  }
 ]

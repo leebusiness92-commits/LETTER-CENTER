@@ -686,5 +686,21 @@
   "error": "Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs",
   "started_at": "2026-12-24T16:00:12+00:00",
   "finished_at": "2026-12-24T16:00:14+00:00"
+ },
+ {
+  "id": 44,
+  "publication": "power-station-weekly",
+  "kind": "write",
+  "topic_id": 11,
+  "article_slug": null,
+  "title": "Can a power station run a space heater? The honest math (and better ways to stay warm)",
+  "note": "",
+  "status": "failed",
+  "step": "Stopped",
+  "searches": 0,
+  "pages": 0,
+  "error": "Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs",
+  "started_at": "2026-12-28T14:00:12+00:00",
+  "finished_at": "2026-12-28T14:00:13+00:00"
  }
 ]
